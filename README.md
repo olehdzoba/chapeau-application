@@ -1,11 +1,10 @@
 # Chapeau Application
 
-It is a project done by students of InHolland University of Applied Science
+It is a project done by students of InHolland University of Applied Sciences
 
 ## Collaborators
 
 - Oleh Dzoba
-- Tedy Campos Castillo
-- Miam Muhammad Dawood Ikram
-- Fred Farid
-- ~~Md Lokman Hosan~~
+- Rienat Zhuravlov
+- Yusuf Dogan
+- Artem Mezentcev
