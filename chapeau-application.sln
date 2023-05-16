@@ -3,7 +3,13 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.4.33403.182
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ChapeauUI", "ChapeauUI\ChapeauUI.csproj", "{68936A64-4592-4CB4-87A9-423EC0BAB3E3}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ChapeauUI", "ChapeauUI\ChapeauUI.csproj", "{68936A64-4592-4CB4-87A9-423EC0BAB3E3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ChapeauModel", "ChapeauModel\ChapeauModel.csproj", "{7839A2AD-6768-43A3-A943-4C313353C9FA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ChapeauDAL", "ChapeauDal\ChapeauDAL.csproj", "{C13406B2-C85C-4596-A3B5-648BA8D53D26}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ChapeauService", "ServiceLayer\ChapeauService.csproj", "{D87E30BD-E6F6-4857-9299-E6FD45D7A194}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +21,18 @@ Global
 		{68936A64-4592-4CB4-87A9-423EC0BAB3E3}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{68936A64-4592-4CB4-87A9-423EC0BAB3E3}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{68936A64-4592-4CB4-87A9-423EC0BAB3E3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7839A2AD-6768-43A3-A943-4C313353C9FA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7839A2AD-6768-43A3-A943-4C313353C9FA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7839A2AD-6768-43A3-A943-4C313353C9FA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7839A2AD-6768-43A3-A943-4C313353C9FA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C13406B2-C85C-4596-A3B5-648BA8D53D26}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C13406B2-C85C-4596-A3B5-648BA8D53D26}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C13406B2-C85C-4596-A3B5-648BA8D53D26}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C13406B2-C85C-4596-A3B5-648BA8D53D26}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D87E30BD-E6F6-4857-9299-E6FD45D7A194}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D87E30BD-E6F6-4857-9299-E6FD45D7A194}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D87E30BD-E6F6-4857-9299-E6FD45D7A194}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D87E30BD-E6F6-4857-9299-E6FD45D7A194}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

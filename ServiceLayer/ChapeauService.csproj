@@ -6,4 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\ChapeauDal\ChapeauDAL.csproj" />
+    <ProjectReference Include="..\ChapeauModel\ChapeauModel.csproj" />
+  </ItemGroup>
+
 </Project>
