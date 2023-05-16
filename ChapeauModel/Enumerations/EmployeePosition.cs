@@ -1,0 +1,16 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ChapeauModel
+{
+    public enum EmployeePosition
+    {
+        Waiter = 0,
+        Barman = 1,
+        Chef = 2,
+        Manager = 10
+    }
+}
