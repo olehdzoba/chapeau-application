@@ -4,6 +4,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
+// TODO: converting does not work!
+
 namespace ChapeauModel
 {
     public static class ConvertingExtension
