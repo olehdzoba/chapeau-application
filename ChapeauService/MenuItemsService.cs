@@ -8,7 +8,7 @@ using ChapeauModel;
 
 namespace ChapeauService
 {
-    public class MenuItemsService
+    public static class MenuItemsService
     {
         private static MenuItemDao menuItemDao = new MenuItemDao();
 
