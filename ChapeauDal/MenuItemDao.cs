@@ -17,7 +17,19 @@ namespace ChapeauDAL
             string query = @"SELECT ItemId, [Name], MenuCard, MenuCategory, StockQuantity, [Type], Price, Vat 
                                 FROM MENU_ITEMS";
 
-            return ReadTables(ExecuteSelectQuery(query, new SqlParameter[0]));
+            return ReadTables(ExecuteSelectQuery(query));
+        }
+
+        public List<MenuItem> GetByMenu(MenuCard card)
+        {
+            string query = @"SELECT ItemId, [Name], MenuCard, MenuCategory, StockQuantity, [Type], Price, Vat 
+                                FROM MENU_ITEMS
+                                WHERE MenuCard = @MenuCard";
+
+            return ReadTables(ExecuteSelectQuery(query, new SqlParameter[]
+            {
+                new SqlParameter("@MenuCard", (int)card)
+            }));
         }
 
         private List<MenuItem> ReadTables(DataTable dataTable)

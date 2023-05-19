@@ -5,17 +5,41 @@ namespace ChapeauUI
 {
     public partial class ChapeauForm : Form
     {
+        private OrderView orderView = new OrderView();
         public ChapeauForm()
         {
             InitializeComponent();
-            InitializeControls();
+            InitializeViews();
         }
 
-        public void InitializeControls()
+        private void InitializeViews()
         {
-            List<MenuItem> items = MenuItemsService.GetAll();
-            MenuItemsList list = new MenuItemsList(items);
-            Controls.Add(list);
+            List<UserControl> views = new List<UserControl>();
+
+            views.Add(orderView);
+
+            foreach(UserControl view in views)
+            {
+                view.Dock = DockStyle.Fill;
+                view.Hide();
+                Controls.Add(view);
+            }
+        }
+
+        private void ShowView(UserControl view)
+        {
+            view.Show();
+            view.BringToFront();
+         
+            // to render ui smoothly we need to refresh the form
+            // before fetching any data from the database 
+            Refresh();
+        }
+
+        private void takingOrdersToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowView(orderView);
+            orderView.LoadMenu(MenuCard.Lunch);
         }
     }
 }
