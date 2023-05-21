@@ -12,23 +12,19 @@ namespace ChapeauDAL
 {
     public class MenuItemDao : BaseDao
     {
-        public List<MenuItem> GetAll()
-        {
-            string query = @"SELECT ItemId, [Name], MenuCard, MenuCategory, StockQuantity, [Type], Price, Vat 
-                                FROM MENU_ITEMS";
-
-            return ReadTables(ExecuteSelectQuery(query));
-        }
-
         public List<MenuItem> GetByMenu(MenuCard card)
         {
-            string query = @"SELECT ItemId, [Name], MenuCard, MenuCategory, StockQuantity, [Type], Price, Vat 
+            string query = @"SELECT MENU_ITEMS.ItemId, MENU_ITEMS.[Name], StockQuantity, [Type], Price, Vat, MENU_CATEGORIES.[Name] AS MenuCategory 
                                 FROM MENU_ITEMS
-                                WHERE MenuCard = @MenuCard";
+                                    JOIN MENU_CATEGORIES ON MENU_CATEGORIES.CategoryCode = MENU_ITEMS.CategoryCode
+		                            JOIN CARD_ITEMS ON CARD_ITEMS.ItemId = MENU_ITEMS.ItemId
+		                            JOIN MENU_CARDS ON CARD_ITEMS.CardCode = MENU_CARDS.CardCode
+	                            WHERE MENU_CARDS.[Name] = @MenuCard
+	                            ORDER BY MENU_CATEGORIES.NumericOrder, MENU_ITEMS.ItemId;";
 
             return ReadTables(ExecuteSelectQuery(query, new SqlParameter[]
             {
-                new SqlParameter("@MenuCard", (int)card)
+                new SqlParameter("@MenuCard", card.ToString())
             }));
         }
 
@@ -38,17 +34,20 @@ namespace ChapeauDAL
 
             foreach (DataRow row in dataTable.Rows)
             {
+                Enum.TryParse((string)row["MenuCategory"], out MenuCategory menuCategory);
+                Enum.TryParse((string)row["Type"], out MenuItemType type);
+
                 MenuItem drink = new MenuItem()
                 {
                     ItemId = (int)row["ItemId"],
                     Name = (string)row["Name"],
-                    MenuCard = (MenuCard)row["MenuCard"],
-                    MenuCategory = (MenuCategory)row["MenuCategory"],
                     StockQuantity = (int)row["StockQuantity"],
-                    Type = (MenuItemType)row["Type"],
+                    Type = type,
                     Price = (decimal)row["Price"],
                     Vat = (double)row["VAT"],
+                    MenuCategory = menuCategory,
                 };
+
                 menuItems.Add(drink);
             }
 

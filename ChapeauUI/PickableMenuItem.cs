@@ -13,7 +13,7 @@ namespace ChapeauUI
 {
     public partial class PickableMenuItem : UserControl
     {
-        private OrderView? orderView;
+        private OrderView orderView;
 
         public int Count { get; private set; }
 
@@ -25,29 +25,24 @@ namespace ChapeauUI
             Count = 0;
 
             lblItemName.Text = menuItem.Name;
-            lblPrice.Text = menuItem.Price.ToString("f2");
+            lblPrice.Text = menuItem.Price.ToString("c2");
             lblCount.Text = Count.ToString();
 
             Tag = menuItem;
-        }
-
-        public void Unsubscribe()
-        {
-            this.orderView = null;
         }
 
         private void btnRemove_Click(object sender, EventArgs e)
         {
             if (Count - 1 < 0) return;
             Count -= 1;
-            if (orderView != null) orderView.UpdateOrderedItem(this);
+            orderView.UpdateOrderedItem(this, false);
             lblCount.Text = Count.ToString();
         }
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
             Count += 1;
-            if (orderView != null) orderView.UpdateOrderedItem(this);
+            orderView.UpdateOrderedItem(this, true);
             lblCount.Text = Count.ToString();
         }
 

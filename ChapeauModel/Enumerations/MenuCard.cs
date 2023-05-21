@@ -8,9 +8,9 @@ namespace ChapeauModel
 {
     public enum MenuCard
     {
-        Lunch = 0,
-        Dinner = 1,
-        Drinks = 2
+        Lunch,
+        Dinner,
+        Drinks
     }    
 }
 
