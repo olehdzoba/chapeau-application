@@ -40,7 +40,7 @@
             // 
             UsernameLbl.AutoSize = true;
             UsernameLbl.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point);
-            UsernameLbl.Location = new Point(251, 97);
+            UsernameLbl.Location = new Point(350, 80);
             UsernameLbl.Name = "UsernameLbl";
             UsernameLbl.Size = new Size(97, 25);
             UsernameLbl.TabIndex = 0;
@@ -51,7 +51,7 @@
             label2.AutoSize = true;
             label2.Cursor = Cursors.Hand;
             label2.Font = new Font("Segoe UI", 12F, FontStyle.Underline, GraphicsUnit.Point);
-            label2.Location = new Point(241, 353);
+            label2.Location = new Point(340, 349);
             label2.Name = "label2";
             label2.Size = new Size(127, 21);
             label2.TabIndex = 1;
@@ -61,7 +61,7 @@
             // 
             PinLbl.AutoSize = true;
             PinLbl.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point);
-            PinLbl.Location = new Point(254, 195);
+            PinLbl.Location = new Point(353, 181);
             PinLbl.Name = "PinLbl";
             PinLbl.Size = new Size(80, 25);
             PinLbl.TabIndex = 2;
@@ -69,14 +69,14 @@
             // 
             // textBox1
             // 
-            textBox1.Location = new Point(251, 223);
+            textBox1.Location = new Point(350, 209);
             textBox1.Name = "textBox1";
             textBox1.Size = new Size(117, 23);
             textBox1.TabIndex = 3;
             // 
             // textBox2
             // 
-            textBox2.Location = new Point(251, 125);
+            textBox2.Location = new Point(350, 108);
             textBox2.Name = "textBox2";
             textBox2.Size = new Size(117, 23);
             textBox2.TabIndex = 4;
@@ -84,7 +84,7 @@
             // button1
             // 
             button1.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
-            button1.Location = new Point(251, 288);
+            button1.Location = new Point(350, 287);
             button1.Name = "button1";
             button1.Size = new Size(114, 35);
             button1.TabIndex = 5;
@@ -102,7 +102,7 @@
             Controls.Add(label2);
             Controls.Add(UsernameLbl);
             Name = "Login";
-            Size = new Size(613, 586);
+            Size = new Size(863, 586);
             ResumeLayout(false);
             PerformLayout();
         }
