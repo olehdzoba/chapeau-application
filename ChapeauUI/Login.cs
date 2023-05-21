@@ -16,5 +16,10 @@ namespace ChapeauUI
         {
             InitializeComponent();
         }
+
+        private void EnterBtn_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
