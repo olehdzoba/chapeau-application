@@ -7,6 +7,7 @@ namespace ChapeauUI
     {
         private OrderView orderView = new OrderView();
         private Login login = new Login();
+        private SeatingGuests seatingGuests = new SeatingGuests();
         public ChapeauForm()
         {
             InitializeComponent();
@@ -19,6 +20,7 @@ namespace ChapeauUI
 
             views.Add(orderView);
             views.Add(login);
+            views.Add(seatingGuests);
 
             foreach (UserControl view in views)
             {
@@ -47,6 +49,11 @@ namespace ChapeauUI
         private void logInToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ShowView(login);
+        }
+
+        private void seatingGuestsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowView(seatingGuests);
         }
     }
 }
