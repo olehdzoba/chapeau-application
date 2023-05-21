@@ -8,14 +8,14 @@ namespace ChapeauModel
 {
     public enum MenuCategory
     {
-        Starters = 0,
-        Mains = 1,
-        Desserts = 2,
-        Beers = 3,
-        Wines = 4,
-        SpiritDrinks = 5,
-        CoffeeTea = 6,
-        SoftDrinks = 7,
-        Entrements = 8
+        Starters,
+        Mains,
+        Desserts,
+        Beers,
+        Wines,
+        SpiritDrinks,
+        CoffeeTea,
+        SoftDrinks,
+        Entrements
     }
 }

@@ -8,8 +8,8 @@ namespace ChapeauModel
 {
     public enum MenuItemType
     {
-        Food = 0,
-        NonAlcoholicDrink = 1,
-        AlcoholicDrink = 2
+        Food,
+        NonAlcoholicDrink,
+        AlcoholicDrink
     }
 }
