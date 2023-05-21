@@ -55,7 +55,7 @@
             // Table1
             // 
             Table1.Font = new Font("Segoe UI", 20.25F, FontStyle.Regular, GraphicsUnit.Point);
-            Table1.Location = new Point(88, 172);
+            Table1.Location = new Point(77, 96);
             Table1.Name = "Table1";
             Table1.Size = new Size(85, 60);
             Table1.TabIndex = 0;
@@ -65,7 +65,7 @@
             // Table2
             // 
             Table2.Font = new Font("Segoe UI", 20.25F, FontStyle.Regular, GraphicsUnit.Point);
-            Table2.Location = new Point(223, 172);
+            Table2.Location = new Point(212, 96);
             Table2.Name = "Table2";
             Table2.Size = new Size(85, 60);
             Table2.TabIndex = 1;
@@ -75,7 +75,7 @@
             // Table3
             // 
             Table3.Font = new Font("Segoe UI", 20.25F, FontStyle.Regular, GraphicsUnit.Point);
-            Table3.Location = new Point(361, 172);
+            Table3.Location = new Point(350, 96);
             Table3.Name = "Table3";
             Table3.Size = new Size(85, 60);
             Table3.TabIndex = 2;
@@ -85,7 +85,7 @@
             // Table4
             // 
             Table4.Font = new Font("Segoe UI", 20.25F, FontStyle.Regular, GraphicsUnit.Point);
-            Table4.Location = new Point(506, 172);
+            Table4.Location = new Point(495, 96);
             Table4.Name = "Table4";
             Table4.Size = new Size(85, 60);
             Table4.TabIndex = 3;
@@ -95,7 +95,7 @@
             // Table5
             // 
             Table5.Font = new Font("Segoe UI", 20.25F, FontStyle.Regular, GraphicsUnit.Point);
-            Table5.Location = new Point(636, 172);
+            Table5.Location = new Point(625, 96);
             Table5.Name = "Table5";
             Table5.Size = new Size(85, 60);
             Table5.TabIndex = 4;
@@ -105,7 +105,7 @@
             // Table6
             // 
             Table6.Font = new Font("Segoe UI", 20.25F, FontStyle.Regular, GraphicsUnit.Point);
-            Table6.Location = new Point(88, 359);
+            Table6.Location = new Point(77, 283);
             Table6.Name = "Table6";
             Table6.Size = new Size(85, 60);
             Table6.TabIndex = 5;
@@ -115,7 +115,7 @@
             // Table7
             // 
             Table7.Font = new Font("Segoe UI", 20.25F, FontStyle.Regular, GraphicsUnit.Point);
-            Table7.Location = new Point(232, 359);
+            Table7.Location = new Point(221, 283);
             Table7.Name = "Table7";
             Table7.Size = new Size(85, 60);
             Table7.TabIndex = 6;
@@ -125,7 +125,7 @@
             // Table8
             // 
             Table8.Font = new Font("Segoe UI", 20.25F, FontStyle.Regular, GraphicsUnit.Point);
-            Table8.Location = new Point(361, 359);
+            Table8.Location = new Point(350, 283);
             Table8.Name = "Table8";
             Table8.Size = new Size(85, 60);
             Table8.TabIndex = 7;
@@ -135,7 +135,7 @@
             // Table9
             // 
             Table9.Font = new Font("Segoe UI", 20.25F, FontStyle.Regular, GraphicsUnit.Point);
-            Table9.Location = new Point(506, 359);
+            Table9.Location = new Point(495, 283);
             Table9.Name = "Table9";
             Table9.Size = new Size(85, 60);
             Table9.TabIndex = 8;
@@ -145,7 +145,7 @@
             // Table10
             // 
             Table10.Font = new Font("Segoe UI", 20.25F, FontStyle.Regular, GraphicsUnit.Point);
-            Table10.Location = new Point(636, 359);
+            Table10.Location = new Point(625, 283);
             Table10.Name = "Table10";
             Table10.Size = new Size(85, 60);
             Table10.TabIndex = 9;
@@ -174,7 +174,7 @@
             // pictureBox1
             // 
             pictureBox1.BackColor = Color.Lime;
-            pictureBox1.Location = new Point(284, 467);
+            pictureBox1.Location = new Point(273, 391);
             pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(33, 27);
             pictureBox1.TabIndex = 12;
@@ -183,7 +183,7 @@
             // pictureBox2
             // 
             pictureBox2.BackColor = Color.Red;
-            pictureBox2.Location = new Point(387, 467);
+            pictureBox2.Location = new Point(376, 391);
             pictureBox2.Name = "pictureBox2";
             pictureBox2.Size = new Size(33, 27);
             pictureBox2.TabIndex = 13;
@@ -192,7 +192,7 @@
             // pictureBox3
             // 
             pictureBox3.BackColor = Color.Yellow;
-            pictureBox3.Location = new Point(486, 467);
+            pictureBox3.Location = new Point(475, 391);
             pictureBox3.Name = "pictureBox3";
             pictureBox3.Size = new Size(33, 27);
             pictureBox3.TabIndex = 14;
@@ -201,7 +201,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(284, 507);
+            label1.Location = new Point(273, 431);
             label1.Name = "label1";
             label1.Size = new Size(29, 15);
             label1.TabIndex = 15;
@@ -210,7 +210,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(377, 507);
+            label2.Location = new Point(366, 431);
             label2.Name = "label2";
             label2.Size = new Size(58, 15);
             label2.TabIndex = 16;
@@ -219,7 +219,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(477, 507);
+            label3.Location = new Point(475, 431);
             label3.Name = "label3";
             label3.Size = new Size(54, 15);
             label3.TabIndex = 17;
@@ -248,7 +248,7 @@
             Controls.Add(Table2);
             Controls.Add(Table1);
             Name = "SeatingGuests";
-            Size = new Size(835, 588);
+            Size = new Size(877, 569);
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
