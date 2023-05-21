@@ -62,6 +62,7 @@
             seatingGuestsToolStripMenuItem.Name = "seatingGuestsToolStripMenuItem";
             seatingGuestsToolStripMenuItem.Size = new Size(95, 20);
             seatingGuestsToolStripMenuItem.Text = "Seating guests";
+            seatingGuestsToolStripMenuItem.Click += seatingGuestsToolStripMenuItem_Click;
             // 
             // takingOrdersToolStripMenuItem
             // 
