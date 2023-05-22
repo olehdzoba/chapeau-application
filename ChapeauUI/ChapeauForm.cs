@@ -6,6 +6,8 @@ namespace ChapeauUI
     public partial class ChapeauForm : Form
     {
         private OrderView orderView = new OrderView();
+        private Login login = new Login();
+        private SeatingGuests seatingGuests = new SeatingGuests();
         public ChapeauForm()
         {
             InitializeComponent();
@@ -17,8 +19,10 @@ namespace ChapeauUI
             List<UserControl> views = new List<UserControl>();
 
             views.Add(orderView);
+            views.Add(login);
+            views.Add(seatingGuests);
 
-            foreach(UserControl view in views)
+            foreach (UserControl view in views)
             {
                 view.Dock = DockStyle.Fill;
                 view.Hide();
@@ -30,7 +34,7 @@ namespace ChapeauUI
         {
             view.Show();
             view.BringToFront();
-         
+
             // to render ui smoothly we need to refresh the form
             // before fetching any data from the database 
             Refresh();
@@ -40,6 +44,16 @@ namespace ChapeauUI
         {
             ShowView(orderView);
             orderView.LoadMenu(MenuCard.Lunch);
+        }
+
+        private void logInToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowView(login);
+        }
+
+        private void seatingGuestsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowView(seatingGuests);
         }
     }
 }
