@@ -28,7 +28,7 @@ namespace ChapeauUI
             foreach (UserControl view in views)
             {
                 view.Dock = DockStyle.Fill;
-                //view.Hide();
+                view.Hide();
                 Controls.Add(view);
             }
         }
