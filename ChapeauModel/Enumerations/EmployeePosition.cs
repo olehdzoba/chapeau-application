@@ -8,9 +8,9 @@ namespace ChapeauModel
 {
     public enum EmployeePosition
     {
-        Waiter = 0,
-        Barman = 1,
-        Chef = 2,
-        Manager = 10
+        Waiter,
+        Barman,
+        Chef,
+        Manager
     }
 }
