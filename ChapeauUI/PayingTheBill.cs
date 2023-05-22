@@ -15,7 +15,7 @@ namespace ChapeauUI
     public partial class PayingTheBill : UserControl
     {
         //no idea why this pops up here
-        private void InitializeComponent()
+        public void InitializeComponent()
         {
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel2 = new System.Windows.Forms.Panel();
