@@ -20,7 +20,7 @@ namespace ChapeauUI
 
         private List<Employee> employees = new List<Employee>();
         private EmployeeService employeeService = new EmployeeService();
-        private EmployeeDao employeeDao = new EmployeeDao();
+        
         public Login()
         {
             InitializeComponent();
@@ -30,9 +30,9 @@ namespace ChapeauUI
         {
             foreach(Employee emp in employees)
             {
-                if(emp.FirstName.Equals(userUsername))
+                if(emp.FirstName == userUsername)          
                 {
-                    if (emp.Password.Equals(userPassword))
+                    if (emp.Password == userPassword)
                     {
                         this.Hide();
                         SeatingGuests sg = new SeatingGuests();
@@ -45,7 +45,7 @@ namespace ChapeauUI
         private void Login_Load(object sender, EventArgs e)
         {
             ContactLbl.Hide();
-            employees = employeeService.GetAllEmployees(employeeDao);
+            employees = employeeService.GetAllEmployees();
         }
 
         private void ForgotLbl_Click(object sender, EventArgs e)
