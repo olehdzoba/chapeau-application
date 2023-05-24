@@ -34,6 +34,7 @@
             PinBox = new TextBox();
             UsernameBox = new TextBox();
             EnterBtn = new Button();
+            ContactLbl = new Label();
             SuspendLayout();
             // 
             // UsernameLbl
@@ -54,11 +55,12 @@
             ForgotLbl.Cursor = Cursors.Hand;
             ForgotLbl.Font = new Font("Segoe UI", 12F, FontStyle.Underline, GraphicsUnit.Point);
             ForgotLbl.ForeColor = SystemColors.ButtonHighlight;
-            ForgotLbl.Location = new Point(340, 349);
+            ForgotLbl.Location = new Point(340, 383);
             ForgotLbl.Name = "ForgotLbl";
             ForgotLbl.Size = new Size(127, 21);
             ForgotLbl.TabIndex = 1;
             ForgotLbl.Text = "Forgot password";
+            ForgotLbl.Click += ForgotLbl_Click;
             // 
             // PinLbl
             // 
@@ -77,6 +79,7 @@
             PinBox.Name = "PinBox";
             PinBox.Size = new Size(117, 23);
             PinBox.TabIndex = 3;
+            PinBox.TextChanged += PinBox_TextChanged;
             // 
             // UsernameBox
             // 
@@ -84,6 +87,7 @@
             UsernameBox.Name = "UsernameBox";
             UsernameBox.Size = new Size(117, 23);
             UsernameBox.TabIndex = 4;
+            UsernameBox.TextChanged += UsernameBox_TextChanged;
             // 
             // EnterBtn
             // 
@@ -97,11 +101,25 @@
             EnterBtn.UseVisualStyleBackColor = false;
             EnterBtn.Click += EnterBtn_Click;
             // 
+            // ContactLbl
+            // 
+            ContactLbl.AutoSize = true;
+            ContactLbl.Cursor = Cursors.Hand;
+            ContactLbl.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point);
+            ContactLbl.ForeColor = Color.Red;
+            ContactLbl.Location = new Point(304, 347);
+            ContactLbl.Name = "ContactLbl";
+            ContactLbl.Size = new Size(205, 25);
+            ContactLbl.TabIndex = 6;
+            ContactLbl.Text = "Contact your manager!";
+            ContactLbl.Click += ContactLbl_Click;
+            // 
             // Login
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveCaptionText;
+            Controls.Add(ContactLbl);
             Controls.Add(EnterBtn);
             Controls.Add(UsernameBox);
             Controls.Add(PinBox);
@@ -110,6 +128,7 @@
             Controls.Add(UsernameLbl);
             Name = "Login";
             Size = new Size(863, 586);
+            Load += Login_Load;
             ResumeLayout(false);
             PerformLayout();
         }
@@ -122,5 +141,6 @@
         private TextBox PinBox;
         private TextBox UsernameBox;
         private Button EnterBtn;
+        private Label ContactLbl;
     }
 }
