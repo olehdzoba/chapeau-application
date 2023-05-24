@@ -12,7 +12,7 @@ namespace ChapeauService
     {
         private EmployeeDao employeeDao = new EmployeeDao();
 
-        public List<Employee> GetAllEmployees(EmployeeDao employeeDao)
+        public List<Employee> GetAllEmployees()
         {
             List<Employee> employees = employeeDao.GetAllEmployees();
             return employees;
