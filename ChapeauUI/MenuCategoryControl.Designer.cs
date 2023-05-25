@@ -1,6 +1,6 @@
 ﻿namespace ChapeauUI
 {
-    partial class MenuCategorySeperation
+    partial class MenuCategoryControl
     {
         /// <summary> 
         /// Required designer variable.
