@@ -46,6 +46,7 @@
             btnDinner = new Button();
             btnDrinks = new Button();
             btnBack = new Button();
+            pnlCategoryButtons = new Panel();
             pnlContainer.SuspendLayout();
             pnlOrdered.SuspendLayout();
             pnlMenu.SuspendLayout();
@@ -172,6 +173,7 @@
             // pnlMenu
             // 
             pnlMenu.BackColor = SystemColors.ControlLight;
+            pnlMenu.Controls.Add(pnlCategoryButtons);
             pnlMenu.Controls.Add(flowMenu);
             pnlMenu.Controls.Add(btnLunch);
             pnlMenu.Controls.Add(btnDinner);
@@ -185,10 +187,10 @@
             // 
             flowMenu.AutoScroll = true;
             flowMenu.FlowDirection = FlowDirection.TopDown;
-            flowMenu.Location = new Point(11, 86);
+            flowMenu.Location = new Point(11, 119);
             flowMenu.Name = "flowMenu";
             flowMenu.Padding = new Padding(0, 10, 20, 10);
-            flowMenu.Size = new Size(534, 477);
+            flowMenu.Size = new Size(534, 444);
             flowMenu.TabIndex = 4;
             flowMenu.WrapContents = false;
             // 
@@ -232,6 +234,13 @@
             btnBack.UseVisualStyleBackColor = true;
             btnBack.Click += btnBack_Click;
             // 
+            // pnlCategoryButtons
+            // 
+            pnlCategoryButtons.Location = new Point(11, 80);
+            pnlCategoryButtons.Name = "pnlCategoryButtons";
+            pnlCategoryButtons.Size = new Size(534, 33);
+            pnlCategoryButtons.TabIndex = 5;
+            // 
             // OrderView
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -268,5 +277,6 @@
         private Label lblTotal;
         private Label label1;
         private Button btnComment;
+        private Panel pnlCategoryButtons;
     }
 }
