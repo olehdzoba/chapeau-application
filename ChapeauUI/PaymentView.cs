@@ -12,21 +12,17 @@ using System.Windows.Forms;
 
 namespace ChapeauUI
 {
-    public partial class PayingTheBill : UserControl
+    public partial class PaymentView : UserControl
     {
         //fixed :D
         private ChapeauLayout layout;
        
-        public PayingTheBill(ChapeauLayout layout)
+        public PaymentView(ChapeauLayout layout)
         {
             this.layout = layout;
             InitializeComponent();
         }
 
-        private void label1_Click(object sender, EventArgs e)
-        {
-
-        }
 
         int amount = 0; //declare
 

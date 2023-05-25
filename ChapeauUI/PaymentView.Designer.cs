@@ -1,6 +1,6 @@
 ﻿namespace ChapeauUI
 {
-    partial class PayingTheBill
+    partial class PaymentView
     {
         /// <summary> 
         /// Required designer variable.
@@ -187,12 +187,12 @@
             this.btnBack2.Text = "Back";
             this.btnBack2.UseVisualStyleBackColor = true;
             // 
-            // PayingTheBill
+            // PaymentView
             // 
             this.Controls.Add(this.btnBack2);
             this.Controls.Add(this.lblBling);
             this.Controls.Add(this.panel2);
-            this.Name = "PayingTheBill";
+            this.Name = "PaymentView";
             this.Size = new System.Drawing.Size(981, 518);
             this.panel2.ResumeLayout(false);
             this.panel4.ResumeLayout(false);

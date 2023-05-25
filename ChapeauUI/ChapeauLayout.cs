@@ -9,6 +9,7 @@ namespace ChapeauUI
         private LoginView loginView;
         private RestaurauntView restaurantView;
         private KitchenView kitchenView;
+        private PaymentView paymentView;
 
         public ChapeauLayout()
         {
@@ -16,6 +17,8 @@ namespace ChapeauUI
             loginView = new LoginView(this);
             restaurantView = new RestaurauntView(this);
             kitchenView = new KitchenView(this);
+            paymentView = new PaymentView(this);
+
 
             InitializeComponent();
             InitializeViews();
@@ -40,6 +43,10 @@ namespace ChapeauUI
         {
             return restaurantView;
         }
+        public PaymentView GetPaymentView()
+        {
+            return paymentView;
+        }
 
         private void InitializeViews()
         {
@@ -48,7 +55,8 @@ namespace ChapeauUI
                 orderView,
                 loginView,
                 restaurantView,
-                kitchenView
+                kitchenView,
+                paymentView
             };
 
             foreach (UserControl view in views)
@@ -88,6 +96,11 @@ namespace ChapeauUI
         private void kitchenViewToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ShowView(kitchenView);
+        }
+
+        private void payingTheBillToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowView(paymentView);
         }
     }
 }
