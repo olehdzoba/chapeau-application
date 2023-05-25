@@ -24,22 +24,27 @@ namespace ChapeauUI
             this.layout = layout;
         }
 
-        public void LoadMenu(MenuCard menuCard)
+        public void LoadMenu(MenuCardType menuCard, MenuCategoryType menuCategory)
         {
             flowMenu.Controls.Clear();
 
-            List<MenuItem> menuItems = MenuItemsService.GetByMenu(menuCard);
+            List<MenuCategory> menuCategories = MenuCategoryService.GetCardCategories(menuCard);
+            List<MenuItem> menuItems = MenuItemService.GetByCardAndCategory(menuCard, menuCategory);
 
-            MenuCategory? currentCategory = null;
+            // create buttons for categories
+
+
+            // creat the menu itself
+            MenuCategoryType? currentCategory = null;
 
             foreach (MenuItem item in menuItems)
             {
-                if (currentCategory == null || item.MenuCategory != currentCategory)
+                if (currentCategory == null || item.MenuCategoryType != currentCategory)
                 {
                     // create a new control for a new category
-                    MenuCategoryControl menuCategorySeperation = new MenuCategoryControl(item.MenuCategory);
+                    MenuCategoryControl menuCategorySeperation = new MenuCategoryControl(item.MenuCategoryType);
                     flowMenu.Controls.Add(menuCategorySeperation);
-                    currentCategory = item.MenuCategory;
+                    currentCategory = item.MenuCategoryType;
                 }
 
                 MenuItemControl pickableMenuItem = new MenuItemControl(item, this);
@@ -100,17 +105,17 @@ namespace ChapeauUI
 
         private void btnLunch_Click(object sender, EventArgs e)
         {
-            LoadMenu(MenuCard.Lunch);
+            LoadMenu(MenuCardType.Lunch);
         }
 
         private void btnDinner_Click(object sender, EventArgs e)
         {
-            LoadMenu(MenuCard.Dinner);
+            LoadMenu(MenuCardType.Dinner);
         }
 
         private void btnDrinks_Click(object sender, EventArgs e)
         {
-            LoadMenu(MenuCard.Drinks);
+            LoadMenu(MenuCardType.Drinks);
         }
 
         private void btnDiscard_Click(object sender, EventArgs e)
