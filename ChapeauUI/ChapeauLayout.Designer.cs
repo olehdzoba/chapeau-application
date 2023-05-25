@@ -1,6 +1,6 @@
 ﻿namespace ChapeauUI
 {
-    partial class ChapeauForm
+    partial class ChapeauLayout
     {
         /// <summary>
         ///  Required designer variable.

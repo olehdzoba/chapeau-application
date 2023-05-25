@@ -14,12 +14,14 @@ namespace ChapeauUI
 {
     public partial class OrderView : UserControl
     {
+        private ChapeauLayout layout;
         private List<MenuItem> orderedItems = new List<MenuItem>();
         private Dictionary<MenuItem, string> orderComments = new Dictionary<MenuItem, string>();
 
-        public OrderView()
+        public OrderView(ChapeauLayout layout)
         {
             InitializeComponent();
+            this.layout = layout;
         }
 
         public void LoadMenu(MenuCard menuCard)
@@ -92,6 +94,7 @@ namespace ChapeauUI
 
         private void RedirectBack()
         {
+            layout.ShowView(layout.GetRestaurauntView());
             // redirect to restaurant view
         }
 

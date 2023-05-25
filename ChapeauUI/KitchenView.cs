@@ -15,8 +15,11 @@ namespace ChapeauUI
 {
     public partial class KitchenView : UserControl
     {
-        public KitchenView()
+        private ChapeauLayout layout;
+
+        public KitchenView(ChapeauLayout layout)
         {
+            this.layout = layout;
             InitializeComponent();
             LoadOrders();
         }
