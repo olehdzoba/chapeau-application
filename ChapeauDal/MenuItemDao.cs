@@ -53,5 +53,34 @@ namespace ChapeauDAL
 
             return menuItems;
         }
+
+        public MenuItem GetMenuItemById(int menuItemId)
+        {
+            string query = "SELECT * FROM MENU_ITEMS WHERE ItemId = @ItemId";
+            DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter("@ItemId", menuItemId));
+
+            if (dataTable.Rows.Count == 0)
+            {
+                return null; // MenuItem not found
+            }
+
+            DataRow row = dataTable.Rows[0];
+
+            Enum.TryParse((string)row["MenuCategory"], out MenuCategory menuCategory);
+            Enum.TryParse((string)row["Type"], out MenuItemType type);
+
+            MenuItem menuItem = new MenuItem()
+            {
+                ItemId = (int)row["ItemId"],
+                Name = (string)row["Name"],
+                StockQuantity = (int)row["StockQuantity"],
+                Type = type,
+                Price = (decimal)row["Price"],
+                Vat = (double)row["VAT"],
+                MenuCategory = menuCategory
+            };
+
+            return menuItem;
+        }
     }
 }

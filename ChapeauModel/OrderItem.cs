@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ChapeauModel
 {
-    internal class OrderItem
+    public class OrderItem
     {
         public MenuItem MenuItem { get; set; }
         public OrderItemStatus Status { get; set; }
