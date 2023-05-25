@@ -1,6 +1,6 @@
 ﻿namespace ChapeauUI
 {
-    partial class PickableMenuItem
+    partial class MenuItemControl
     {
         /// <summary> 
         /// Required designer variable.

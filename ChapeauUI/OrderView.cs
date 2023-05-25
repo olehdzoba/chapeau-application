@@ -35,17 +35,17 @@ namespace ChapeauUI
                 if (currentCategory == null || item.MenuCategory != currentCategory)
                 {
                     // create a new control for a new category
-                    MenuCategorySeperation menuCategorySeperation = new MenuCategorySeperation(item.MenuCategory);
+                    MenuCategoryControl menuCategorySeperation = new MenuCategoryControl(item.MenuCategory);
                     flowMenu.Controls.Add(menuCategorySeperation);
                     currentCategory = item.MenuCategory;
                 }
 
-                PickableMenuItem pickableMenuItem = new PickableMenuItem(item, this);
+                MenuItemControl pickableMenuItem = new MenuItemControl(item, this);
                 flowMenu.Controls.Add(pickableMenuItem);
             }
         }
 
-        public void UpdateOrderedItem(PickableMenuItem pickableItem, bool addingItem)
+        public void UpdateOrderedItem(MenuItemControl pickableItem, bool addingItem)
         {
             if (addingItem) orderedItems.Add((MenuItem)pickableItem.Tag);
             else orderedItems.Remove((MenuItem)pickableItem.Tag);

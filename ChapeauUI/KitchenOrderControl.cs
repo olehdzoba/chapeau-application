@@ -12,9 +12,9 @@ using System.Windows.Forms;
 
 namespace ChapeauUI
 {
-    public partial class KitchenOrder : UserControl
+    public partial class KitchenOrderControl : UserControl
     {
-        public KitchenOrder(Order order)
+        public KitchenOrderControl(Order order)
         {
             InitializeComponent();
             LoadOrder(order);
@@ -34,12 +34,12 @@ namespace ChapeauUI
                 if (currentCategory == null || orderItem.MenuItem.MenuCategory != currentCategory)
                 {
                     // Create a new control for a new category
-                    MenuCategorySeperation menuCategorySeperation = new MenuCategorySeperation(orderItem.MenuItem.MenuCategory);
+                    MenuCategoryControl menuCategorySeperation = new MenuCategoryControl(orderItem.MenuItem.MenuCategory);
                     flowOrder.Controls.Add(menuCategorySeperation);
                     currentCategory = orderItem.MenuItem.MenuCategory;
                 }
 
-                KitchenOrderMenuItem kitchenOrderMenuItem = new KitchenOrderMenuItem(orderItem);
+                OrderItemControl kitchenOrderMenuItem = new OrderItemControl(orderItem);
 
                 flowOrder.Controls.Add(kitchenOrderMenuItem);
             }
