@@ -1,6 +1,6 @@
 ﻿namespace ChapeauUI
 {
-    partial class SeatingGuests
+    partial class RestaurauntView
     {
         /// <summary> 
         /// Required designer variable.
@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SeatingGuests));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(RestaurauntView));
             Table1 = new Button();
             Table2 = new Button();
             Table3 = new Button();
