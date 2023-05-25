@@ -10,11 +10,10 @@ namespace ChapeauModel
     {
         public int ItemId { get; set; }
         public string Name { get; set; }
-        public MenuCard MenuCard { get; set; }
-        public MenuCategory MenuCategory { get; set; }
         public int StockQuantity { get; set; }
         public MenuItemType Type { get; set; }
         public decimal Price { get; set; }
         public double Vat { get; set; }
+        public MenuCategory MenuCategory { get; set; }
     }
 }

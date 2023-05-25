@@ -14,75 +14,87 @@ namespace ChapeauUI
 {
     public partial class OrderView : UserControl
     {
-        private List<OrderedItem> orderedItems = new List<OrderedItem>();
+        private ChapeauLayout layout;
+        private List<MenuItem> orderedItems = new List<MenuItem>();
+        private Dictionary<MenuItem, string> orderComments = new Dictionary<MenuItem, string>();
 
-        public OrderView()
+        public OrderView(ChapeauLayout layout)
         {
             InitializeComponent();
+            this.layout = layout;
         }
 
         public void LoadMenu(MenuCard menuCard)
         {
-            foreach (PickableMenuItem pickableMenuItem in flowMenu.Controls)
-            {
-                pickableMenuItem.Unsubscribe();
-            }
-
             flowMenu.Controls.Clear();
 
             List<MenuItem> menuItems = MenuItemsService.GetByMenu(menuCard);
 
+            MenuCategory? currentCategory = null;
+
             foreach (MenuItem item in menuItems)
             {
-                PickableMenuItem pickableMenuItem = new PickableMenuItem(item, this);
+                if (currentCategory == null || item.MenuCategory != currentCategory)
+                {
+                    // create a new control for a new category
+                    MenuCategoryControl menuCategorySeperation = new MenuCategoryControl(item.MenuCategory);
+                    flowMenu.Controls.Add(menuCategorySeperation);
+                    currentCategory = item.MenuCategory;
+                }
+
+                MenuItemControl pickableMenuItem = new MenuItemControl(item, this);
                 flowMenu.Controls.Add(pickableMenuItem);
             }
         }
 
-        public void UpdateOrderedItem(PickableMenuItem pickableItem)
+        public void UpdateOrderedItem(MenuItemControl pickableItem, bool addingItem)
         {
+            if (addingItem) orderedItems.Add((MenuItem)pickableItem.Tag);
+            else orderedItems.Remove((MenuItem)pickableItem.Tag);
 
-            OrderedItem? orderedItem = orderedItems.Find(item => item.ItemId == ((MenuItem)pickableItem.Tag).ItemId);
-
-            if (orderedItem != null)
-            {
-                orderedItem.Count = pickableItem.Count;
-            }
-            else
-            {
-                MenuItem menuItem = (MenuItem)pickableItem.Tag;
-
-                orderedItem = new OrderedItem()
-                {
-                    ItemId = menuItem.ItemId,
-                    Name = menuItem.Name,
-                    Count = 1,
-                };
-                orderedItems.Add(orderedItem);
-            }
-
-            RefreshOrderedItems();
+            RenderOrderedItems();
+            UpdateTotalPrice();
         }
 
-        private void RefreshOrderedItems()
+        private void RenderOrderedItems()
         {
             listOrdered.Items.Clear();
+            btnComment.Enabled = false;
 
-            foreach (OrderedItem item in orderedItems)
+            foreach (MenuItem item in orderedItems.Distinct())
             {
+                int count = orderedItems.Count(ordered => item == ordered);
+
+                string comment = orderComments.ContainsKey(item) ? orderComments[item] : "";
+                if (comment.Length > 0) MessageBox.Show(comment);
+
                 ListViewItem li = new ListViewItem(new string[]
                 {
                     item.Name,
-                    item.Count.ToString()
+                    count.ToString()
                 });
 
                 li.Tag = item;
+
                 listOrdered.Items.Add(li);
             }
         }
 
+        private void UpdateTotalPrice()
+        {
+            decimal totalPrice = 0;
+
+            foreach (MenuItem item in orderedItems)
+            {
+                totalPrice += item.Price;
+            }
+
+            lblTotal.Text = totalPrice.ToString("c2");
+        }
+
         private void RedirectBack()
         {
+            layout.ShowView(layout.GetRestaurauntView());
             // redirect to restaurant view
         }
 
@@ -121,6 +133,34 @@ namespace ChapeauUI
         private void btnBack_Click(object sender, EventArgs e)
         {
             RedirectBack();
+        }
+
+        private void listOrdered_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (listOrdered.SelectedItems.Count > 0)
+            {
+                btnComment.Enabled = true;
+            }
+            else
+            {
+                btnComment.Enabled = false;
+            }
+        }
+
+        private void btnComment_Click(object sender, EventArgs e)
+        {
+            MenuItem menuItem = (MenuItem)listOrdered.SelectedItems[0].Tag;
+
+            string initialPrompt = "";
+            if (orderComments.ContainsKey(menuItem))
+            {
+                initialPrompt = orderComments[menuItem];
+            }
+
+            string userComment = Microsoft.VisualBasic.Interaction.InputBox($"Adding comment to: {menuItem.Name}", "Prompt", initialPrompt);
+            orderComments[menuItem] = userComment;
+
+            RenderOrderedItems();
         }
     }
 }

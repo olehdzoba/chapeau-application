@@ -6,11 +6,11 @@ using System.Threading.Tasks;
 
 namespace ChapeauModel
 {
-    public enum OrderItemStutus
+    public enum OrderItemStatus
     {
-        Opened = 0,
-        Preparing = 1,
-        Ready = 2,
-        Served = 3
+        Opened,
+        Preparing,
+        Ready,
+        Served
     }
 }
