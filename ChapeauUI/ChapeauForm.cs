@@ -6,9 +6,10 @@ namespace ChapeauUI
     public partial class ChapeauForm : Form
     {
         private OrderView orderView = new OrderView();
-        private Login login = new Login();
-        private SeatingGuests seatingGuests = new SeatingGuests();
+        private LoginView loginView = new LoginView();
+        private RestaurauntView restaurantView = new RestaurauntView();
         private KitchenView kitchenView = new KitchenView();
+
         public ChapeauForm()
         {
             InitializeComponent();
@@ -20,8 +21,8 @@ namespace ChapeauUI
             List<UserControl> views = new List<UserControl>()
             {
                 orderView,
-                login,
-                seatingGuests,
+                loginView,
+                restaurantView,
                 kitchenView
             };
 
@@ -51,12 +52,12 @@ namespace ChapeauUI
 
         private void logInToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            ShowView(login);
+            ShowView(loginView);
         }
 
         private void seatingGuestsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            ShowView(seatingGuests);
+            ShowView(restaurantView);
         }
 
         private void kitchenViewToolStripMenuItem_Click(object sender, EventArgs e)
