@@ -1,5 +1,4 @@
-﻿using ChapeauDal;
-using ChapeauModel;
+﻿using ChapeauModel;
 using System;
 using System.Collections.Generic;
 using System.Data;
