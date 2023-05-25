@@ -11,13 +11,13 @@ using System.Windows.Forms;
 
 namespace ChapeauUI
 {
-    public partial class PickableMenuItem : UserControl
+    public partial class MenuItemControl : UserControl
     {
         private OrderView orderView;
 
         public int Count { get; private set; }
 
-        public PickableMenuItem(MenuItem menuItem, OrderView orderView)
+        public MenuItemControl(MenuItem menuItem, OrderView orderView)
         {
             InitializeComponent();
             this.orderView = orderView;

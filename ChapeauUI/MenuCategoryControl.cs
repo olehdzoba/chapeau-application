@@ -11,9 +11,9 @@ using System.Windows.Forms;
 
 namespace ChapeauUI
 {
-    public partial class MenuCategorySeperation : UserControl
+    public partial class MenuCategoryControl : UserControl
     {
-        public MenuCategorySeperation(MenuCategory category)
+        public MenuCategoryControl(MenuCategory category)
         {
             InitializeComponent();
             lblCategory.Text = category.ToDisplayString();
