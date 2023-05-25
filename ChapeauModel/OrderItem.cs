@@ -6,10 +6,11 @@ using System.Threading.Tasks;
 
 namespace ChapeauModel
 {
-    public class OrderedItem
+    public class OrderItem
     {
-        public int ItemId { get; set; } 
-        public string Name { get; set; }
+        public MenuItem MenuItem { get; set; }
+        public OrderItemStatus Status { get; set; }
         public int Count { get; set; }
+        public string Comment { get; set; }
     }
 }
