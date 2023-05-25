@@ -16,5 +16,10 @@ namespace ChapeauService
         {
             return orderDao.GetLatestFive();
         }
+
+        public static Order GetOrderWithItems(int itemId)
+        {
+            return orderDao.GetOrderWithItems(itemId);
+        }
     }
 }

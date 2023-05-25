@@ -36,10 +36,9 @@
             // pnlKitchen
             // 
             pnlKitchen.Controls.Add(kitchenTableLayout);
-            pnlKitchen.Location = new Point(2, 13);
-            pnlKitchen.Margin = new Padding(3, 2, 3, 2);
+            pnlKitchen.Location = new Point(2, 17);
             pnlKitchen.Name = "pnlKitchen";
-            pnlKitchen.Size = new Size(975, 502);
+            pnlKitchen.Size = new Size(1114, 669);
             pnlKitchen.TabIndex = 0;
             // 
             // kitchenTableLayout
@@ -53,19 +52,21 @@
             kitchenTableLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
             kitchenTableLayout.Dock = DockStyle.Fill;
             kitchenTableLayout.Location = new Point(0, 0);
+            kitchenTableLayout.Margin = new Padding(3, 4, 3, 4);
             kitchenTableLayout.Name = "kitchenTableLayout";
             kitchenTableLayout.RowCount = 1;
             kitchenTableLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            kitchenTableLayout.Size = new Size(975, 502);
+            kitchenTableLayout.Size = new Size(1114, 669);
             kitchenTableLayout.TabIndex = 0;
             // 
             // KitchenLayoutPanel
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(pnlKitchen);
+            Margin = new Padding(3, 4, 3, 4);
             Name = "KitchenLayoutPanel";
-            Size = new Size(981, 518);
+            Size = new Size(1121, 691);
             pnlKitchen.ResumeLayout(false);
             ResumeLayout(false);
         }

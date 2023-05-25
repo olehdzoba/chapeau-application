@@ -26,14 +26,18 @@ namespace ChapeauUI
             kitchenTableLayout.Controls.Clear();
             List<Order> orders = OrderService.GetLatestFive();
 
+            MessageBox.Show(orders.Count.ToString());
 
             for (int i = 0; i < Math.Min(orders.Count, 5); i++)
             {
+
+                MessageBox.Show(i.ToString());
                 Order order = orders[i];
                 KitchenOrder kitchenOrder = new KitchenOrder(order);
 
+                //kitchenTableLayout.Controls.Add(new Label() { Text = $"Item: {i}"}, i, 0);
                 kitchenTableLayout.Controls.Add(kitchenOrder, i, 0);
-                kitchenTableLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f / Math.Min(orders.Count, 5)));
+                //kitchenTableLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f / Math.Min(orders.Count, 5)));
             }
         }
     }
