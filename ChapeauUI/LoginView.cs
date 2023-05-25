@@ -16,7 +16,7 @@ namespace ChapeauUI
     public partial class LoginView : UserControl
     {
         private ChapeauLayout layout;
-        private List<Employee> employees = new List<Employee>();
+        
         private EmployeeService employeeService = new EmployeeService();
         
         public LoginView(ChapeauLayout layout)
@@ -27,21 +27,27 @@ namespace ChapeauUI
 
         private void EnterBtn_Click(object sender, EventArgs e)
         {
-            employees = employeeService.GetAllEmployees();
+            
+            Employee employee = employeeService.GetEmployeeByUsername(UsernameBox.Text);
 
-            foreach (Employee emp in employees)
+            if(employee == null || employee.PasswordHash != PinBox.Text)
             {
-                //if(emp.FirstName == userUsername)          
-                //{
-                //    if (emp.Password == userPassword)
-                //    {
-                //        this.Hide();
-                //        RestaurauntView sg = new RestaurauntView();
-                //        sg.Show();
-                //    }
-                //}
+                MessageBox.Show("Invalid credentials");
+                return;
             }
+
+            if(employee.Position == "Waiter")
+            {
+                layout.ShowView(layout.GetRestaurauntView());
+            }
+            if (employee.Position == "Chef")
+            {
+                layout.ShowView(layout.GetKitchenView());
+            }
+            
         }
+
+
 
         private void Login_Load(object sender, EventArgs e)
         {
