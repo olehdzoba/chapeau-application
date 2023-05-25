@@ -15,7 +15,13 @@ namespace ChapeauUI
     public partial class PayingTheBill : UserControl
     {
         //fixed :D
+        private ChapeauLayout layout;
        
+        public PayingTheBill(ChapeauLayout layout)
+        {
+            this.layout = layout;
+            InitializeComponent();
+        }
 
         private void label1_Click(object sender, EventArgs e)
         {
