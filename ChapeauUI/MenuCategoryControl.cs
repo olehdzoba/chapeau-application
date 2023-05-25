@@ -13,7 +13,7 @@ namespace ChapeauUI
 {
     public partial class MenuCategoryControl : UserControl
     {
-        public MenuCategoryControl(MenuCategory category)
+        public MenuCategoryControl(MenuCategoryType category)
         {
             InitializeComponent();
             lblCategory.Text = category.ToDisplayString();

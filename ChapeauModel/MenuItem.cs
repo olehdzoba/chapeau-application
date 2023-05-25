@@ -14,6 +14,6 @@ namespace ChapeauModel
         public MenuItemType Type { get; set; }
         public decimal Price { get; set; }
         public double Vat { get; set; }
-        public MenuCategory MenuCategory { get; set; }
+        public MenuCategoryType MenuCategoryType { get; set; }
     }
 }

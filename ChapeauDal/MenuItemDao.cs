@@ -5,14 +5,13 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using ChapeauDal;
 using ChapeauModel;
 
 namespace ChapeauDAL
 {
     public class MenuItemDao : BaseDao
     {
-        public List<MenuItem> GetByMenu(MenuCard card)
+        public List<MenuItem> GetByCardAndCategory(MenuCardType card, MenuCategoryType category)
         {
             string query = @"SELECT MENU_ITEMS.ItemId, MENU_ITEMS.[Name], StockQuantity, [Type], Price, Vat, MENU_CATEGORIES.[Name] AS MenuCategory 
                                 FROM MENU_ITEMS
@@ -34,10 +33,10 @@ namespace ChapeauDAL
 
             foreach (DataRow row in dataTable.Rows)
             {
-                Enum.TryParse((string)row["MenuCategory"], out MenuCategory menuCategory);
+                Enum.TryParse((string)row["MenuCategory"], out MenuCategoryType menuCategory);
                 Enum.TryParse((string)row["Type"], out MenuItemType type);
 
-                MenuItem drink = new MenuItem()
+                MenuItem item = new MenuItem()
                 {
                     ItemId = (int)row["ItemId"],
                     Name = (string)row["Name"],
@@ -45,10 +44,10 @@ namespace ChapeauDAL
                     Type = type,
                     Price = (decimal)row["Price"],
                     Vat = (double)row["VAT"],
-                    MenuCategory = menuCategory,
+                    MenuCategoryType = menuCategory,
                 };
 
-                menuItems.Add(drink);
+                menuItems.Add(item);
             }
 
             return menuItems;
@@ -66,7 +65,7 @@ namespace ChapeauDAL
 
             DataRow row = dataTable.Rows[0];
 
-            Enum.TryParse((string)row["MenuCategory"], out MenuCategory menuCategory);
+            Enum.TryParse((string)row["MenuCategory"], out MenuCategoryType menuCategory);
             Enum.TryParse((string)row["Type"], out MenuItemType type);
 
             MenuItem menuItem = new MenuItem()
@@ -77,7 +76,7 @@ namespace ChapeauDAL
                 Type = type,
                 Price = (decimal)row["Price"],
                 Vat = (double)row["VAT"],
-                MenuCategory = menuCategory
+                MenuCategoryType = menuCategory
             };
 
             return menuItem;
