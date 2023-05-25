@@ -12,8 +12,11 @@ namespace ChapeauUI
 {
     public partial class RestaurauntView : UserControl
     {
-        public RestaurauntView()
+        private ChapeauLayout layout;
+
+        public RestaurauntView(ChapeauLayout layout)
         {
+            this.layout = layout;
             InitializeComponent();
         }
     }

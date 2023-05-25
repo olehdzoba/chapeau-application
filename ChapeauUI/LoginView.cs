@@ -15,11 +15,13 @@ namespace ChapeauUI
 {
     public partial class LoginView : UserControl
     {
+        private ChapeauLayout layout;
         private List<Employee> employees = new List<Employee>();
         private EmployeeService employeeService = new EmployeeService();
         
-        public LoginView()
+        public LoginView(ChapeauLayout layout)
         {
+            this.layout = layout;
             InitializeComponent();
         }
 

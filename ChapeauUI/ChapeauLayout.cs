@@ -3,17 +3,42 @@ using ChapeauModel;
 
 namespace ChapeauUI
 {
-    public partial class ChapeauForm : Form
+    public partial class ChapeauLayout : Form
     {
-        private OrderView orderView = new OrderView();
-        private LoginView loginView = new LoginView();
-        private RestaurauntView restaurantView = new RestaurauntView();
-        private KitchenView kitchenView = new KitchenView();
+        private OrderView orderView;
+        private LoginView loginView;
+        private RestaurauntView restaurantView;
+        private KitchenView kitchenView;
 
-        public ChapeauForm()
+        public ChapeauLayout()
         {
+            orderView = new OrderView(this);
+            loginView = new LoginView(this);
+            restaurantView = new RestaurauntView(this);
+            kitchenView = new KitchenView(this);
+
             InitializeComponent();
             InitializeViews();
+        }
+
+        public OrderView GetOrderView()
+        {
+            return orderView;
+        }
+
+        public LoginView GetLoginView()
+        {
+            return loginView;
+        }
+
+        public KitchenView GetKitchenView()
+        {
+            return kitchenView;
+        }
+
+        public RestaurauntView GetRestaurauntView()
+        {
+            return restaurantView;
         }
 
         private void InitializeViews()
@@ -34,7 +59,7 @@ namespace ChapeauUI
             }
         }
 
-        private void ShowView(UserControl view)
+        public void ShowView(UserControl view)
         {
             view.Show();
             view.BringToFront();
