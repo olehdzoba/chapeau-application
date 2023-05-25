@@ -15,9 +15,6 @@ namespace ChapeauUI
 {
     public partial class LoginView : UserControl
     {
-        private string userUsername;
-        private string userPassword;
-
         private List<Employee> employees = new List<Employee>();
         private EmployeeService employeeService = new EmployeeService();
         
@@ -28,24 +25,25 @@ namespace ChapeauUI
 
         private void EnterBtn_Click(object sender, EventArgs e)
         {
-            foreach(Employee emp in employees)
+            employees = employeeService.GetAllEmployees();
+
+            foreach (Employee emp in employees)
             {
-                if(emp.FirstName == userUsername)          
-                {
-                    if (emp.Password == userPassword)
-                    {
-                        this.Hide();
-                        RestaurauntView sg = new RestaurauntView();
-                        sg.Show();
-                    }
-                }
+                //if(emp.FirstName == userUsername)          
+                //{
+                //    if (emp.Password == userPassword)
+                //    {
+                //        this.Hide();
+                //        RestaurauntView sg = new RestaurauntView();
+                //        sg.Show();
+                //    }
+                //}
             }
         }
 
         private void Login_Load(object sender, EventArgs e)
         {
             ContactLbl.Hide();
-            employees = employeeService.GetAllEmployees();
         }
 
         private void ForgotLbl_Click(object sender, EventArgs e)
@@ -56,16 +54,6 @@ namespace ChapeauUI
         private void ContactLbl_Click(object sender, EventArgs e)
         {
             ContactLbl.Hide();
-        }
-
-        private void UsernameBox_TextChanged(object sender, EventArgs e)
-        {
-            userUsername = UsernameBox.Text;
-        }
-
-        private void PinBox_TextChanged(object sender, EventArgs e)
-        {
-            userPassword = PinBox.Text;
         }
     }
 }
