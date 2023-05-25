@@ -76,6 +76,7 @@
             kitchenViewToolStripMenuItem.Name = "kitchenViewToolStripMenuItem";
             kitchenViewToolStripMenuItem.Size = new Size(86, 20);
             kitchenViewToolStripMenuItem.Text = "Kitchen view";
+            kitchenViewToolStripMenuItem.Click += kitchenViewToolStripMenuItem_Click;
             // 
             // barViewToolStripMenuItem
             // 

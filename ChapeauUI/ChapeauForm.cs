@@ -8,6 +8,7 @@ namespace ChapeauUI
         private OrderView orderView = new OrderView();
         private Login login = new Login();
         private SeatingGuests seatingGuests = new SeatingGuests();
+        private KitchenLayoutPanel kitchenLayoutPanel = new KitchenLayoutPanel();
         public ChapeauForm()
         {
             InitializeComponent();
@@ -54,6 +55,11 @@ namespace ChapeauUI
         private void seatingGuestsToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ShowView(seatingGuests);
+        }
+
+        private void kitchenViewToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowView(kitchenLayoutPanel);
         }
     }
 }
