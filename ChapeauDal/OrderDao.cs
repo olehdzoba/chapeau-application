@@ -75,7 +75,7 @@ namespace ChapeauDAL
             {
                 OrderItem orderItem = new OrderItem()
                 {
-                    MenuItem = menuItemDao.GetMenuItemById((int)orderItemRow["MenuItemId"]),
+                    MenuItem = menuItemDao.GetMenuItemById((int)orderItemRow["ItemId"]),
                     Status = (OrderItemStatus)Enum.Parse(typeof(OrderItemStatus), (string)orderItemRow["Status"]),
                     Count = (int)orderItemRow["Count"],
                     Comment = (string)orderItemRow["Comment"]

@@ -1,4 +1,5 @@
 ﻿using ChapeauModel;
+using ChapeauService;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -16,12 +17,15 @@ namespace ChapeauUI
         public KitchenOrder(Order order)
         {
             InitializeComponent();
-            LoadOrder (order);
+            LoadOrder(order);
         }
 
         public void LoadOrder(Order order)
         {
             flowOrder.Controls.Clear();
+
+            order = OrderService.GetOrderWithItems(order.Id);
+            //order.OrderItems = orderSErved.GetOrderItems(order.id);
 
             MenuCategory? currentCategory = null;
 

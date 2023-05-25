@@ -14,5 +14,10 @@ namespace ChapeauModel
         public DateTime PlacementTime { get; set; }
         public int EmployeeNumber { get; set; }
         public int BillId { get; set; }
+
+        public Order()
+        {
+            OrderItems = new List<OrderItem>();
+        }
     }
 }

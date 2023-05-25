@@ -22,6 +22,7 @@ namespace ChapeauUI
             views.Add(orderView);
             views.Add(login);
             views.Add(seatingGuests);
+            views.Add(kitchenLayoutPanel);
 
             foreach (UserControl view in views)
             {
