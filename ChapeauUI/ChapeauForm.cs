@@ -22,7 +22,7 @@ namespace ChapeauUI
             // ARTEM: I did fix it so you can see it when you click on the strip menu button
             // although, you need to make it a normal user control as any other one
             // the next line should be removed accordingly
-            paymentView.InitializeComponent();
+            paymentView.InitializeComponent(); // i made the Initializecomponent public class, idk hwo to make it otherwise
             views.Add(paymentView);
 
             foreach (UserControl view in views)
