@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace ChapeauUI
 {
-    public partial class SeatingGuests : UserControl
+    public partial class RestaurauntView : UserControl
     {
-        public SeatingGuests()
+        public RestaurauntView()
         {
             InitializeComponent();
         }

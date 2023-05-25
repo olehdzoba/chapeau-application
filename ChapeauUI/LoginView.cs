@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace ChapeauUI
 {
-    public partial class Login : UserControl
+    public partial class LoginView : UserControl
     {
         private string userUsername;
         private string userPassword;
@@ -21,7 +21,7 @@ namespace ChapeauUI
         private List<Employee> employees = new List<Employee>();
         private EmployeeService employeeService = new EmployeeService();
         
-        public Login()
+        public LoginView()
         {
             InitializeComponent();
         }
@@ -35,7 +35,7 @@ namespace ChapeauUI
                     if (emp.Password == userPassword)
                     {
                         this.Hide();
-                        SeatingGuests sg = new SeatingGuests();
+                        RestaurauntView sg = new RestaurauntView();
                         sg.Show();
                     }
                 }
