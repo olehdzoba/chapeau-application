@@ -11,11 +11,11 @@ using System.Windows.Forms;
 
 namespace ChapeauUI
 {
-    public partial class KitchenOrderMenuItem : UserControl
+    public partial class OrderItemControl : UserControl
     {
         public OrderItem OrderItem { get; }
 
-        public KitchenOrderMenuItem(OrderItem orderItem)
+        public OrderItemControl(OrderItem orderItem)
         {
             InitializeComponent();
             OrderItem = orderItem;

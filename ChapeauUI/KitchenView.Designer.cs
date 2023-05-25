@@ -1,6 +1,6 @@
 ﻿namespace ChapeauUI
 {
-    partial class KitchenLayoutPanel
+    partial class KitchenView
     {
         /// <summary> 
         /// Required designer variable.

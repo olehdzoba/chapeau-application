@@ -13,9 +13,9 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace ChapeauUI
 {
-    public partial class KitchenLayoutPanel : UserControl
+    public partial class KitchenView : UserControl
     {
-        public KitchenLayoutPanel()
+        public KitchenView()
         {
             InitializeComponent();
             LoadOrders();
@@ -33,7 +33,7 @@ namespace ChapeauUI
 
                 MessageBox.Show(i.ToString());
                 Order order = orders[i];
-                KitchenOrder kitchenOrder = new KitchenOrder(order);
+                KitchenOrderControl kitchenOrder = new KitchenOrderControl(order);
 
                 //kitchenTableLayout.Controls.Add(new Label() { Text = $"Item: {i}"}, i, 0);
                 kitchenTableLayout.Controls.Add(kitchenOrder, i, 0);

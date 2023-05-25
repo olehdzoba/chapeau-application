@@ -1,6 +1,6 @@
 ﻿namespace ChapeauUI
 {
-    partial class KitchenOrderMenuItem
+    partial class OrderItemControl
     {
         /// <summary> 
         /// Required designer variable.
