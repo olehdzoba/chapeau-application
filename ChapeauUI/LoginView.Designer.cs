@@ -79,7 +79,7 @@
             PinBox.Name = "PinBox";
             PinBox.Size = new Size(117, 23);
             PinBox.TabIndex = 3;
-            PinBox.TextChanged += PinBox_TextChanged;
+            
             // 
             // UsernameBox
             // 
@@ -87,7 +87,7 @@
             UsernameBox.Name = "UsernameBox";
             UsernameBox.Size = new Size(117, 23);
             UsernameBox.TabIndex = 4;
-            UsernameBox.TextChanged += UsernameBox_TextChanged;
+            
             // 
             // EnterBtn
             // 
