@@ -6,12 +6,9 @@ using System.Threading.Tasks;
 
 namespace ChapeauModel
 {
-    public enum MenuCard
+    public class MenuCategory
     {
-        Lunch,
-        Dinner,
-        Drinks
-    }    
+        public string CategoryCode { get; set; }
+        public string Name { get; set; }
+    }
 }
-
-
