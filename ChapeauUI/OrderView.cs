@@ -105,17 +105,17 @@ namespace ChapeauUI
 
         private void btnLunch_Click(object sender, EventArgs e)
         {
-            LoadMenu(MenuCardType.Lunch);
+            //LoadMenu(MenuCardType.Lunch);
         }
 
         private void btnDinner_Click(object sender, EventArgs e)
         {
-            LoadMenu(MenuCardType.Dinner);
+            //LoadMenu(MenuCardType.Dinner);
         }
 
         private void btnDrinks_Click(object sender, EventArgs e)
         {
-            LoadMenu(MenuCardType.Drinks);
+            //LoadMenu(MenuCardType.Drinks);
         }
 
         private void btnDiscard_Click(object sender, EventArgs e)
