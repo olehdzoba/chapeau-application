@@ -8,12 +8,13 @@ namespace ChapeauModel
 {
     public class Order
     {
-        public List<OrderItem> OrderItems { get; set; }
         public int Id { get; set; }
         public int Number { get; set; }
         public DateTime PlacementTime { get; set; }
         public int EmployeeNumber { get; set; }
-        public int BillId { get; set; }
+        public int TableId { get; set; }
+        public int? BillId { get; set; }
+        public List<OrderItem> OrderItems { get; set; }
 
         public Order()
         {
