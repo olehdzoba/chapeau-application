@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
 using ChapeauModel;
@@ -13,7 +14,7 @@ namespace ChapeauDAL
     {
         public List<MenuItem> GetByCardAndCategory(MenuCardType card, MenuCategoryType category)
         {
-            string query = @"SELECT MENU_ITEMS.ItemId, MENU_ITEMS.[Name], StockQuantity, [Type], Price, Vat, MENU_CATEGORIES.[Name] AS MenuCategory 
+            string query = @"SELECT MENU_ITEMS.ItemId, MENU_ITEMS.[Name], ShortName, StockQuantity, [Type], Price, Vat, MENU_CATEGORIES.[Name] AS MenuCategory 
                                 FROM MENU_ITEMS
                                     JOIN MENU_CATEGORIES ON MENU_CATEGORIES.CategoryCode = MENU_ITEMS.CategoryCode
 		                            JOIN CARD_ITEMS ON CARD_ITEMS.ItemId = MENU_ITEMS.ItemId
@@ -41,6 +42,7 @@ namespace ChapeauDAL
                 {
                     ItemId = (int)row["ItemId"],
                     Name = (string)row["Name"],
+                    ShortName = DBNull.Value.Equals(row["ShortName"]) ? null : (string)row["ShortName"],
                     StockQuantity = (int)row["StockQuantity"],
                     Type = type,
                     Price = (decimal)row["Price"],

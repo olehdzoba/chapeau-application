@@ -16,6 +16,19 @@ namespace ChapeauModel
         public int? BillId { get; set; }
         public List<OrderItem> OrderItems { get; set; }
 
+        public decimal TotalPrice
+        {
+            get
+            {
+                decimal totalPrice = 0;
+                foreach (OrderItem item in OrderItems)
+                {
+                    totalPrice += item.MenuItem.Price * item.Count;
+                }
+                return totalPrice;
+            }
+        }
+
         public Order()
         {
             OrderItems = new List<OrderItem>();

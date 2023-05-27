@@ -33,20 +33,18 @@
             btnPlace = new Button();
             btnDiscard = new Button();
             pnlOrdered = new Panel();
+            flowOrder = new FlowLayoutPanel();
             btnComment = new Button();
             lblTotal = new Label();
             label1 = new Label();
             lblOrder = new Label();
-            listOrdered = new ListView();
-            columnHeader1 = new ColumnHeader();
-            columnHeader2 = new ColumnHeader();
             pnlMenu = new Panel();
+            flowCategoryButtons = new FlowLayoutPanel();
             flowMenu = new FlowLayoutPanel();
             btnLunch = new Button();
             btnDinner = new Button();
             btnDrinks = new Button();
             btnBack = new Button();
-            pnlCategoryButtons = new Panel();
             pnlContainer.SuspendLayout();
             pnlOrdered.SuspendLayout();
             pnlMenu.SuspendLayout();
@@ -98,15 +96,22 @@
             // pnlOrdered
             // 
             pnlOrdered.BackColor = SystemColors.ControlLight;
+            pnlOrdered.Controls.Add(flowOrder);
             pnlOrdered.Controls.Add(btnComment);
             pnlOrdered.Controls.Add(lblTotal);
             pnlOrdered.Controls.Add(label1);
             pnlOrdered.Controls.Add(lblOrder);
-            pnlOrdered.Controls.Add(listOrdered);
             pnlOrdered.Location = new Point(604, 81);
             pnlOrdered.Name = "pnlOrdered";
             pnlOrdered.Size = new Size(488, 483);
             pnlOrdered.TabIndex = 5;
+            // 
+            // flowOrder
+            // 
+            flowOrder.Location = new Point(21, 52);
+            flowOrder.Name = "flowOrder";
+            flowOrder.Size = new Size(445, 391);
+            flowOrder.TabIndex = 9;
             // 
             // btnComment
             // 
@@ -145,35 +150,14 @@
             lblOrder.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
             lblOrder.Location = new Point(21, 18);
             lblOrder.Name = "lblOrder";
-            lblOrder.Size = new Size(129, 31);
+            lblOrder.Size = new Size(135, 31);
             lblOrder.TabIndex = 5;
-            lblOrder.Text = "Order #002";
-            // 
-            // listOrdered
-            // 
-            listOrdered.Columns.AddRange(new ColumnHeader[] { columnHeader1, columnHeader2 });
-            listOrdered.Location = new Point(21, 55);
-            listOrdered.MultiSelect = false;
-            listOrdered.Name = "listOrdered";
-            listOrdered.Size = new Size(445, 385);
-            listOrdered.TabIndex = 4;
-            listOrdered.UseCompatibleStateImageBehavior = false;
-            listOrdered.View = View.Details;
-            listOrdered.SelectedIndexChanged += listOrdered_SelectedIndexChanged;
-            // 
-            // columnHeader1
-            // 
-            columnHeader1.Text = "Menu Item";
-            columnHeader1.Width = 350;
-            // 
-            // columnHeader2
-            // 
-            columnHeader2.Text = "Count";
+            lblOrder.Text = "Order Items";
             // 
             // pnlMenu
             // 
             pnlMenu.BackColor = SystemColors.ControlLight;
-            pnlMenu.Controls.Add(pnlCategoryButtons);
+            pnlMenu.Controls.Add(flowCategoryButtons);
             pnlMenu.Controls.Add(flowMenu);
             pnlMenu.Controls.Add(btnLunch);
             pnlMenu.Controls.Add(btnDinner);
@@ -182,6 +166,13 @@
             pnlMenu.Name = "pnlMenu";
             pnlMenu.Size = new Size(560, 576);
             pnlMenu.TabIndex = 4;
+            // 
+            // flowCategoryButtons
+            // 
+            flowCategoryButtons.Location = new Point(11, 80);
+            flowCategoryButtons.Name = "flowCategoryButtons";
+            flowCategoryButtons.Size = new Size(534, 33);
+            flowCategoryButtons.TabIndex = 5;
             // 
             // flowMenu
             // 
@@ -234,13 +225,6 @@
             btnBack.UseVisualStyleBackColor = true;
             btnBack.Click += btnBack_Click;
             // 
-            // pnlCategoryButtons
-            // 
-            pnlCategoryButtons.Location = new Point(11, 80);
-            pnlCategoryButtons.Name = "pnlCategoryButtons";
-            pnlCategoryButtons.Size = new Size(534, 33);
-            pnlCategoryButtons.TabIndex = 5;
-            // 
             // OrderView
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -265,9 +249,6 @@
         private Button btnDiscard;
         private Panel pnlOrdered;
         private Label lblOrder;
-        private ListView listOrdered;
-        private ColumnHeader columnHeader1;
-        private ColumnHeader columnHeader2;
         private Panel pnlMenu;
         private Button btnLunch;
         private Button btnDinner;
@@ -277,6 +258,7 @@
         private Label lblTotal;
         private Label label1;
         private Button btnComment;
-        private Panel pnlCategoryButtons;
+        private FlowLayoutPanel flowCategoryButtons;
+        private FlowLayoutPanel flowOrder;
     }
 }
