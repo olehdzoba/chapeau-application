@@ -11,32 +11,39 @@ namespace ChapeauDAL
 {
     public class EmployeeDao : BaseDao
     {
-        public List<Employee> GetAllEmployees()
+        public Employee GetEmployeeByName(string name)
         {
-            string query = @"SELECT EmployeeNumber, FirstName, LastName, PasswordHash FROM EMPLOYEES";
+            string query = @"SELECT EmployeeNumber, FirstName , LastName, Position, PasswordSalt, PasswordHash, IsAdmin FROM EMPLOYEES WHERE FirstName = @name";
 
-            return ReadTables(ExecuteSelectQuery(query, new SqlParameter[0]));
+            return ReadTables(ExecuteSelectQuery(query, new SqlParameter[]
+            {
+                new SqlParameter("@name", name)
+            }));
         }
 
 
-        private List<Employee> ReadTables(DataTable dataTable)
+        private Employee ReadTables(DataTable dataTable)
         {
-            List<Employee> employees = new List<Employee>();
-
-            foreach (DataRow dr in dataTable.Rows)
+            if(dataTable.Rows.Count == 0)
             {
-                Employee employee = new Employee()
-                {
-                    ID = (int)dr["EmployeeNumber"],
-                    FirstName = (string)dr["FirstName"],
-                    LastName = (string)dr["LastName"],
-                    Password = (string)dr["PasswordHash"]
-                };
-
-                employees.Add(employee);
+                return null;
             }
 
-            return employees;
+            DataRow dr = dataTable.Rows[0];
+            
+            Employee employee = new Employee()
+            {
+                ID = (int)dr["EmployeeNumber"],
+                FirstName = ((string)dr["FirstName"]).Trim(),
+                LastName = (string)dr["LastName"],
+                PasswordHash = ((string)dr["PasswordHash"]).Trim(),
+                PasswordSalt = (string)dr["PasswordSalt"],
+                Position = ((string)dr["Position"]).Trim(),
+                IsAdmin = (bool)dr["IsAdmin"]
+            };
+            
+            return employee;
+
         }
     }
 }

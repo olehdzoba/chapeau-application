@@ -12,10 +12,10 @@ namespace ChapeauService
     {
         private EmployeeDao employeeDao = new EmployeeDao();
 
-        public List<Employee> GetAllEmployees()
+        public Employee GetEmployeeByUsername(string username)
         {
-            List<Employee> employees = employeeDao.GetAllEmployees();
-            return employees;
+            Employee employee = employeeDao.GetEmployeeByName(username);
+            return employee;
         }
     }
 }
