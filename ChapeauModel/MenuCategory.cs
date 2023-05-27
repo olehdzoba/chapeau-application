@@ -10,5 +10,6 @@ namespace ChapeauModel
     {
         public string CategoryCode { get; set; }
         public string Name { get; set; }
+        public MenuCategoryType Type { get; set; }  
     }
 }
