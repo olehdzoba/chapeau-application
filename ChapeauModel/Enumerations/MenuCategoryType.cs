@@ -16,6 +16,6 @@ namespace ChapeauModel
         SpiritDrinks,
         CoffeeTea,
         SoftDrinks,
-        Entrements
+        Entremets
     }
 }

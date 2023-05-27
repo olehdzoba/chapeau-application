@@ -18,12 +18,13 @@ namespace ChapeauDAL
                                     JOIN MENU_CATEGORIES ON MENU_CATEGORIES.CategoryCode = MENU_ITEMS.CategoryCode
 		                            JOIN CARD_ITEMS ON CARD_ITEMS.ItemId = MENU_ITEMS.ItemId
 		                            JOIN MENU_CARDS ON CARD_ITEMS.CardCode = MENU_CARDS.CardCode
-	                            WHERE MENU_CARDS.[Name] = @MenuCard
+	                            WHERE MENU_CARDS.[Name] = @MenuCard AND MENU_CATEGORIES.[Name] = @MenuCategory
 	                            ORDER BY MENU_CATEGORIES.NumericOrder, MENU_ITEMS.ItemId;";
 
             return ReadTables(ExecuteSelectQuery(query, new SqlParameter[]
             {
-                new SqlParameter("@MenuCard", card.ToString())
+                new SqlParameter("@MenuCard", card.ToString()),
+                new SqlParameter("@MenuCategory", category.ToString())
             }));
         }
 
