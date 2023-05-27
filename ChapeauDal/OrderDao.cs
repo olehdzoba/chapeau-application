@@ -38,7 +38,8 @@ namespace ChapeauDAL
                     Number = (int)row["ordernumber"],
                     PlacementTime = (DateTime)row["placementtime"],
                     EmployeeNumber = (int)row["employeenumber"],
-                    BillId = (int)row["billid"]
+                    TableId = (int)row["tableid"],
+                    BillId = DBNull.Value.Equals(row["billid"]) ? null : (int)row["billid"]
                 };
 
                 orders.Add(order);
@@ -65,7 +66,8 @@ namespace ChapeauDAL
                 Number = (int)orderRow["OrderNumber"],
                 PlacementTime = (DateTime)orderRow["PlacementTime"],
                 EmployeeNumber = (int)orderRow["EmployeeNumber"],
-                BillId = (int)orderRow["BillId"]
+                TableId = (int)orderRow["TableId"],
+                BillId = DBNull.Value.Equals(orderRow["billid"]) ? null : (int)orderRow["billid"]
             };
 
             string orderItemsQuery = "SELECT * FROM ORDER_ITEMS WHERE OrderId = @OrderId";
@@ -75,10 +77,13 @@ namespace ChapeauDAL
             {
                 OrderItem orderItem = new OrderItem()
                 {
-                    MenuItem = menuItemDao.GetMenuItemById((int)orderItemRow["ItemId"]),
+                    OrderItemId = (int)orderItemRow["OrderItemId"],
+                    OrderId = (int)orderItemRow["OrderId"],
+                    ItemId = (int)orderItemRow["ItemId"],
                     Status = (OrderItemStatus)Enum.Parse(typeof(OrderItemStatus), (string)orderItemRow["Status"]),
                     Count = (int)orderItemRow["Count"],
-                    Comment = (string)orderItemRow["Comment"]
+                    Comment = (string)orderItemRow["Comment"],
+                    MenuItem = menuItemDao.GetMenuItemById((int)orderItemRow["ItemId"]),
                 };
 
                 order.OrderItems.Add(orderItem);
