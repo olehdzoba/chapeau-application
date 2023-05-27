@@ -19,5 +19,10 @@ namespace ChapeauUI
             this.layout = layout;
             InitializeComponent();
         }
+
+        private void LogoutBtn_Click(object sender, EventArgs e)
+        {
+            layout.ShowView(layout.GetLoginView());
+        }
     }
 }
