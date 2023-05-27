@@ -1,13 +1,60 @@
-﻿using System;
+﻿using ChapeauModel;
+using System;
 using System.Collections.Generic;
+using System.Data.SqlClient;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace ChapeauDAL
 {
-    public class OrderItemDao
+    public class OrderItemDao : BaseDao
     {
+        private MenuItemDao menuItemDao = new MenuItemDao();
 
+        public List<OrderItem> GetOrderItems(Order order)
+        {
+            List<OrderItem> orderItems = new List<OrderItem>();
+
+            string query = "SELECT * FROM ORDER_ITEMS WHERE OrderId = @OrderId";
+            DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter("@OrderId", order.Id));
+
+            foreach (DataRow row in dataTable.Rows)
+            {
+                OrderItem orderItem = new OrderItem()
+                {
+                    OrderItemId = (int)row["OrderItemId"],
+                    OrderId = (int)row["OrderId"],
+                    ItemId = (int)row["ItemId"],
+                    Status = (OrderItemStatus)Enum.Parse(typeof(OrderItemStatus), (string)row["Status"]),
+                    Count = (int)row["Count"],
+                    Comment = (string)row["Comment"],
+                    MenuItem = menuItemDao.GetMenuItemById((int)row["ItemId"]),
+                };
+
+                orderItems.Add(orderItem);
+            }
+
+            return orderItems;
+        }
+
+        public void SaveOrderItems(int orderId, List<OrderItem> orderItems)
+        {
+            string query = @"INSERT INTO ORDER_ITEMS (OrderId, ItemId, Status, Count, Comment)
+                                VALUES (@OrderId, @ItemId, @Status, @Count, @Comment)";
+
+            foreach (OrderItem orderItem in orderItems)
+            {
+                ExecuteEditQuery(query, new SqlParameter[]
+                {
+                    new SqlParameter("@OrderId", orderId),
+                    new SqlParameter("@ItemId", orderItem.MenuItem.ItemId),
+                    new SqlParameter("@Status", orderItem.Status.ToString()),
+                    new SqlParameter("@Count", orderItem.Count),
+                    new SqlParameter("@Comment", orderItem.Comment)
+                });
+            }
+        }
     }
 }

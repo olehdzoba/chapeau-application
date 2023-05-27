@@ -17,9 +17,19 @@ namespace ChapeauService
             return orderDao.GetLatestFive();
         }
 
-        public static Order GetOrderWithItems(int itemId)
+        public static Order GetOneOrder(int orderId)
         {
-            return orderDao.GetOrderWithItems(itemId);
+            return orderDao.GetOneOrder(orderId);
+        }
+
+        public static int GetLastOrderNumber()
+        {
+            return orderDao.GetLastOrderNumber();
+        }
+
+        public static void PlaceOrder(Order order)
+        {
+            orderDao.SaveOrder(order);
         }
     }
 }
