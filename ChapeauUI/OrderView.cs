@@ -18,6 +18,7 @@ namespace ChapeauUI
         private ChapeauLayout layout;
 
         private Order currentOrder = new Order();
+        private OrderItem? selectedOrderItem;
 
         private MenuCardType currentMenuCard;
         private MenuCategoryType currentMenuCategory;
@@ -52,10 +53,12 @@ namespace ChapeauUI
             RenderMenuItems(menuCard, menuCategory);
         }
 
+
         public void UpdateOrderedItem(MenuItem menuItem, bool isAddingItem)
         {
             OrderItem? found = currentOrder.OrderItems.Find(ordered => ordered.MenuItem.ItemId == menuItem.ItemId);
-             
+
+            // TODO: very hard to read
             if (found == null)
             {
                 if (!isAddingItem) return;
@@ -69,12 +72,14 @@ namespace ChapeauUI
                 };
 
                 currentOrder.OrderItems.Add(ordered);
-            } else
+            }
+            else
             {
                 if (isAddingItem)
                 {
                     found.Count++;
-                } else
+                }
+                else
                 {
                     found.Count--;
                     if (found.Count == 0)
@@ -83,18 +88,24 @@ namespace ChapeauUI
                     }
                 }
             }
-            
+
             RenderOrderedItems();
             RenderMenuItems(currentMenuCard, currentMenuCategory);
             UpdateTotalPrice();
         }
-        
+
+        public void TriggerSelectItem(MenuItem menuItem)
+        {
+            btnComment.Enabled = true;
+            selectedOrderItem = currentOrder.OrderItems.Find(ordered => ordered.MenuItem.ItemId == menuItem.ItemId);
+        }
+
         private void RenderCategoryButtons(MenuCardType menuCard)
         {
             List<MenuCategoryType> menuCategories = MenuCategoryService.GetCardCategories(menuCard);
 
             flowCategoryButtons.Controls.Clear();
-            
+
             foreach (MenuCategoryType menuCategory in menuCategories)
             {
                 MenuCategoryButtonControl menuCategoryButtonControl = new MenuCategoryButtonControl(
@@ -126,7 +137,7 @@ namespace ChapeauUI
                 if (currentCategory == null || menuItem.MenuCategoryType != currentCategory)
                 {
                     MenuCategoryControl menuCategoryControl = new MenuCategoryControl(menuItem.MenuCategoryType);
-                 
+
                     flowMenu.Controls.Add(menuCategoryControl);
                     currentCategory = menuItem.MenuCategoryType;
                 }
@@ -153,20 +164,34 @@ namespace ChapeauUI
 
         private void UpdateTotalPrice()
         {
-            decimal totalPrice = 0;
-
-            foreach (OrderItem item in currentOrder.OrderItems)
-            {
-                totalPrice += item.MenuItem.Price * item.Count;
-            }
-
-            lblTotal.Text = totalPrice.ToString("c2");
+            lblTotal.Text = currentOrder.TotalPrice.ToString("c2");
         }
 
         private void RedirectBack()
         {
+            // TODO: prevent or confirm if the order has been started
             layout.ShowView(layout.GetRestaurauntView());
-            // redirect to restaurant view
+        }
+
+        // ====================================================
+        // == Event Handlers
+        // ====================================================
+
+        private void btnComment_Click(object sender, EventArgs e)
+        {
+            if (selectedOrderItem == null) return;
+
+            PromptDialog prompt = new PromptDialog($"Adding comment to: {selectedOrderItem.MenuItem.ShortName}", selectedOrderItem.Comment);
+            prompt.ShowDialog();
+
+            if (prompt.Result == DialogResult.Cancel) return;
+
+            selectedOrderItem.Comment = prompt.Value;
+
+            selectedOrderItem = null;
+            btnComment.Enabled = false;
+
+            RenderOrderedItems();
         }
 
         private void btnLunch_Click(object sender, EventArgs e)
@@ -184,12 +209,17 @@ namespace ChapeauUI
             LoadMenu(MenuCardType.Drinks, MenuCategoryType.SoftDrinks);
         }
 
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+            RedirectBack();
+        }
+
         private void btnDiscard_Click(object sender, EventArgs e)
         {
             DialogResult result = MessageBox.Show("Are you sure you want to discard the order?", "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (result == DialogResult.Yes)
             {
-                // ...
+                // TODO: discard order
             }
 
             RedirectBack();
@@ -197,41 +227,10 @@ namespace ChapeauUI
 
         private void btnPlace_Click(object sender, EventArgs e)
         {
+            // TODO: place order
+
             MessageBox.Show("Order has been placed!");
             RedirectBack();
-        }
-
-        private void btnBack_Click(object sender, EventArgs e)
-        {
-            RedirectBack();
-        }
-
-        private void listOrdered_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            //if (listOrdered.SelectedItems.Count > 0)
-            //{
-            //    btnComment.Enabled = true;
-            //}
-            //else
-            //{
-            //    btnComment.Enabled = false;
-            //}
-        }
-
-        private void btnComment_Click(object sender, EventArgs e)
-        {
-            //MenuItem menuItem = (MenuItem)listOrdered.SelectedItems[0].Tag;
-
-            //string initialPrompt = "";
-            //if (orderComments.ContainsKey(menuItem))
-            //{
-            //    initialPrompt = orderComments[menuItem];
-            //}
-
-            //string userComment = Microsoft.VisualBasic.Interaction.InputBox($"Adding comment to: {menuItem.Name}", "Prompt", initialPrompt);
-            //orderComments[menuItem] = userComment;
-
-            //RenderOrderedItems();
         }
     }
 }

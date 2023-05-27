@@ -1,4 +1,5 @@
 ﻿using ChapeauModel;
+using System.Windows.Forms;
 
 namespace ChapeauUI
 {
@@ -23,11 +24,11 @@ namespace ChapeauUI
             this.menuItem = menuItem;
             this.currentCount = initialCount;
 
-            lblItemName.Text = isWithinOrder && menuItem.ShortName != null ? menuItem.ShortName : menuItem.Name;
+            lblItemName.Text = isWithinOrder ? menuItem.ShortName : menuItem.Name;
             lblPrice.Text = menuItem.Price.ToString("c2");
             lblCount.Text = initialCount.ToString();
-            
-            Width = parentWidth;
+
+            Width = parentWidth - 10;
             lblItemName.MaximumSize = new Size(lblPrice.Location.X, 0);
 
             if (comment == null || comment.Length == 0) flowContainer.Controls.Remove(lblComment);
@@ -40,8 +41,24 @@ namespace ChapeauUI
                 Controls.Remove(btnIncreaseCount);
             }
 
-            // isWithinOrder
+            // allow selecting menu item (for taking comments)
+            if (isWithinOrder)
+            {
+                AttachClickEvent(this);
+            }
+        }
 
+        private void AttachClickEvent(Control parentControl)
+        {
+            parentControl.Click += (s, e) => MenuItemControl_Click(s, e);
+
+            foreach (Control control in parentControl.Controls)
+            {
+                if (control is Button) continue;
+
+                if (control.Controls.Count > 0) AttachClickEvent(control);
+                else control.Click += (s, e) => MenuItemControl_Click(s, e);
+            }
         }
 
         private void UpdateCount(int newCount)
@@ -51,7 +68,7 @@ namespace ChapeauUI
             // if orderView is not passed the button is deleted
             if (orderView == null) throw new Exception("You forgot to pass orderView!");
             orderView.UpdateOrderedItem(menuItem, newCount > currentCount);
-            
+
             currentCount = newCount;
             lblCount.Text = currentCount.ToString();
         }
@@ -64,6 +81,16 @@ namespace ChapeauUI
         private void btnIncreaseCount_Click(object sender, EventArgs e)
         {
             UpdateCount(currentCount + 1);
+        }
+
+        private void MenuItemControl_Click(object sender, EventArgs e)
+        {
+            BackColor = Color.LightGray;
+
+            // can be triggered only within the order list (orderView must be passed)
+            if (orderView == null) throw new Exception("You forgot to pass orderView!");
+
+            orderView.TriggerSelectItem(menuItem);
         }
     }
 }
