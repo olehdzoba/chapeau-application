@@ -10,6 +10,7 @@ namespace ChapeauModel
     {
         public int ItemId { get; set; }
         public string Name { get; set; }
+        public string? ShortName { get; set; }
         public int StockQuantity { get; set; }
         public MenuItemType Type { get; set; }
         public decimal Price { get; set; }
