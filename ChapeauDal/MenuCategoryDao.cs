@@ -11,7 +11,7 @@ namespace ChapeauDAL
 {
     public class MenuCategoryDao : BaseDao
     {
-        public List<MenuCategory> GetCardCategories(MenuCardType card)
+        public List<MenuCategoryType> GetCardCategories(MenuCardType card)
         {
             string query = @"SELECT DISTINCT MENU_CATEGORIES.CategoryCode, MENU_CATEGORIES.[Name] 
                                 FROM MENU_CATEGORIES
@@ -27,22 +27,14 @@ namespace ChapeauDAL
             }));
         }
 
-        private List<MenuCategory> ReadTables(DataTable dataTable)
+        private List<MenuCategoryType> ReadTables(DataTable dataTable)
         {
-            List<MenuCategory> menuCategories = new List<MenuCategory>();
+            List<MenuCategoryType> menuCategories = new List<MenuCategoryType>();
 
             foreach (DataRow row in dataTable.Rows)
             {
                 Enum.TryParse((string)row["Name"], out MenuCategoryType categoryType);
-
-                MenuCategory category = new MenuCategory()
-                {
-                    CategoryCode = (string)row["CategoryCode"],
-                    Name = categoryType.ToDisplayString(),
-                    Type = categoryType
-                };
-
-                menuCategories.Add(category);
+                menuCategories.Add(categoryType);
             }
 
             return menuCategories;

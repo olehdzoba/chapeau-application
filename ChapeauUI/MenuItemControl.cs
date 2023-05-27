@@ -1,50 +1,69 @@
 ﻿using ChapeauModel;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
 
 namespace ChapeauUI
 {
     public partial class MenuItemControl : UserControl
     {
-        private OrderView orderView;
+        const string CommentPrefix = "      - ";
 
-        public int Count { get; private set; }
+        private MenuItem menuItem;
+        public int currentCount;
+        private OrderView? orderView;
 
-        public MenuItemControl(MenuItem menuItem, OrderView orderView)
+        public MenuItemControl(
+            MenuItem menuItem,
+            int initialCount,
+            string comment,
+            int parentWidth,
+            bool isWithinOrder,
+            OrderView? orderView = null)
         {
             InitializeComponent();
             this.orderView = orderView;
+            this.menuItem = menuItem;
+            this.currentCount = initialCount;
 
-            Count = 0;
-
-            lblItemName.Text = menuItem.Name;
+            lblItemName.Text = isWithinOrder && menuItem.ShortName != null ? menuItem.ShortName : menuItem.Name;
             lblPrice.Text = menuItem.Price.ToString("c2");
-            lblCount.Text = Count.ToString();
+            lblCount.Text = initialCount.ToString();
+            
+            Width = parentWidth;
+            lblItemName.MaximumSize = new Size(lblPrice.Location.X, 0);
 
-            Tag = menuItem;
+            if (comment == null || comment.Length == 0) flowContainer.Controls.Remove(lblComment);
+            else lblComment.Text = CommentPrefix + comment;
+
+            // if parent not given remove controls (increase, decrease)
+            if (orderView == null)
+            {
+                Controls.Remove(btnDecreaseCount);
+                Controls.Remove(btnIncreaseCount);
+            }
+
+            // isWithinOrder
+
         }
 
-        private void btnRemove_Click(object sender, EventArgs e)
+        private void UpdateCount(int newCount)
         {
-            if (Count - 1 < 0) return;
-            Count -= 1;
-            orderView.UpdateOrderedItem(this, false);
-            lblCount.Text = Count.ToString();
+            if (newCount < 0) return;
+
+            // if orderView is not passed the button is deleted
+            if (orderView == null) throw new Exception("You forgot to pass orderView!");
+            orderView.UpdateOrderedItem(menuItem, newCount > currentCount);
+            
+            currentCount = newCount;
+            lblCount.Text = currentCount.ToString();
         }
 
-        private void btnAdd_Click(object sender, EventArgs e)
+        private void btnDecreaseCount_Click(object sender, EventArgs e)
         {
-            Count += 1;
-            orderView.UpdateOrderedItem(this, true);
-            lblCount.Text = Count.ToString();
+            UpdateCount(currentCount - 1);
         }
 
+        private void btnIncreaseCount_Click(object sender, EventArgs e)
+        {
+            UpdateCount(currentCount + 1);
+        }
     }
 }
