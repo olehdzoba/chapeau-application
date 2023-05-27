@@ -33,6 +33,7 @@
             btnPlace = new Button();
             btnDiscard = new Button();
             pnlOrdered = new Panel();
+            flowOrder = new FlowLayoutPanel();
             btnComment = new Button();
             lblTotal = new Label();
             label1 = new Label();
@@ -44,7 +45,6 @@
             btnDinner = new Button();
             btnDrinks = new Button();
             btnBack = new Button();
-            flowOrder = new FlowLayoutPanel();
             pnlContainer.SuspendLayout();
             pnlOrdered.SuspendLayout();
             pnlMenu.SuspendLayout();
@@ -106,6 +106,13 @@
             pnlOrdered.Size = new Size(488, 483);
             pnlOrdered.TabIndex = 5;
             // 
+            // flowOrder
+            // 
+            flowOrder.Location = new Point(21, 52);
+            flowOrder.Name = "flowOrder";
+            flowOrder.Size = new Size(445, 391);
+            flowOrder.TabIndex = 9;
+            // 
             // btnComment
             // 
             btnComment.Enabled = false;
@@ -143,9 +150,9 @@
             lblOrder.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
             lblOrder.Location = new Point(21, 18);
             lblOrder.Name = "lblOrder";
-            lblOrder.Size = new Size(129, 31);
+            lblOrder.Size = new Size(135, 31);
             lblOrder.TabIndex = 5;
-            lblOrder.Text = "Order #002";
+            lblOrder.Text = "Order Items";
             // 
             // pnlMenu
             // 
@@ -217,13 +224,6 @@
             btnBack.Text = "Back";
             btnBack.UseVisualStyleBackColor = true;
             btnBack.Click += btnBack_Click;
-            // 
-            // flowOrder
-            // 
-            flowOrder.Location = new Point(21, 52);
-            flowOrder.Name = "flowOrder";
-            flowOrder.Size = new Size(445, 391);
-            flowOrder.TabIndex = 9;
             // 
             // OrderView
             // 
