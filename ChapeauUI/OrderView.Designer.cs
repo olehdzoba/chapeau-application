@@ -33,8 +33,8 @@
             btnPlace = new Button();
             btnDiscard = new Button();
             pnlOrdered = new Panel();
-            flowOrder = new FlowLayoutPanel();
             btnComment = new Button();
+            flowOrder = new FlowLayoutPanel();
             lblTotal = new Label();
             label1 = new Label();
             lblOrder = new Label();
@@ -75,29 +75,37 @@
             // 
             // btnPlace
             // 
+            btnPlace.BackColor = SystemColors.MenuHighlight;
+            btnPlace.FlatStyle = FlatStyle.Flat;
+            btnPlace.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnPlace.ForeColor = Color.White;
             btnPlace.Location = new Point(900, 583);
             btnPlace.Name = "btnPlace";
             btnPlace.Size = new Size(192, 72);
             btnPlace.TabIndex = 7;
             btnPlace.Text = "Place";
-            btnPlace.UseVisualStyleBackColor = true;
+            btnPlace.UseVisualStyleBackColor = false;
             btnPlace.Click += btnPlace_Click;
             // 
             // btnDiscard
             // 
+            btnDiscard.BackColor = Color.OrangeRed;
+            btnDiscard.FlatStyle = FlatStyle.Flat;
+            btnDiscard.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnDiscard.ForeColor = Color.White;
             btnDiscard.Location = new Point(604, 583);
             btnDiscard.Name = "btnDiscard";
             btnDiscard.Size = new Size(212, 72);
             btnDiscard.TabIndex = 6;
             btnDiscard.Text = "Discard";
-            btnDiscard.UseVisualStyleBackColor = true;
+            btnDiscard.UseVisualStyleBackColor = false;
             btnDiscard.Click += btnDiscard_Click;
             // 
             // pnlOrdered
             // 
             pnlOrdered.BackColor = SystemColors.ControlLight;
-            pnlOrdered.Controls.Add(flowOrder);
             pnlOrdered.Controls.Add(btnComment);
+            pnlOrdered.Controls.Add(flowOrder);
             pnlOrdered.Controls.Add(lblTotal);
             pnlOrdered.Controls.Add(label1);
             pnlOrdered.Controls.Add(lblOrder);
@@ -106,23 +114,28 @@
             pnlOrdered.Size = new Size(488, 483);
             pnlOrdered.TabIndex = 5;
             // 
+            // btnComment
+            // 
+            btnComment.BackColor = SystemColors.MenuHighlight;
+            btnComment.Enabled = false;
+            btnComment.FlatStyle = FlatStyle.Flat;
+            btnComment.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            btnComment.ForeColor = Color.White;
+            btnComment.Location = new Point(350, 18);
+            btnComment.Name = "btnComment";
+            btnComment.Size = new Size(116, 31);
+            btnComment.TabIndex = 10;
+            btnComment.Text = "Comment";
+            btnComment.UseVisualStyleBackColor = false;
+            btnComment.Click += btnComment_Click;
+            // 
             // flowOrder
             // 
+            flowOrder.FlowDirection = FlowDirection.TopDown;
             flowOrder.Location = new Point(21, 52);
             flowOrder.Name = "flowOrder";
             flowOrder.Size = new Size(445, 391);
             flowOrder.TabIndex = 9;
-            // 
-            // btnComment
-            // 
-            btnComment.Enabled = false;
-            btnComment.Location = new Point(372, 18);
-            btnComment.Name = "btnComment";
-            btnComment.Size = new Size(94, 29);
-            btnComment.TabIndex = 8;
-            btnComment.Text = "Comment";
-            btnComment.UseVisualStyleBackColor = true;
-            btnComment.Click += btnComment_Click;
             // 
             // lblTotal
             // 
@@ -187,42 +200,58 @@
             // 
             // btnLunch
             // 
+            btnLunch.BackColor = SystemColors.MenuHighlight;
+            btnLunch.FlatStyle = FlatStyle.Flat;
+            btnLunch.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point);
+            btnLunch.ForeColor = Color.White;
             btnLunch.Location = new Point(11, 23);
             btnLunch.Name = "btnLunch";
-            btnLunch.Size = new Size(165, 51);
+            btnLunch.Size = new Size(168, 51);
             btnLunch.TabIndex = 1;
             btnLunch.Text = "Lunch";
-            btnLunch.UseVisualStyleBackColor = true;
+            btnLunch.UseVisualStyleBackColor = false;
             btnLunch.Click += btnLunch_Click;
             // 
             // btnDinner
             // 
-            btnDinner.Location = new Point(203, 23);
+            btnDinner.BackColor = SystemColors.MenuHighlight;
+            btnDinner.FlatStyle = FlatStyle.Flat;
+            btnDinner.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point);
+            btnDinner.ForeColor = Color.White;
+            btnDinner.Location = new Point(195, 23);
             btnDinner.Name = "btnDinner";
-            btnDinner.Size = new Size(154, 51);
+            btnDinner.Size = new Size(168, 51);
             btnDinner.TabIndex = 3;
             btnDinner.Text = "Dinner";
-            btnDinner.UseVisualStyleBackColor = true;
+            btnDinner.UseVisualStyleBackColor = false;
             btnDinner.Click += btnDinner_Click;
             // 
             // btnDrinks
             // 
+            btnDrinks.BackColor = SystemColors.MenuHighlight;
+            btnDrinks.FlatStyle = FlatStyle.Flat;
+            btnDrinks.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point);
+            btnDrinks.ForeColor = Color.White;
             btnDrinks.Location = new Point(377, 23);
             btnDrinks.Name = "btnDrinks";
             btnDrinks.Size = new Size(168, 51);
             btnDrinks.TabIndex = 2;
             btnDrinks.Text = "Drinks";
-            btnDrinks.UseVisualStyleBackColor = true;
+            btnDrinks.UseVisualStyleBackColor = false;
             btnDrinks.Click += btnDrinks_Click;
             // 
             // btnBack
             // 
+            btnBack.BackColor = SystemColors.MenuHighlight;
+            btnBack.FlatStyle = FlatStyle.Flat;
+            btnBack.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            btnBack.ForeColor = Color.White;
             btnBack.Location = new Point(25, 3);
             btnBack.Name = "btnBack";
             btnBack.Size = new Size(99, 48);
             btnBack.TabIndex = 0;
             btnBack.Text = "Back";
-            btnBack.UseVisualStyleBackColor = true;
+            btnBack.UseVisualStyleBackColor = false;
             btnBack.Click += btnBack_Click;
             // 
             // OrderView
@@ -257,8 +286,8 @@
         private FlowLayoutPanel flowMenu;
         private Label lblTotal;
         private Label label1;
-        private Button btnComment;
         private FlowLayoutPanel flowCategoryButtons;
         private FlowLayoutPanel flowOrder;
+        private Button btnComment;
     }
 }

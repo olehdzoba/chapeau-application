@@ -74,23 +74,31 @@
             // btnIncreaseCount
             // 
             btnIncreaseCount.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnIncreaseCount.BackColor = SystemColors.MenuHighlight;
+            btnIncreaseCount.FlatStyle = FlatStyle.Flat;
+            btnIncreaseCount.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            btnIncreaseCount.ForeColor = Color.White;
             btnIncreaseCount.Location = new Point(442, 6);
             btnIncreaseCount.Name = "btnIncreaseCount";
             btnIncreaseCount.Size = new Size(30, 30);
             btnIncreaseCount.TabIndex = 6;
             btnIncreaseCount.Text = "+";
-            btnIncreaseCount.UseVisualStyleBackColor = true;
+            btnIncreaseCount.UseVisualStyleBackColor = false;
             btnIncreaseCount.Click += btnIncreaseCount_Click;
             // 
             // btnDecreaseCount
             // 
             btnDecreaseCount.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnDecreaseCount.BackColor = SystemColors.MenuHighlight;
+            btnDecreaseCount.FlatStyle = FlatStyle.Flat;
+            btnDecreaseCount.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            btnDecreaseCount.ForeColor = Color.White;
             btnDecreaseCount.Location = new Point(375, 6);
             btnDecreaseCount.Name = "btnDecreaseCount";
             btnDecreaseCount.Size = new Size(30, 30);
             btnDecreaseCount.TabIndex = 5;
             btnDecreaseCount.Text = "-";
-            btnDecreaseCount.UseVisualStyleBackColor = true;
+            btnDecreaseCount.UseVisualStyleBackColor = false;
             btnDecreaseCount.Click += btnDecreaseCount_Click;
             // 
             // flowContainer
