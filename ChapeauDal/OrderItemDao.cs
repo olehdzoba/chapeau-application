@@ -26,7 +26,7 @@ namespace ChapeauDAL
                 {
                     OrderItemId = (int)row["OrderItemId"],
                     OrderId = (int)row["OrderId"],
-                    ItemId = (int)row["ItemId"],
+                    //ItemId = (int)row["ItemId"],
                     Status = (OrderItemStatus)Enum.Parse(typeof(OrderItemStatus), (string)row["Status"]),
                     Count = (int)row["Count"],
                     Comment = (string)row["Comment"],

@@ -26,6 +26,8 @@ namespace ChapeauUI
 
             bool isOutOfStock = menuItem.StockQuantity == 0;
 
+            Tag = menuItem;
+
             lblItemName.Text = isWithinOrder ? menuItem.ShortName : menuItem.Name;
             lblPrice.Text = menuItem.Price.ToString("c2");
             lblCount.Text = initialCount.ToString();
@@ -56,6 +58,17 @@ namespace ChapeauUI
             }
         }
 
+        public void SetUpdatedCount(int newCount)
+        {
+            currentCount = newCount;
+            lblCount.Text = currentCount.ToString();
+        }
+
+        public void Deselect()
+        {
+            BackColor = SystemColors.ControlLight;
+        }
+
         private void AttachClickEvent(Control parentControl)
         {
             parentControl.Click += (s, e) => MenuItemControl_Click(s, e);
@@ -82,8 +95,7 @@ namespace ChapeauUI
             if (orderView == null) throw new Exception("You forgot to pass orderView!");
             orderView.UpdateOrderedItem(menuItem, newCount > currentCount);
 
-            currentCount = newCount;
-            lblCount.Text = currentCount.ToString();
+            SetUpdatedCount(newCount);
         }
 
         private void btnDecreaseCount_Click(object sender, EventArgs e)
@@ -98,7 +110,7 @@ namespace ChapeauUI
 
         private void MenuItemControl_Click(object sender, EventArgs e)
         {
-            BackColor = Color.LightGray;
+            BackColor = SystemColors.ActiveCaption;
 
             // can be triggered only within the order list (orderView must be passed)
             if (orderView == null) throw new Exception("You forgot to pass orderView!");
