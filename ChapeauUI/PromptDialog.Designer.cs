@@ -60,6 +60,7 @@
             lblTitle.AutoSize = true;
             lblTitle.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
             lblTitle.Location = new Point(12, 9);
+            lblTitle.MaximumSize = new Size(550, 0);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(61, 28);
             lblTitle.TabIndex = 2;

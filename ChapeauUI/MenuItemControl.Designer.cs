@@ -43,7 +43,7 @@
             lblPrice.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblPrice.AutoSize = true;
             lblPrice.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            lblPrice.Location = new Point(317, 6);
+            lblPrice.Location = new Point(312, 8);
             lblPrice.Name = "lblPrice";
             lblPrice.Size = new Size(57, 23);
             lblPrice.TabIndex = 9;
@@ -54,7 +54,6 @@
             lblItemName.AutoSize = true;
             lblItemName.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
             lblItemName.Location = new Point(3, 0);
-            lblItemName.MaximumSize = new Size(315, 0);
             lblItemName.Name = "lblItemName";
             lblItemName.Size = new Size(156, 25);
             lblItemName.TabIndex = 8;
@@ -65,7 +64,7 @@
             lblCount.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblCount.AutoSize = true;
             lblCount.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            lblCount.Location = new Point(426, 7);
+            lblCount.Location = new Point(410, 8);
             lblCount.Name = "lblCount";
             lblCount.Size = new Size(29, 23);
             lblCount.TabIndex = 7;
@@ -75,23 +74,31 @@
             // btnIncreaseCount
             // 
             btnIncreaseCount.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnIncreaseCount.Location = new Point(454, 5);
+            btnIncreaseCount.BackColor = SystemColors.MenuHighlight;
+            btnIncreaseCount.FlatStyle = FlatStyle.Flat;
+            btnIncreaseCount.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            btnIncreaseCount.ForeColor = Color.White;
+            btnIncreaseCount.Location = new Point(442, 6);
             btnIncreaseCount.Name = "btnIncreaseCount";
-            btnIncreaseCount.Size = new Size(43, 29);
+            btnIncreaseCount.Size = new Size(30, 30);
             btnIncreaseCount.TabIndex = 6;
             btnIncreaseCount.Text = "+";
-            btnIncreaseCount.UseVisualStyleBackColor = true;
+            btnIncreaseCount.UseVisualStyleBackColor = false;
             btnIncreaseCount.Click += btnIncreaseCount_Click;
             // 
             // btnDecreaseCount
             // 
             btnDecreaseCount.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnDecreaseCount.Location = new Point(379, 5);
+            btnDecreaseCount.BackColor = SystemColors.MenuHighlight;
+            btnDecreaseCount.FlatStyle = FlatStyle.Flat;
+            btnDecreaseCount.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            btnDecreaseCount.ForeColor = Color.White;
+            btnDecreaseCount.Location = new Point(375, 6);
             btnDecreaseCount.Name = "btnDecreaseCount";
-            btnDecreaseCount.Size = new Size(42, 29);
+            btnDecreaseCount.Size = new Size(30, 30);
             btnDecreaseCount.TabIndex = 5;
             btnDecreaseCount.Text = "-";
-            btnDecreaseCount.UseVisualStyleBackColor = true;
+            btnDecreaseCount.UseVisualStyleBackColor = false;
             btnDecreaseCount.Click += btnDecreaseCount_Click;
             // 
             // flowContainer
@@ -121,13 +128,14 @@
             AutoScaleMode = AutoScaleMode.Font;
             AutoSize = true;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            BackColor = SystemColors.ControlLight;
             Controls.Add(flowContainer);
             Controls.Add(lblPrice);
             Controls.Add(lblCount);
             Controls.Add(btnIncreaseCount);
             Controls.Add(btnDecreaseCount);
             Name = "MenuItemControl";
-            Size = new Size(500, 48);
+            Size = new Size(479, 48);
             flowContainer.ResumeLayout(false);
             flowContainer.PerformLayout();
             ResumeLayout(false);
