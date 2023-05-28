@@ -20,12 +20,12 @@ namespace ChapeauUI
         private MenuCategoryType menuCategory;
 
         public MenuCategoryButtonControl(
-            OrderView orderView, 
-            MenuCardType menuCard, 
-            MenuCategoryType menuCategory, 
-            int parentWidth, 
-            int parentHeight, 
-            int categoriesCount, 
+            OrderView orderView,
+            MenuCardType menuCard,
+            MenuCategoryType menuCategory,
+            int parentWidth,
+            int parentHeight,
+            int categoriesCount,
             bool isLast)
         {
             InitializeComponent();
