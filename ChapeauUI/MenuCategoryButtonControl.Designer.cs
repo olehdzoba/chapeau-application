@@ -33,12 +33,16 @@
             // 
             // btnCategory
             // 
+            btnCategory.BackColor = SystemColors.MenuHighlight;
+            btnCategory.FlatStyle = FlatStyle.Flat;
+            btnCategory.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            btnCategory.ForeColor = Color.White;
             btnCategory.Location = new Point(0, 0);
             btnCategory.Name = "btnCategory";
             btnCategory.Size = new Size(94, 29);
             btnCategory.TabIndex = 0;
             btnCategory.Text = "[Category]";
-            btnCategory.UseVisualStyleBackColor = true;
+            btnCategory.UseVisualStyleBackColor = false;
             btnCategory.Click += btnCategory_Click;
             // 
             // MenuCategoryButtonControl

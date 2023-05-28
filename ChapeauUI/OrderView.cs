@@ -79,7 +79,13 @@ namespace ChapeauUI
                 if (newCount == 0) RenderOrderedItems();
             }
 
-            if (existingItem != null && newCount != 0) RenderUpdatedCount(menuItem, newCount);
+            if (existingItem != null && newCount != 0)
+            {
+                RenderUpdatedCount(flowOrder, menuItem, newCount);
+            }
+
+            RenderUpdatedCount(flowMenu, menuItem, newCount);
+
             UpdateTotalPrice();
         }
 
@@ -113,7 +119,7 @@ namespace ChapeauUI
             OrderItem foundOrderItem = currentOrder.OrderItems.Find(ordered => ordered.MenuItem.ItemId == menuItem.ItemId);
 
             if (selectedOrderItem != null && selectedOrderItem != foundOrderItem) DeselectOrderedItem(selectedOrderItem);
-            
+
             selectedOrderItem = foundOrderItem;
         }
 
@@ -155,7 +161,6 @@ namespace ChapeauUI
 
         private void RenderMenuItems(MenuCardType menuCard, MenuCategoryType menuCategory)
         {
-            // TODO: create a dedicated function to update count only
             List<MenuItem> menuItems = MenuItemService.GetByCardAndCategory(menuCard, menuCategory);
 
             flowMenu.Controls.Clear();
@@ -185,20 +190,9 @@ namespace ChapeauUI
             }
         }
 
-        private void RenderUpdatedCount(MenuItem menuItem, int newCount)
+        private void RenderUpdatedCount(FlowLayoutPanel parentFlow, MenuItem menuItem, int newCount)
         {
-            foreach (Control control in flowMenu.Controls)
-            {
-                if (control is not MenuItemControl) continue;
-
-                if (((MenuItem)control.Tag).ItemId ==  menuItem.ItemId)
-                {
-                    ((MenuItemControl)control).SetUpdatedCount(newCount);
-                    break;
-                }
-            }
-
-            foreach (Control control in flowOrder.Controls)
+            foreach (Control control in parentFlow.Controls)
             {
                 if (control is not MenuItemControl) continue;
 
@@ -215,19 +209,19 @@ namespace ChapeauUI
             lblTotal.Text = currentOrder.TotalPrice.ToString("c2");
         }
 
+        private void ClearOrder()
+        {
+            currentOrder.OrderItems.Clear();
+            flowOrder.Controls.Clear();
+        }
+
         private void RedirectBack()
         {
             if (currentOrder.OrderItems.Count > 0)
             {
-                ConfirmationDialog confirmation = new ConfirmationDialog("Order contains a few items. If you continue, the order will be discarded. Proceed?");
-                confirmation.ShowDialog();
-
-                if (confirmation.Result == DialogResult.OK)
-                {
-                    currentOrder.OrderItems.Clear();
-                    layout.ShowView(layout.GetRestaurauntView());
-                }
-            } else
+                MessageBox.Show("Order contains a few items. Please discard the order instead!");
+            }
+            else
             {
                 layout.ShowView(layout.GetRestaurauntView());
             }
@@ -242,7 +236,7 @@ namespace ChapeauUI
             if (selectedOrderItem == null) return;
 
             PromptDialog prompt = new PromptDialog($"Adding comment to: {selectedOrderItem.MenuItem.ShortName}", selectedOrderItem.Comment);
-            prompt.ShowDialog();
+            prompt.ShowDialog(this);
 
             if (prompt.Result == DialogResult.Cancel) return;
 
@@ -276,12 +270,19 @@ namespace ChapeauUI
 
         private void btnDiscard_Click(object sender, EventArgs e)
         {
-            ConfirmationDialog confirmation = new ConfirmationDialog("Order contains a few items. If you continue, the order will be discarded. Proceed?");
-            confirmation.ShowDialog();
-
-            if (confirmation.Result == DialogResult.OK)
+            if (currentOrder.OrderItems.Count > 0)
             {
-                currentOrder.OrderItems.Clear();
+                ConfirmationDialog confirmation = new ConfirmationDialog("Do you want to discard the order?");
+                confirmation.ShowDialog(this);
+
+                if (confirmation.Result == DialogResult.OK)
+                {
+                    ClearOrder();
+                    RedirectBack();
+                }
+            }
+            else
+            {
                 RedirectBack();
             }
         }
@@ -296,7 +297,8 @@ namespace ChapeauUI
             OrderService.PlaceOrder(currentOrder);
 
             MessageBox.Show("Order has been placed!");
-            currentOrder.OrderItems.Clear();
+
+            ClearOrder();
             RedirectBack();
         }
     }
