@@ -11,6 +11,7 @@ namespace ChapeauService
     public static class OrderService
     {
         private static OrderDao orderDao = new OrderDao();
+        private static OrderItemDao orderItemDao = new OrderItemDao();
 
         public static List<Order> GetLatestFive()
         {
@@ -30,6 +31,7 @@ namespace ChapeauService
         public static void PlaceOrder(Order order)
         {
             orderDao.SaveOrder(order);
+            orderItemDao.DecreaseItemsFromStock(order.OrderItems);
         }
     }
 }

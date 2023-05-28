@@ -24,6 +24,8 @@ namespace ChapeauUI
             this.menuItem = menuItem;
             this.currentCount = initialCount;
 
+            bool isOutOfStock = menuItem.StockQuantity == 0;
+
             lblItemName.Text = isWithinOrder ? menuItem.ShortName : menuItem.Name;
             lblPrice.Text = menuItem.Price.ToString("c2");
             lblCount.Text = initialCount.ToString();
@@ -35,10 +37,16 @@ namespace ChapeauUI
             else lblComment.Text = CommentPrefix + comment;
 
             // if parent not given remove controls (increase, decrease)
-            if (orderView == null)
+            if (orderView == null || isOutOfStock)
             {
                 Controls.Remove(btnDecreaseCount);
                 Controls.Remove(btnIncreaseCount);
+            }
+
+            if (isOutOfStock)
+            {
+                Controls.Remove(lblCount);
+                lblPrice.Text = "Out of stock";
             }
 
             // allow selecting menu item (for taking comments)
@@ -64,6 +72,11 @@ namespace ChapeauUI
         private void UpdateCount(int newCount)
         {
             if (newCount < 0) return;
+            if (newCount > menuItem.StockQuantity)
+            {
+                MessageBox.Show($"Only {menuItem.StockQuantity} available in the stock!");
+                return;
+            }
 
             // if orderView is not passed the button is deleted
             if (orderView == null) throw new Exception("You forgot to pass orderView!");

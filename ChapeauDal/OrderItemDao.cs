@@ -56,5 +56,20 @@ namespace ChapeauDAL
                 });
             }
         }
+
+        public void DecreaseItemsFromStock(List<OrderItem> orderItems)
+        {
+            string query = @"UPDATE MENU_ITEMS SET StockQuantity = @StockQuantity
+                                WHERE ItemId = @ItemId";
+
+            foreach (OrderItem orderItem in orderItems)
+            {
+                ExecuteEditQuery(query, new SqlParameter[]
+                {
+                    new SqlParameter("@ItemId", orderItem.MenuItem.ItemId),
+                    new SqlParameter("@StockQuantity", orderItem.MenuItem.StockQuantity - orderItem.Count),
+                });
+            }
+        }
     }
 }
