@@ -120,6 +120,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             AutoSize = true;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            BackColor = SystemColors.ControlLight;
             Controls.Add(flowContainer);
             Controls.Add(lblPrice);
             Controls.Add(lblCount);

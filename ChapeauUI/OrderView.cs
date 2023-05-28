@@ -61,19 +61,25 @@ namespace ChapeauUI
         public void UpdateOrderedItem(MenuItem menuItem, bool isAddingItem)
         {
             OrderItem? existingItem = currentOrder.OrderItems.Find(ordered => ordered.MenuItem.ItemId == menuItem.ItemId);
+            int newCount;
 
             if (existingItem == null)
             {
                 if (!isAddingItem) return;
                 AddNewOrderItem(currentOrder, menuItem);
+                newCount = 1;
+
+                RenderOrderedItems();
             }
             else
             {
                 UpdateExistingItem(existingItem, isAddingItem, currentOrder);
+                newCount = existingItem.Count;
+
+                if (newCount == 0) RenderOrderedItems();
             }
 
-            RenderOrderedItems();
-            RenderMenuItems(currentMenuCard, currentMenuCategory);
+            if (existingItem != null && newCount != 0) RenderUpdatedCount(menuItem, newCount);
             UpdateTotalPrice();
         }
 
@@ -103,7 +109,24 @@ namespace ChapeauUI
         public void TriggerSelectItem(MenuItem menuItem)
         {
             btnComment.Enabled = true;
-            selectedOrderItem = currentOrder.OrderItems.Find(ordered => ordered.MenuItem.ItemId == menuItem.ItemId);
+
+            OrderItem foundOrderItem = currentOrder.OrderItems.Find(ordered => ordered.MenuItem.ItemId == menuItem.ItemId);
+
+            if (selectedOrderItem != null && selectedOrderItem != foundOrderItem) DeselectOrderedItem(selectedOrderItem);
+            
+            selectedOrderItem = foundOrderItem;
+        }
+
+        private void DeselectOrderedItem(OrderItem orderItem)
+        {
+            foreach (MenuItemControl control in flowOrder.Controls)
+            {
+                if (((MenuItem)control.Tag).ItemId == orderItem.MenuItem.ItemId)
+                {
+                    control.Deselect();
+                    break;
+                }
+            }
         }
 
         private void RenderCategoryButtons(MenuCardType menuCard)
@@ -159,6 +182,31 @@ namespace ChapeauUI
             {
                 MenuItemControl orderedItem = new MenuItemControl(item.MenuItem, item.Count, item.Comment, flowOrder.Width, true, this);
                 flowOrder.Controls.Add(orderedItem);
+            }
+        }
+
+        private void RenderUpdatedCount(MenuItem menuItem, int newCount)
+        {
+            foreach (Control control in flowMenu.Controls)
+            {
+                if (control is not MenuItemControl) continue;
+
+                if (((MenuItem)control.Tag).ItemId ==  menuItem.ItemId)
+                {
+                    ((MenuItemControl)control).SetUpdatedCount(newCount);
+                    break;
+                }
+            }
+
+            foreach (Control control in flowOrder.Controls)
+            {
+                if (control is not MenuItemControl) continue;
+
+                if (((MenuItem)control.Tag).ItemId == menuItem.ItemId)
+                {
+                    ((MenuItemControl)control).SetUpdatedCount(newCount);
+                    break;
+                }
             }
         }
 
