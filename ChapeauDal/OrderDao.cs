@@ -46,6 +46,33 @@ namespace ChapeauDAL
 
             return orders;
         }
+        public class Bill
+        {
+            public string Name { get; set; }
+            public int Quantity { get; set; }
+            public decimal Price { get; set; }
+            // Add more properties as needed
+        }
+
+        public void SaveBill(Bill bill)
+        {
+            string query = @"INSERT INTO BILLS (Name, Quantity, Price) 
+                    VALUES (@Name, @Quantity, @Price)";
+
+            object scalar = ExecuteEditQuery(query, new SqlParameter[]
+            {
+        new SqlParameter("@Name", bill.Name),
+        new SqlParameter("@Quantity", bill.Quantity),
+        new SqlParameter("@Price", bill.Price),
+            }, true);
+
+            
+        }
+
+        private object ExecuteEditQuery(string query, SqlParameter[] sqlParameters, bool v)
+        {
+            throw new NotImplementedException(); // it was giving an error otherwise
+        }
 
         public Order GetOrderWithItems(int orderId)
         {
