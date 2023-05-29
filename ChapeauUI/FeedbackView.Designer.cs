@@ -1,6 +1,6 @@
 ﻿namespace ChapeauUI
 {
-    partial class Feedback
+    partial class FeedbackView
     {
         /// <summary> 
         /// Required designer variable.
@@ -28,8 +28,16 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
+            this.SuspendLayout();
+            // 
+            // FeedbackView
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Name = "FeedbackView";
+            this.Size = new System.Drawing.Size(777, 512);
+            this.ResumeLayout(false);
+
         }
 
         #endregion
