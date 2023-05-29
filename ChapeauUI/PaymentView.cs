@@ -14,13 +14,25 @@ namespace ChapeauUI
 {
     public partial class PaymentView : UserControl
     {
-        //fixed :D
+        //making the windows for cash payment, cardpayment and feedback open up
         private ChapeauLayout layout;
-       
+        private FeedbackView feedbackView;
+        private CashPayment cashPayment;
+        private CardPayment cardPayment;
+        
+        
+        
+        
         public PaymentView(ChapeauLayout layout)
         {
+            feedbackView = new FeedbackView(this);
+            cashPayment = new CashPayment(this);
+            cardPayment = new CardPayment(this);
+
+
             this.layout = layout;
             InitializeComponent();
+            InitializeViews();
         }
 
 
@@ -56,6 +68,39 @@ namespace ChapeauUI
                 split = enteredSplit;
             }
 
+        }
+
+
+        private void InitializeViews()
+        {
+            List<UserControl> views = new List<UserControl>()
+            {
+               feedbackView,
+               cashPayment,
+               cardPayment
+            };
+
+            foreach (UserControl view in views)
+            {
+                view.Dock = DockStyle.Fill;
+                view.Hide();
+                Controls.Add(view);
+            }
+        }
+        public void ShowView(UserControl view)
+        {
+            view.Show();
+            view.BringToFront();
+            Refresh();
+        }
+        private void btnCash_Click(object sender, EventArgs e)
+        {
+            ShowView(cashPayment);
+        }
+
+        private void btnCard_Click(object sender, EventArgs e)
+        {
+            ShowView(cardPayment);
         }
     }
 }

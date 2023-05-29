@@ -10,11 +10,15 @@ using System.Windows.Forms;
 
 namespace ChapeauUI
 {
-    public partial class Feedback : UserControl
+    public partial class FeedbackView : UserControl
     {
-        public Feedback()
+        private ChapeauLayout layout;
+        public FeedbackView(PaymentView paymentView)
         {
+            this.layout = layout;
             InitializeComponent();
         }
+
+        
     }
 }

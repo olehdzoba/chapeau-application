@@ -12,8 +12,10 @@ namespace ChapeauUI
 {
     public partial class CardPayment : UserControl
     {
-        public CardPayment()
+        private ChapeauLayout layout;
+        public CardPayment(PaymentView paymentView)
         {
+            this.layout = layout;
             InitializeComponent();
         }
     }
