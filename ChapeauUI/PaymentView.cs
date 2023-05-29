@@ -44,7 +44,11 @@ namespace ChapeauUI
             {
                 amount = enteredAmount; // Assign the entered value to the amount variable
             }
-
+            else
+            {
+                MessageBox.Show("Invalid input! Please enter a valid decimal value.");
+                textBox1.Text = ""; // Clear the TextBox
+            }
             textBox1.Text = amount.ToString();
 
         }
@@ -58,7 +62,12 @@ namespace ChapeauUI
             {
                 split = enteredSplit;
             }
-
+            else 
+            {
+                MessageBox.Show("Invalid input! Please enter a valid decimal value.");
+                textBox1.Text = ""; // Clear the TextBox
+            }
+            textBox1.Text = split.ToString();
         }
 
 

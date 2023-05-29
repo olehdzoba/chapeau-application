@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace ChapeauUI
 {
@@ -32,8 +33,10 @@ namespace ChapeauUI
             }
             else
             {
-                // Handle invalid input if necessary
+                MessageBox.Show("Invalid input! Please enter a valid decimal value.");
+                textBox1.Text = ""; // Clear the TextBox
             }
+            textBox1.Text = tip.ToString();
         }
 
     }
