@@ -17,6 +17,7 @@ namespace ChapeauUI
         //making the windows for cash payment, cardpayment and feedback open up
         private ChapeauLayout layout;
         private FeedbackView feedbackView;
+        private List<MenuItem> orderedItems = new List<MenuItem>();
         private CashPayment cashPayment;
         private CardPayment cardPayment;
         
@@ -40,16 +41,16 @@ namespace ChapeauUI
 
         private void textBox1_TextChanged(object sender, EventArgs e)
         {
-            if (decimal.TryParse(textBox1.Text, out decimal enteredAmount))
+            if (decimal.TryParse(boxTotal.Text, out decimal enteredAmount))
             {
                 amount = enteredAmount; // Assign the entered value to the amount variable
             }
             else
             {
                 MessageBox.Show("Invalid input! Please enter a valid decimal value.");
-                textBox1.Text = ""; // Clear the TextBox
+                boxTotal.Text = ""; // Clear the TextBox
             }
-            textBox1.Text = amount.ToString();
+            boxTotal.Text = amount.ToString();
 
         }
 
@@ -65,9 +66,9 @@ namespace ChapeauUI
             else 
             {
                 MessageBox.Show("Invalid input! Please enter a valid decimal value.");
-                textBox1.Text = ""; // Clear the TextBox
+                boxTotal.Text = ""; // Clear the TextBox
             }
-            textBox1.Text = split.ToString();
+            boxTotal.Text = split.ToString();
         }
 
 
@@ -93,6 +94,27 @@ namespace ChapeauUI
             view.BringToFront();
             Refresh();
         }
+
+        decimal totalPrice = 0;
+        private void UpdateTotalPrice()
+        {
+            decimal totalPrice = 0;
+
+            foreach (MenuItem item in orderedItems)
+            {
+                totalPrice += item.Price;
+            }
+
+            boxTotal.Text = totalPrice.ToString("c2"); //copied this part from orderview bcs i have to do the same thing of adding up a total 
+        }
+
+        private void PaymentView_Load(object sender, EventArgs e)
+        {
+            cmbPaymentMethod.Items.Add("");
+            cmbPaymentMethod.Items.Add("Card");
+            cmbPaymentMethod.Items.Add("Cash");
+
+        }
         private void btnCash_Click(object sender, EventArgs e)
         {
             ShowView(cashPayment);
@@ -117,5 +139,32 @@ namespace ChapeauUI
         {
             RedirectBack();
         }
+
+        private void textBox2_TextChanged_1(object sender, EventArgs e) //text "box split" cant rename it anymore or whole things gets delted AGAIN!!!
+        {
+            if (decimal.TryParse(textBox2.Text, out decimal split))
+            {
+                if (split != 0)
+                {
+                    decimal dividedPrice = totalPrice / split;
+                    // Use the dividedPrice as needed
+                }
+            }
+
+        }
+        public void IncrementLabelNumber()
+        {
+            int currentNumber = int.Parse(label1.Text.Substring(6)); // Extract the current number
+            int incrementedNumber = currentNumber + 1;
+            label1.Text = "Label " + incrementedNumber;
+        }
+        private void button3_Click(object sender, EventArgs e)
+        {
+            Payment paymentControl = new Payment();
+            paymentControl.IncrementLabelNumber();
+            // Show the paymentControl as needed
+        }
+
+        
     }
 }

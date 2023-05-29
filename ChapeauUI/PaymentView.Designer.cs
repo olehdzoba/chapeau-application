@@ -25,16 +25,20 @@
         {
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.btnCard = new System.Windows.Forms.Button();
+            this.label2 = new System.Windows.Forms.Label();
+            this.cmbPaymentMethod = new System.Windows.Forms.ComboBox();
             this.btnCash = new System.Windows.Forms.Button();
             this.button1 = new System.Windows.Forms.Button();
             this.panel4 = new System.Windows.Forms.Panel();
             this.label3 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.textBox2 = new System.Windows.Forms.TextBox();
-            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.boxTotal = new System.Windows.Forms.TextBox();
             this.panel3 = new System.Windows.Forms.Panel();
-            this.lstBilling = new System.Windows.Forms.ListBox();
+            this.listBill = new System.Windows.Forms.ListView();
+            this.columnHeader1 = new System.Windows.Forms.ColumnHeader();
+            this.columnHeader2 = new System.Windows.Forms.ColumnHeader();
+            this.columnHeader3 = new System.Windows.Forms.ColumnHeader();
             this.lblBling = new System.Windows.Forms.Label();
             this.btnBack2 = new System.Windows.Forms.Button();
             this.panel2.SuspendLayout();
@@ -51,7 +55,8 @@
             // 
             // panel2
             // 
-            this.panel2.Controls.Add(this.btnCard);
+            this.panel2.Controls.Add(this.label2);
+            this.panel2.Controls.Add(this.cmbPaymentMethod);
             this.panel2.Controls.Add(this.btnCash);
             this.panel2.Controls.Add(this.button1);
             this.panel2.Controls.Add(this.panel4);
@@ -61,21 +66,29 @@
             this.panel2.Size = new System.Drawing.Size(982, 468);
             this.panel2.TabIndex = 0;
             // 
-            // btnCard
+            // label2
             // 
-            this.btnCard.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.btnCard.Location = new System.Drawing.Point(635, 371);
-            this.btnCard.Name = "btnCard";
-            this.btnCard.Size = new System.Drawing.Size(323, 82);
-            this.btnCard.TabIndex = 7;
-            this.btnCard.Text = "Card";
-            this.btnCard.UseVisualStyleBackColor = true;
-            this.btnCard.Click += new System.EventHandler(this.btnCard_Click);
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.label2.Location = new System.Drawing.Point(323, 384);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(128, 21);
+            this.label2.TabIndex = 8;
+            this.label2.Text = "Payment Method";
+            // 
+            // cmbPaymentMethod
+            // 
+            this.cmbPaymentMethod.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.cmbPaymentMethod.FormattingEnabled = true;
+            this.cmbPaymentMethod.Location = new System.Drawing.Point(323, 408);
+            this.cmbPaymentMethod.Name = "cmbPaymentMethod";
+            this.cmbPaymentMethod.Size = new System.Drawing.Size(223, 45);
+            this.cmbPaymentMethod.TabIndex = 7;
             // 
             // btnCash
             // 
             this.btnCash.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.btnCash.Location = new System.Drawing.Point(286, 371);
+            this.btnCash.Location = new System.Drawing.Point(585, 371);
             this.btnCash.Name = "btnCash";
             this.btnCash.Size = new System.Drawing.Size(333, 82);
             this.btnCash.TabIndex = 6;
@@ -99,7 +112,7 @@
             this.panel4.Controls.Add(this.label3);
             this.panel4.Controls.Add(this.label1);
             this.panel4.Controls.Add(this.textBox2);
-            this.panel4.Controls.Add(this.textBox1);
+            this.panel4.Controls.Add(this.boxTotal);
             this.panel4.Location = new System.Drawing.Point(6, 4);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(270, 351);
@@ -110,9 +123,9 @@
             this.label3.AutoSize = true;
             this.label3.Location = new System.Drawing.Point(138, 178);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(29, 15);
+            this.label3.Size = new System.Drawing.Size(30, 15);
             this.label3.TabIndex = 5;
-            this.label3.Text = "split";
+            this.label3.Text = "Split";
             // 
             // label1
             // 
@@ -129,30 +142,50 @@
             this.textBox2.Name = "textBox2";
             this.textBox2.Size = new System.Drawing.Size(157, 23);
             this.textBox2.TabIndex = 1;
+            this.textBox2.TextChanged += new System.EventHandler(this.textBox2_TextChanged_1);
             // 
-            // textBox1
+            // boxTotal
             // 
-            this.textBox1.Location = new System.Drawing.Point(20, 12);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(157, 23);
-            this.textBox1.TabIndex = 0;
+            this.boxTotal.Location = new System.Drawing.Point(20, 12);
+            this.boxTotal.Name = "boxTotal";
+            this.boxTotal.Size = new System.Drawing.Size(157, 23);
+            this.boxTotal.TabIndex = 0;
             // 
             // panel3
             // 
-            this.panel3.Controls.Add(this.lstBilling);
+            this.panel3.Controls.Add(this.listBill);
             this.panel3.Location = new System.Drawing.Point(282, 4);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(692, 351);
             this.panel3.TabIndex = 3;
             // 
-            // lstBilling
+            // listBill
             // 
-            this.lstBilling.FormattingEnabled = true;
-            this.lstBilling.ItemHeight = 15;
-            this.lstBilling.Location = new System.Drawing.Point(7, 8);
-            this.lstBilling.Name = "lstBilling";
-            this.lstBilling.Size = new System.Drawing.Size(681, 319);
-            this.lstBilling.TabIndex = 0;
+            this.listBill.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.columnHeader1,
+            this.columnHeader2,
+            this.columnHeader3});
+            this.listBill.Location = new System.Drawing.Point(4, 3);
+            this.listBill.Name = "listBill";
+            this.listBill.Size = new System.Drawing.Size(682, 341);
+            this.listBill.TabIndex = 0;
+            this.listBill.UseCompatibleStateImageBehavior = false;
+            this.listBill.View = System.Windows.Forms.View.Details;
+            // 
+            // columnHeader1
+            // 
+            this.columnHeader1.Text = "Dish";
+            this.columnHeader1.Width = 450;
+            // 
+            // columnHeader2
+            // 
+            this.columnHeader2.Text = "Quantity";
+            this.columnHeader2.Width = 100;
+            // 
+            // columnHeader3
+            // 
+            this.columnHeader3.Text = "Price";
+            this.columnHeader3.Width = 100;
             // 
             // lblBling
             // 
@@ -181,7 +214,9 @@
             this.Controls.Add(this.panel2);
             this.Name = "PaymentView";
             this.Size = new System.Drawing.Size(981, 518);
+            this.Load += new System.EventHandler(this.PaymentView_Load);
             this.panel2.ResumeLayout(false);
+            this.panel2.PerformLayout();
             this.panel4.ResumeLayout(false);
             this.panel4.PerformLayout();
             this.panel3.ResumeLayout(false);
@@ -198,18 +233,22 @@
 
         private Panel panel1;
         private Panel panel2;
-        private TextBox textBox1;
+        private TextBox boxTotal;
         private Button button1;
         private Panel panel4;
         private Panel panel3;
         private Label lblBling;
-        private Button btnCard;
         private Button btnCash;
         private Label label1;
-        private ListBox lstBilling;
         private Button btnBack2;
         private Label label3;
         private TextBox textBox2;
+        private ListView listBill;
+        private ColumnHeader columnHeader1;
+        private ColumnHeader columnHeader2;
+        private ColumnHeader columnHeader3;
+        private Label label2;
+        private ComboBox cmbPaymentMethod;
     }
 }
 
