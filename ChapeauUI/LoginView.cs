@@ -29,8 +29,9 @@ namespace ChapeauUI
         {
             
             Employee employee = employeeService.GetEmployeeByUsername(UsernameBox.Text);
+            employeeService.HashingThePassword();
 
-            if(employee == null || employee.PasswordHash != PinBox.Text)
+            if (employee == null || employee.PasswordHash != PinBox.Text)
             {
                 MessageBox.Show("Invalid credentials");
                 return;
