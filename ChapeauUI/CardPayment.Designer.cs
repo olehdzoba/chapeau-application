@@ -35,6 +35,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Name = "CardPayment";
+            this.Size = new System.Drawing.Size(981, 518);
             this.ResumeLayout(false);
 
         }
