@@ -29,16 +29,14 @@
             this.btnCash = new System.Windows.Forms.Button();
             this.button1 = new System.Windows.Forms.Button();
             this.panel4 = new System.Windows.Forms.Panel();
-            this.label3 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
-            this.textBox3 = new System.Windows.Forms.TextBox();
-            this.textBox2 = new System.Windows.Forms.TextBox();
             this.textBox1 = new System.Windows.Forms.TextBox();
             this.panel3 = new System.Windows.Forms.Panel();
             this.lstBilling = new System.Windows.Forms.ListBox();
             this.lblBling = new System.Windows.Forms.Label();
             this.btnBack2 = new System.Windows.Forms.Button();
+            this.textBox2 = new System.Windows.Forms.TextBox();
+            this.label3 = new System.Windows.Forms.Label();
             this.panel2.SuspendLayout();
             this.panel4.SuspendLayout();
             this.panel3.SuspendLayout();
@@ -94,13 +92,12 @@
             this.button1.TabIndex = 5;
             this.button1.Text = "Feedback";
             this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // panel4
             // 
             this.panel4.Controls.Add(this.label3);
-            this.panel4.Controls.Add(this.label2);
             this.panel4.Controls.Add(this.label1);
-            this.panel4.Controls.Add(this.textBox3);
             this.panel4.Controls.Add(this.textBox2);
             this.panel4.Controls.Add(this.textBox1);
             this.panel4.Location = new System.Drawing.Point(6, 4);
@@ -108,46 +105,14 @@
             this.panel4.Size = new System.Drawing.Size(270, 351);
             this.panel4.TabIndex = 4;
             // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(142, 307);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(29, 15);
-            this.label3.TabIndex = 5;
-            this.label3.Text = "split";
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(148, 180);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(23, 15);
-            this.label2.TabIndex = 4;
-            this.label2.Text = "TIP";
-            // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(128, 51);
+            this.label1.Location = new System.Drawing.Point(100, 48);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(49, 15);
+            this.label1.Size = new System.Drawing.Size(77, 15);
             this.label1.TabIndex = 3;
-            this.label1.Text = "amount";
-            // 
-            // textBox3
-            // 
-            this.textBox3.Location = new System.Drawing.Point(20, 266);
-            this.textBox3.Name = "textBox3";
-            this.textBox3.Size = new System.Drawing.Size(157, 23);
-            this.textBox3.TabIndex = 2;
-            // 
-            // textBox2
-            // 
-            this.textBox2.Location = new System.Drawing.Point(20, 133);
-            this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(157, 23);
-            this.textBox2.TabIndex = 1;
+            this.label1.Text = "Total amount";
             // 
             // textBox1
             // 
@@ -177,7 +142,7 @@
             // 
             this.lblBling.AutoSize = true;
             this.lblBling.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.lblBling.Location = new System.Drawing.Point(443, 0);
+            this.lblBling.Location = new System.Drawing.Point(452, 0);
             this.lblBling.Name = "lblBling";
             this.lblBling.Size = new System.Drawing.Size(71, 30);
             this.lblBling.TabIndex = 9;
@@ -191,6 +156,22 @@
             this.btnBack2.TabIndex = 10;
             this.btnBack2.Text = "Back";
             this.btnBack2.UseVisualStyleBackColor = true;
+            // 
+            // textBox2
+            // 
+            this.textBox2.Location = new System.Drawing.Point(20, 133);
+            this.textBox2.Name = "textBox2";
+            this.textBox2.Size = new System.Drawing.Size(157, 23);
+            this.textBox2.TabIndex = 1;
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(138, 178);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(29, 15);
+            this.label3.TabIndex = 5;
+            this.label3.Text = "split";
             // 
             // PaymentView
             // 
@@ -216,8 +197,6 @@
 
         private Panel panel1;
         private Panel panel2;
-        private TextBox textBox3;
-        private TextBox textBox2;
         private TextBox textBox1;
         private Button button1;
         private Panel panel4;
@@ -225,11 +204,11 @@
         private Label lblBling;
         private Button btnCard;
         private Button btnCash;
-        private Label label3;
-        private Label label2;
         private Label label1;
         private ListBox lstBilling;
         private Button btnBack2;
+        private Label label3;
+        private TextBox textBox2;
     }
 }
 
