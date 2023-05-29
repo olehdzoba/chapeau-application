@@ -38,17 +38,17 @@
             this.textBox2 = new System.Windows.Forms.TextBox();
             this.textBox1 = new System.Windows.Forms.TextBox();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.panel3 = new System.Windows.Forms.Panel();
+            this.button3 = new System.Windows.Forms.Button();
             this.panel2 = new System.Windows.Forms.Panel();
             this.button2 = new System.Windows.Forms.Button();
             this.button1 = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
-            this.panel3 = new System.Windows.Forms.Panel();
-            this.button3 = new System.Windows.Forms.Button();
             this.btnBack2 = new System.Windows.Forms.Button();
             this.panel4.SuspendLayout();
             this.panel1.SuspendLayout();
-            this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
+            this.panel2.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel4
@@ -140,6 +140,25 @@
             this.panel1.Size = new System.Drawing.Size(982, 468);
             this.panel1.TabIndex = 7;
             // 
+            // panel3
+            // 
+            this.panel3.Controls.Add(this.button3);
+            this.panel3.Location = new System.Drawing.Point(515, 379);
+            this.panel3.Name = "panel3";
+            this.panel3.Size = new System.Drawing.Size(378, 86);
+            this.panel3.TabIndex = 8;
+            // 
+            // button3
+            // 
+            this.button3.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.button3.Location = new System.Drawing.Point(18, 11);
+            this.button3.Name = "button3";
+            this.button3.Size = new System.Drawing.Size(341, 67);
+            this.button3.TabIndex = 1;
+            this.button3.Text = "PAY";
+            this.button3.UseVisualStyleBackColor = true;
+            this.button3.Click += new System.EventHandler(this.button3_Click);
+            // 
             // panel2
             // 
             this.panel2.Controls.Add(this.button2);
@@ -177,24 +196,6 @@
             this.label1.TabIndex = 6;
             this.label1.Text = "Cash Payment";
             // 
-            // panel3
-            // 
-            this.panel3.Controls.Add(this.button3);
-            this.panel3.Location = new System.Drawing.Point(515, 379);
-            this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(378, 86);
-            this.panel3.TabIndex = 8;
-            // 
-            // button3
-            // 
-            this.button3.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.button3.Location = new System.Drawing.Point(18, 11);
-            this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(341, 67);
-            this.button3.TabIndex = 1;
-            this.button3.Text = "PAY";
-            this.button3.UseVisualStyleBackColor = true;
-            // 
             // btnBack2
             // 
             this.btnBack2.Location = new System.Drawing.Point(3, 9);
@@ -217,8 +218,8 @@
             this.panel4.ResumeLayout(false);
             this.panel4.PerformLayout();
             this.panel1.ResumeLayout(false);
-            this.panel2.ResumeLayout(false);
             this.panel3.ResumeLayout(false);
+            this.panel2.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 

@@ -115,6 +115,30 @@ namespace ChapeauUI
             cmbPaymentMethod.Items.Add("Cash");
 
         }
+        private void RenderOrderedItems() 
+        {
+            listBill.Items.Clear();
+
+
+            foreach (MenuItem item in orderedItems.Distinct())
+            {
+                int count = orderedItems.Count(ordered => item == ordered);
+
+                // Get the total price for the item (assuming there's a Price property in the MenuItem class)
+                decimal totalPrice = count * item.Price;
+
+                ListViewItem li = new ListViewItem(new string[]
+                {
+                    item.Name,
+                    count.ToString(),
+                    totalPrice.ToString() // Add the totalPrice as a new sub-item
+                });;
+
+                li.Tag = item;
+
+                listBill.Items.Add(li);
+            }
+        }
         private void btnCash_Click(object sender, EventArgs e)
         {
             ShowView(cashPayment);
@@ -155,16 +179,39 @@ namespace ChapeauUI
         public void IncrementLabelNumber()
         {
             int currentNumber = int.Parse(label1.Text.Substring(6)); // Extract the current number
-            int incrementedNumber = currentNumber + 1;
+            int incrementedNumber = currentNumber + 1; // addint another number at the back of the title 
             label1.Text = "Label " + incrementedNumber;
         }
         private void button3_Click(object sender, EventArgs e)
         {
-            Payment paymentControl = new Payment();
-            paymentControl.IncrementLabelNumber();
-            // Show the paymentControl as needed
+            if (decimal.TryParse(textBox2.Text, out decimal split))
+            {
+                for (int i = 0; i < split; i++)
+                {
+                    CashPayment cashPaymentControl = new CashPayment(paymentView);
+                    cashPaymentControl.IncrementLabelNumber();
+                    // Show the cashPaymentControl as needed
+                }
+            }
         }
 
-        
+        private void txtBoxFoodVAT_TextChanged(object sender, EventArgs e)
+        {
+            if (decimal.TryParse(txtBoxFoodVAT.Text, out decimal totalPrice))
+            {
+                decimal foodVAT = totalPrice * 0.09m; // Calculate VAT (9%)
+                                                      
+            }
+
+        }
+
+        private void txtxBoxAlcVAT_TextChanged(object sender, EventArgs e)
+        {
+            if (decimal.TryParse(txtBoxFoodVAT.Text, out decimal totalPrice))
+            {
+                decimal alcoholVAT = totalPrice * 0.21m; // Calculate VAT (21%)
+                                                         
+            }
+        }
     }
 }
