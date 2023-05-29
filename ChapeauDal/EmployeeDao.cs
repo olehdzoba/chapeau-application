@@ -6,6 +6,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 
 namespace ChapeauDAL
 {
@@ -13,7 +14,7 @@ namespace ChapeauDAL
     {
         public Employee GetEmployeeByName(string name)
         {
-            string query = @"SELECT EmployeeNumber, FirstName , LastName, Position, PasswordSalt, PasswordHash, IsAdmin FROM EMPLOYEES WHERE FirstName = @name";
+            string query = @"SELECT EmployeeNumber, FirstName , LastName, Position, PasswordHash, IsAdmin FROM EMPLOYEES WHERE FirstName = @name";
 
             return ReadTables(ExecuteSelectQuery(query, new SqlParameter[]
             {
@@ -21,6 +22,15 @@ namespace ChapeauDAL
             }));
         }
 
+        public Employee HashingThePassword(string hashedPassword, Employee employee)
+        {
+            string query = @"UPDATE EMPLOYEES SET PasswordHash = @newPassword WHERE EmployeeNumber = @EmployeeId";
+            return ReadTables(ExecuteSelectQuery(query, new SqlParameter[]
+            {
+                new SqlParameter("newPassword", hashedPassword),
+                new SqlParameter("EmployeeId", employee.ID)
+            }));
+        }
 
         private Employee ReadTables(DataTable dataTable)
         {
@@ -37,7 +47,6 @@ namespace ChapeauDAL
                 FirstName = ((string)dr["FirstName"]).Trim(),
                 LastName = (string)dr["LastName"],
                 PasswordHash = ((string)dr["PasswordHash"]).Trim(),
-                PasswordSalt = (string)dr["PasswordSalt"],
                 Position = ((string)dr["Position"]).Trim(),
                 IsAdmin = (bool)dr["IsAdmin"]
             };

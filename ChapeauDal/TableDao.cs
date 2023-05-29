@@ -11,9 +11,9 @@ namespace ChapeauDAL
 {
     public class TableDao : BaseDao
     {
-        public List<Table> GetAllTables()
+        public List<Table> GetAll()
         {
-            string query = "SELECT TableId, TableNumber, Status Class FROM TABLES";
+            string query = "SELECT TableId, TableNumber, Status FROM TABLES";
             return ReadTables(ExecuteSelectQuery(query, new SqlParameter[0]));
         }
 
