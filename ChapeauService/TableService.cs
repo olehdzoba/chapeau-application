@@ -14,7 +14,7 @@ namespace ChapeauService
 
         public List<Table> GetTables()
         {
-            List<Table> tables = TableDao.GetAllTables;
+            List<Table> tables = tableDao.GetAll();
             return tables;
         }
     }
