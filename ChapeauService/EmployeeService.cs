@@ -19,19 +19,13 @@ namespace ChapeauService
             return employee;
         }
 
-        public void HashingThePassword(string password, string userinput)
+        public void HashingThePassword()
         {
-
-            string hashedPassword = BCryptTools.HashPassword(password);
-            string fetchedPassword = hashedPassword;
-
-            if (BCryptTools.Verify(userinput, fetchedPassword))
+            List<Employee> employees = employeeDao.GetAllEmployees();
+            foreach (Employee employee in employees)
             {
-                Console.WriteLine($"Password {userinput} is correct!");
-            }
-            else
-            {
-                Console.WriteLine($"Password is not correct!");
+                employee.PasswordHash = BCryptTools.HashPassword(employee.PasswordHash);
+                employeeDao.HashingThePassword(employee.PasswordHash, employee);
             }
         }
     }
