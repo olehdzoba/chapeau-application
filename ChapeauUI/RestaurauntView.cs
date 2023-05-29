@@ -7,13 +7,15 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using ChapeauModel;
+using ChapeauService;
 
 namespace ChapeauUI
 {
     public partial class RestaurauntView : UserControl
     {
         private ChapeauLayout layout;
-
+        public TableService tableService = new TableService();
         public RestaurauntView(ChapeauLayout layout)
         {
             this.layout = layout;
@@ -23,6 +25,16 @@ namespace ChapeauUI
         private void LogoutBtn_Click(object sender, EventArgs e)
         {
             layout.ShowView(layout.GetLoginView());
+        }
+
+        private void RestaurauntView_Load(object sender, EventArgs e)
+        {
+            List<Table> tables = tableService.GetTables();
+            List<TableUserControl> buttons = new List<TableUserControl>();
+            foreach(Table table in tables)
+            {
+                buttons;
+            }
         }
     }
 }
