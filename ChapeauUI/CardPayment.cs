@@ -58,5 +58,24 @@ namespace ChapeauUI
                 }
             }
         }
+
+        decimal amountPaid = 0; // Declare
+        decimal tip = 0; // Declare
+        private void textBox2_TextChanged(object sender, EventArgs e)
+        {
+           
+            if (decimal.TryParse(textBox1.Text, out decimal enteredTip))
+            {
+                tip = enteredTip; // Assign the entered value to the tip variable
+                amountPaid = totalPrice + tip;
+            }
+            else
+            {
+                MessageBox.Show("Invalid input! Please enter a valid decimal value.");
+                textBox1.Text = ""; // Clear the TextBox
+            }
+            textBox2.Text = amountPaid.ToString();
+            
+        }
     }
 }

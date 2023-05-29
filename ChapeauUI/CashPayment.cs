@@ -83,5 +83,35 @@ namespace ChapeauUI
                 }
             }
         }
+
+       
+
+        decimal amountPaid = 0; // Declare
+        private void textBox3_TextChanged(object sender, EventArgs e)
+        {
+            if (decimal.TryParse(textBox2.Text, out decimal enteredamountPaid))
+            {
+                amountPaid = enteredamountPaid;
+            }
+            else
+            {
+                MessageBox.Show("Invalid input! Please enter a valid decimal value.");
+                textBox3.Text = ""; // Clear the TextBox
+            }
+            textBox3.Text = amountPaid.ToString();
+        }
+        private void button1_Click(object sender, EventArgs e)
+        {
+            decimal change = totalPrice - amountPaid;
+            textBox4.Text = change.ToString();
+        }
+
+        decimal zero = 0;
+        private void button2_Click(object sender, EventArgs e)
+        {
+            amountPaid = totalPrice;
+            textBox3.Text = amountPaid.ToString();
+            textBox4.Text = zero.ToString();
+        }
     }
 }
