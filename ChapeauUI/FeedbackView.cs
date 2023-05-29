@@ -19,6 +19,14 @@ namespace ChapeauUI
             InitializeComponent();
         }
 
-        
+        private void RedirectBack()
+        {
+            layout.ShowView(layout.GetRestaurauntView());
+            // redirect to restaurant view
+        }
+        private void btnDone_Click(object sender, EventArgs e)
+        {
+            RedirectBack();
+        }
     }
 }
