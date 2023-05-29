@@ -13,7 +13,6 @@ namespace ChapeauModel
             switch (category)
             {
                 case MenuCategoryType.SoftDrinks: return "Soft drinks";
-                case MenuCategoryType.Beers: return "Beers on tap";
                 case MenuCategoryType.SpiritDrinks: return "Spirit drinks";
                 case MenuCategoryType.CoffeeTea: return "Coffee/Tea";
                 default: return category.ToString();

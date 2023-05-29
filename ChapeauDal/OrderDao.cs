@@ -12,7 +12,7 @@ namespace ChapeauDAL
 {
     public class OrderDao : BaseDao
     {
-        private MenuItemDao menuItemDao;
+        private OrderItemDao orderItemDao = new OrderItemDao();
 
         public List<Order> GetLatestFive()
         {
@@ -26,6 +26,57 @@ namespace ChapeauDAL
 
         }
 
+        public Order GetOneOrder(int orderId)
+        {
+            string query = @"SELECT OrderId, OrderNumber, PlacementTime, EmployeeNumber, TableId, BillId 
+                                FROM ORDERS
+                                WHERE OrderId = @OrderId";
+
+            DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter("@OrderId", orderId));
+            if (dataTable.Rows.Count == 0) return null;
+
+            DataRow row = dataTable.Rows[0];
+
+            Order order = new Order()
+            {
+                Id = (int)row["OrderId"],
+                Number = (int)row["OrderNumber"],
+                PlacementTime = (DateTime)row["PlacementTime"],
+                EmployeeNumber = (int)row["EmployeeNumber"],
+                TableId = (int)row["TableId"],
+                BillId = DBNull.Value.Equals(row["BillId"]) ? null : (int)row["BillId"]
+            };
+
+            order.OrderItems = orderItemDao.GetOrderItems(order);
+
+            return order;
+        }
+
+        public int GetLastOrderNumber()
+        {
+            string query = "SELECT TOP 1 OrderNumber FROM ORDERS ORDER BY OrderNumber DESC;";
+            return (int)ExecuteSelectQuery(query).Rows[0][0];
+        }
+
+        public void SaveOrder(Order order)
+        {
+            string query = @"INSERT INTO ORDERS (OrderNumber, PlacementTime, EmployeeNumber, TableId) 
+	                            VALUES (@OrderNumber, @PlacementTime, @EmployeeNumber, @TableId)";
+
+            object scalar = ExecuteEditQuery(query, new SqlParameter[]
+            {
+                new SqlParameter("@OrderNumber", order.Number),
+                new SqlParameter("@PlacementTime", order.PlacementTime),
+                new SqlParameter("@EmployeeNumber", order.EmployeeNumber),
+                new SqlParameter("@TableId", order.TableId),
+            }, true);
+
+            // sql server returns id as decimal (no idea why)
+            int orderId = decimal.ToInt32((decimal)scalar);
+
+            orderItemDao.SaveOrderItems(orderId, order.OrderItems);
+        }
+
         private List<Order> ReadTables(DataTable dataTable)
         {
             List<Order> orders = new List<Order>();
@@ -34,57 +85,18 @@ namespace ChapeauDAL
             {
                 Order order = new Order()
                 {
-                    Id = (int)row["orderid"],
-                    Number = (int)row["ordernumber"],
-                    PlacementTime = (DateTime)row["placementtime"],
-                    EmployeeNumber = (int)row["employeenumber"],
-                    BillId = (int)row["billid"]
+                    Id = (int)row["OrderId"],
+                    Number = (int)row["OrderNumber"],
+                    PlacementTime = (DateTime)row["PlacementTime"],
+                    EmployeeNumber = (int)row["EmployeeNumber"],
+                    TableId = (int)row["TableId"],
+                    BillId = DBNull.Value.Equals(row["BillId"]) ? null : (int)row["BillId"]
                 };
 
                 orders.Add(order);
             }
 
             return orders;
-        }
-
-        public Order GetOrderWithItems(int orderId)
-        {
-            string orderQuery = "SELECT * FROM Orders WHERE OrderId = @OrderId";
-
-            DataTable orderDataTable = ExecuteSelectQuery(orderQuery, new SqlParameter("@OrderId", orderId));
-            if (orderDataTable.Rows.Count == 0)
-            {
-                return null; // Order not found
-            }
-
-            DataRow orderRow = orderDataTable.Rows[0];
-
-            Order order = new Order()
-            {
-                Id = (int)orderRow["OrderId"],
-                Number = (int)orderRow["OrderNumber"],
-                PlacementTime = (DateTime)orderRow["PlacementTime"],
-                EmployeeNumber = (int)orderRow["EmployeeNumber"],
-                BillId = (int)orderRow["BillId"]
-            };
-
-            string orderItemsQuery = "SELECT * FROM ORDER_ITEMS WHERE OrderId = @OrderId";
-            DataTable orderItemsDataTable = ExecuteSelectQuery(orderItemsQuery, new SqlParameter("@OrderId", orderId));
-
-            foreach (DataRow orderItemRow in orderItemsDataTable.Rows)
-            {
-                OrderItem orderItem = new OrderItem()
-                {
-                    MenuItem = menuItemDao.GetMenuItemById((int)orderItemRow["ItemId"]),
-                    Status = (OrderItemStatus)Enum.Parse(typeof(OrderItemStatus), (string)orderItemRow["Status"]),
-                    Count = (int)orderItemRow["Count"],
-                    Comment = (string)orderItemRow["Comment"]
-                };
-
-                order.OrderItems.Add(orderItem);
-            }
-
-            return order;
         }
     }
 }

@@ -24,7 +24,7 @@ namespace ChapeauUI
         {
             flowOrder.Controls.Clear();
 
-            order = OrderService.GetOrderWithItems(order.Id);
+            order = OrderService.GetOneOrder(order.Id);
             //order.OrderItems = orderSErved.GetOrderItems(order.id);
 
             MenuCategoryType? currentCategory = null;
