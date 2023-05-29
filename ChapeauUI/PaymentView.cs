@@ -36,11 +36,11 @@ namespace ChapeauUI
         }
 
 
-        int amount = 0; //declare
+        decimal amount = 0; //declare
 
         private void textBox1_TextChanged(object sender, EventArgs e)
         {
-            if (int.TryParse(textBox1.Text, out int enteredAmount))
+            if (decimal.TryParse(textBox1.Text, out decimal enteredAmount))
             {
                 amount = enteredAmount; // Assign the entered value to the amount variable
             }
@@ -49,21 +49,12 @@ namespace ChapeauUI
 
         }
 
-        int tip = 0; // Declare 
 
+
+        decimal split = 0; // Declare
         private void textBox2_TextChanged(object sender, EventArgs e)
         {
-            if (int.TryParse(textBox2.Text, out int enteredTip))
-            {
-                tip = enteredTip; 
-            }
-
-        }
-
-        int split = 0; // Declare
-        private void textBox3_TextChanged(object sender, EventArgs e)
-        {
-            if (int.TryParse(textBox3.Text, out int enteredSplit))
+            if (decimal.TryParse(textBox2.Text, out decimal enteredSplit))
             {
                 split = enteredSplit;
             }
@@ -101,6 +92,11 @@ namespace ChapeauUI
         private void btnCard_Click(object sender, EventArgs e)
         {
             ShowView(cardPayment);
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            ShowView(feedbackView);
         }
     }
 }

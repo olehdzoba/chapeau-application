@@ -23,6 +23,18 @@ namespace ChapeauUI
 
         }
 
+        decimal tip = 0;
+        private void textBox1_TextChanged(object sender, EventArgs e)
+        {
+            if (decimal.TryParse(textBox1.Text, out decimal enteredTip))
+            {
+                tip = enteredTip; // Assign the entered value to the tip variable
+            }
+            else
+            {
+                // Handle invalid input if necessary
+            }
+        }
 
     }
 }
