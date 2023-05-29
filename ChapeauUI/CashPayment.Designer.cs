@@ -44,6 +44,7 @@
             this.label1 = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
             this.button3 = new System.Windows.Forms.Button();
+            this.btnBack2 = new System.Windows.Forms.Button();
             this.panel4.SuspendLayout();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
@@ -194,10 +195,21 @@
             this.button3.Text = "PAY";
             this.button3.UseVisualStyleBackColor = true;
             // 
+            // btnBack2
+            // 
+            this.btnBack2.Location = new System.Drawing.Point(3, 9);
+            this.btnBack2.Name = "btnBack2";
+            this.btnBack2.Size = new System.Drawing.Size(86, 32);
+            this.btnBack2.TabIndex = 11;
+            this.btnBack2.Text = "Back";
+            this.btnBack2.UseVisualStyleBackColor = true;
+            this.btnBack2.Click += new System.EventHandler(this.btnBack2_Click);
+            // 
             // CashPayment
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.btnBack2);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.panel1);
             this.Name = "CashPayment";
@@ -230,5 +242,6 @@
         private Button button1;
         private Panel panel3;
         private Button button3;
+        private Button btnBack2;
     }
 }

@@ -107,5 +107,15 @@ namespace ChapeauUI
         {
             ShowView(feedbackView);
         }
+
+        private void RedirectBack()
+        {
+            layout.ShowView(layout.GetRestaurauntView());
+            // redirect to restaurant view
+        }
+        private void btnBack2_Click(object sender, EventArgs e)
+        {
+            RedirectBack();
+        }
     }
 }

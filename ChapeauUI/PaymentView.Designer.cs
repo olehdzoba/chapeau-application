@@ -29,14 +29,14 @@
             this.btnCash = new System.Windows.Forms.Button();
             this.button1 = new System.Windows.Forms.Button();
             this.panel4 = new System.Windows.Forms.Panel();
+            this.label3 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
+            this.textBox2 = new System.Windows.Forms.TextBox();
             this.textBox1 = new System.Windows.Forms.TextBox();
             this.panel3 = new System.Windows.Forms.Panel();
             this.lstBilling = new System.Windows.Forms.ListBox();
             this.lblBling = new System.Windows.Forms.Label();
             this.btnBack2 = new System.Windows.Forms.Button();
-            this.textBox2 = new System.Windows.Forms.TextBox();
-            this.label3 = new System.Windows.Forms.Label();
             this.panel2.SuspendLayout();
             this.panel4.SuspendLayout();
             this.panel3.SuspendLayout();
@@ -105,6 +105,15 @@
             this.panel4.Size = new System.Drawing.Size(270, 351);
             this.panel4.TabIndex = 4;
             // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(138, 178);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(29, 15);
+            this.label3.TabIndex = 5;
+            this.label3.Text = "split";
+            // 
             // label1
             // 
             this.label1.AutoSize = true;
@@ -113,6 +122,13 @@
             this.label1.Size = new System.Drawing.Size(77, 15);
             this.label1.TabIndex = 3;
             this.label1.Text = "Total amount";
+            // 
+            // textBox2
+            // 
+            this.textBox2.Location = new System.Drawing.Point(20, 133);
+            this.textBox2.Name = "textBox2";
+            this.textBox2.Size = new System.Drawing.Size(157, 23);
+            this.textBox2.TabIndex = 1;
             // 
             // textBox1
             // 
@@ -156,22 +172,7 @@
             this.btnBack2.TabIndex = 10;
             this.btnBack2.Text = "Back";
             this.btnBack2.UseVisualStyleBackColor = true;
-            // 
-            // textBox2
-            // 
-            this.textBox2.Location = new System.Drawing.Point(20, 133);
-            this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(157, 23);
-            this.textBox2.TabIndex = 1;
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(138, 178);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(29, 15);
-            this.label3.TabIndex = 5;
-            this.label3.Text = "split";
+            this.btnBack2.Click += new System.EventHandler(this.btnBack2_Click);
             // 
             // PaymentView
             // 
