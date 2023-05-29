@@ -77,6 +77,29 @@ namespace ChapeauDAL
             orderItemDao.SaveOrderItems(orderId, order.OrderItems);
         }
 
+        public class Bill // added this hope it works
+        {
+            public string Name { get; set; }
+            public int Quantity { get; set; }
+            public decimal Price { get; set; }
+            // Add more properties as needed
+        }
+
+        public void SaveBill(Bill bill)
+        {
+            string query = @"INSERT INTO BILLS (Name, Quantity, Price) 
+                    VALUES (@Name, @Quantity, @Price)";
+
+            object scalar = ExecuteEditQuery(query, new SqlParameter[]
+            {
+            new SqlParameter("@Name", bill.Name),
+            new SqlParameter("@Quantity", bill.Quantity),
+            new SqlParameter("@Price", bill.Price),
+            }, true);
+
+            
+        }
+
         private List<Order> ReadTables(DataTable dataTable)
         {
             List<Order> orders = new List<Order>();
