@@ -65,6 +65,7 @@
             // 
             // btnCard
             // 
+            this.btnCard.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.btnCard.Location = new System.Drawing.Point(635, 371);
             this.btnCard.Name = "btnCard";
             this.btnCard.Size = new System.Drawing.Size(323, 82);
@@ -75,6 +76,7 @@
             // 
             // btnCash
             // 
+            this.btnCash.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.btnCash.Location = new System.Drawing.Point(286, 371);
             this.btnCash.Name = "btnCash";
             this.btnCash.Size = new System.Drawing.Size(333, 82);
@@ -85,11 +87,12 @@
             // 
             // button1
             // 
+            this.button1.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.button1.Location = new System.Drawing.Point(12, 371);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(261, 82);
             this.button1.TabIndex = 5;
-            this.button1.Text = "Print Bill";
+            this.button1.Text = "Feedback";
             this.button1.UseVisualStyleBackColor = true;
             // 
             // panel4

@@ -30,6 +30,9 @@
         {
             this.label1 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.btnDone = new System.Windows.Forms.Button();
+            this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // label1
@@ -44,10 +47,30 @@
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.btnDone);
+            this.panel1.Controls.Add(this.textBox1);
             this.panel1.Location = new System.Drawing.Point(0, 47);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(982, 468);
             this.panel1.TabIndex = 1;
+            // 
+            // textBox1
+            // 
+            this.textBox1.Location = new System.Drawing.Point(19, 60);
+            this.textBox1.Multiline = true;
+            this.textBox1.Name = "textBox1";
+            this.textBox1.Size = new System.Drawing.Size(949, 335);
+            this.textBox1.TabIndex = 0;
+            // 
+            // btnDone
+            // 
+            this.btnDone.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.btnDone.Location = new System.Drawing.Point(734, 401);
+            this.btnDone.Name = "btnDone";
+            this.btnDone.Size = new System.Drawing.Size(234, 64);
+            this.btnDone.TabIndex = 1;
+            this.btnDone.Text = "Done";
+            this.btnDone.UseVisualStyleBackColor = true;
             // 
             // FeedbackView
             // 
@@ -57,6 +80,8 @@
             this.Controls.Add(this.label1);
             this.Name = "FeedbackView";
             this.Size = new System.Drawing.Size(981, 518);
+            this.panel1.ResumeLayout(false);
+            this.panel1.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -66,5 +91,7 @@
 
         private Label label1;
         private Panel panel1;
+        private Button btnDone;
+        private TextBox textBox1;
     }
 }

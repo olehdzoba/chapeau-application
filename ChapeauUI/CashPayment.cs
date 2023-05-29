@@ -12,16 +12,17 @@ namespace ChapeauUI
 {
     public partial class CashPayment : UserControl
     {
+
+        private FeedbackView feedbackView;
+
         private ChapeauLayout layout;
         public CashPayment(PaymentView paymentView)
         {
             this.layout = layout;
             InitializeComponent();
-        }
-
-        private void label2_Click(object sender, EventArgs e)
-        {
 
         }
+
+
     }
 }
