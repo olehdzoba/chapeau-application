@@ -72,7 +72,7 @@ namespace ChapeauUI
         private void takingOrdersToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ShowView(orderView);
-            //orderView.LoadMenu(MenuCardType.Lunch);
+            orderView.LoadMenu(MenuCardType.Lunch, MenuCategoryType.Starters);
         }
 
         private void logInToolStripMenuItem_Click(object sender, EventArgs e)

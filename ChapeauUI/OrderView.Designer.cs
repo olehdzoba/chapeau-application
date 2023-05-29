@@ -34,19 +34,17 @@
             btnDiscard = new Button();
             pnlOrdered = new Panel();
             btnComment = new Button();
+            flowOrder = new FlowLayoutPanel();
             lblTotal = new Label();
             label1 = new Label();
             lblOrder = new Label();
-            listOrdered = new ListView();
-            columnHeader1 = new ColumnHeader();
-            columnHeader2 = new ColumnHeader();
             pnlMenu = new Panel();
+            flowCategoryButtons = new FlowLayoutPanel();
             flowMenu = new FlowLayoutPanel();
             btnLunch = new Button();
             btnDinner = new Button();
             btnDrinks = new Button();
             btnBack = new Button();
-            pnlCategoryButtons = new Panel();
             pnlContainer.SuspendLayout();
             pnlOrdered.SuspendLayout();
             pnlMenu.SuspendLayout();
@@ -77,32 +75,40 @@
             // 
             // btnPlace
             // 
+            btnPlace.BackColor = SystemColors.MenuHighlight;
+            btnPlace.FlatStyle = FlatStyle.Flat;
+            btnPlace.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnPlace.ForeColor = Color.White;
             btnPlace.Location = new Point(900, 583);
             btnPlace.Name = "btnPlace";
             btnPlace.Size = new Size(192, 72);
             btnPlace.TabIndex = 7;
             btnPlace.Text = "Place";
-            btnPlace.UseVisualStyleBackColor = true;
+            btnPlace.UseVisualStyleBackColor = false;
             btnPlace.Click += btnPlace_Click;
             // 
             // btnDiscard
             // 
+            btnDiscard.BackColor = Color.OrangeRed;
+            btnDiscard.FlatStyle = FlatStyle.Flat;
+            btnDiscard.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnDiscard.ForeColor = Color.White;
             btnDiscard.Location = new Point(604, 583);
             btnDiscard.Name = "btnDiscard";
             btnDiscard.Size = new Size(212, 72);
             btnDiscard.TabIndex = 6;
             btnDiscard.Text = "Discard";
-            btnDiscard.UseVisualStyleBackColor = true;
+            btnDiscard.UseVisualStyleBackColor = false;
             btnDiscard.Click += btnDiscard_Click;
             // 
             // pnlOrdered
             // 
             pnlOrdered.BackColor = SystemColors.ControlLight;
             pnlOrdered.Controls.Add(btnComment);
+            pnlOrdered.Controls.Add(flowOrder);
             pnlOrdered.Controls.Add(lblTotal);
             pnlOrdered.Controls.Add(label1);
             pnlOrdered.Controls.Add(lblOrder);
-            pnlOrdered.Controls.Add(listOrdered);
             pnlOrdered.Location = new Point(604, 81);
             pnlOrdered.Name = "pnlOrdered";
             pnlOrdered.Size = new Size(488, 483);
@@ -110,14 +116,26 @@
             // 
             // btnComment
             // 
+            btnComment.BackColor = SystemColors.MenuHighlight;
             btnComment.Enabled = false;
-            btnComment.Location = new Point(372, 18);
+            btnComment.FlatStyle = FlatStyle.Flat;
+            btnComment.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            btnComment.ForeColor = Color.White;
+            btnComment.Location = new Point(350, 18);
             btnComment.Name = "btnComment";
-            btnComment.Size = new Size(94, 29);
-            btnComment.TabIndex = 8;
+            btnComment.Size = new Size(116, 31);
+            btnComment.TabIndex = 10;
             btnComment.Text = "Comment";
-            btnComment.UseVisualStyleBackColor = true;
+            btnComment.UseVisualStyleBackColor = false;
             btnComment.Click += btnComment_Click;
+            // 
+            // flowOrder
+            // 
+            flowOrder.FlowDirection = FlowDirection.TopDown;
+            flowOrder.Location = new Point(21, 52);
+            flowOrder.Name = "flowOrder";
+            flowOrder.Size = new Size(445, 391);
+            flowOrder.TabIndex = 9;
             // 
             // lblTotal
             // 
@@ -145,35 +163,14 @@
             lblOrder.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
             lblOrder.Location = new Point(21, 18);
             lblOrder.Name = "lblOrder";
-            lblOrder.Size = new Size(129, 31);
+            lblOrder.Size = new Size(135, 31);
             lblOrder.TabIndex = 5;
-            lblOrder.Text = "Order #002";
-            // 
-            // listOrdered
-            // 
-            listOrdered.Columns.AddRange(new ColumnHeader[] { columnHeader1, columnHeader2 });
-            listOrdered.Location = new Point(21, 55);
-            listOrdered.MultiSelect = false;
-            listOrdered.Name = "listOrdered";
-            listOrdered.Size = new Size(445, 385);
-            listOrdered.TabIndex = 4;
-            listOrdered.UseCompatibleStateImageBehavior = false;
-            listOrdered.View = View.Details;
-            listOrdered.SelectedIndexChanged += listOrdered_SelectedIndexChanged;
-            // 
-            // columnHeader1
-            // 
-            columnHeader1.Text = "Menu Item";
-            columnHeader1.Width = 350;
-            // 
-            // columnHeader2
-            // 
-            columnHeader2.Text = "Count";
+            lblOrder.Text = "Order Items";
             // 
             // pnlMenu
             // 
             pnlMenu.BackColor = SystemColors.ControlLight;
-            pnlMenu.Controls.Add(pnlCategoryButtons);
+            pnlMenu.Controls.Add(flowCategoryButtons);
             pnlMenu.Controls.Add(flowMenu);
             pnlMenu.Controls.Add(btnLunch);
             pnlMenu.Controls.Add(btnDinner);
@@ -182,6 +179,13 @@
             pnlMenu.Name = "pnlMenu";
             pnlMenu.Size = new Size(560, 576);
             pnlMenu.TabIndex = 4;
+            // 
+            // flowCategoryButtons
+            // 
+            flowCategoryButtons.Location = new Point(11, 80);
+            flowCategoryButtons.Name = "flowCategoryButtons";
+            flowCategoryButtons.Size = new Size(534, 33);
+            flowCategoryButtons.TabIndex = 5;
             // 
             // flowMenu
             // 
@@ -196,50 +200,59 @@
             // 
             // btnLunch
             // 
+            btnLunch.BackColor = SystemColors.MenuHighlight;
+            btnLunch.FlatStyle = FlatStyle.Flat;
+            btnLunch.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point);
+            btnLunch.ForeColor = Color.White;
             btnLunch.Location = new Point(11, 23);
             btnLunch.Name = "btnLunch";
-            btnLunch.Size = new Size(165, 51);
+            btnLunch.Size = new Size(168, 51);
             btnLunch.TabIndex = 1;
             btnLunch.Text = "Lunch";
-            btnLunch.UseVisualStyleBackColor = true;
+            btnLunch.UseVisualStyleBackColor = false;
             btnLunch.Click += btnLunch_Click;
             // 
             // btnDinner
             // 
-            btnDinner.Location = new Point(203, 23);
+            btnDinner.BackColor = SystemColors.MenuHighlight;
+            btnDinner.FlatStyle = FlatStyle.Flat;
+            btnDinner.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point);
+            btnDinner.ForeColor = Color.White;
+            btnDinner.Location = new Point(195, 23);
             btnDinner.Name = "btnDinner";
-            btnDinner.Size = new Size(154, 51);
+            btnDinner.Size = new Size(168, 51);
             btnDinner.TabIndex = 3;
             btnDinner.Text = "Dinner";
-            btnDinner.UseVisualStyleBackColor = true;
+            btnDinner.UseVisualStyleBackColor = false;
             btnDinner.Click += btnDinner_Click;
             // 
             // btnDrinks
             // 
+            btnDrinks.BackColor = SystemColors.MenuHighlight;
+            btnDrinks.FlatStyle = FlatStyle.Flat;
+            btnDrinks.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point);
+            btnDrinks.ForeColor = Color.White;
             btnDrinks.Location = new Point(377, 23);
             btnDrinks.Name = "btnDrinks";
             btnDrinks.Size = new Size(168, 51);
             btnDrinks.TabIndex = 2;
             btnDrinks.Text = "Drinks";
-            btnDrinks.UseVisualStyleBackColor = true;
+            btnDrinks.UseVisualStyleBackColor = false;
             btnDrinks.Click += btnDrinks_Click;
             // 
             // btnBack
             // 
+            btnBack.BackColor = SystemColors.MenuHighlight;
+            btnBack.FlatStyle = FlatStyle.Flat;
+            btnBack.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            btnBack.ForeColor = Color.White;
             btnBack.Location = new Point(25, 3);
             btnBack.Name = "btnBack";
             btnBack.Size = new Size(99, 48);
             btnBack.TabIndex = 0;
             btnBack.Text = "Back";
-            btnBack.UseVisualStyleBackColor = true;
+            btnBack.UseVisualStyleBackColor = false;
             btnBack.Click += btnBack_Click;
-            // 
-            // pnlCategoryButtons
-            // 
-            pnlCategoryButtons.Location = new Point(11, 80);
-            pnlCategoryButtons.Name = "pnlCategoryButtons";
-            pnlCategoryButtons.Size = new Size(534, 33);
-            pnlCategoryButtons.TabIndex = 5;
             // 
             // OrderView
             // 
@@ -265,9 +278,6 @@
         private Button btnDiscard;
         private Panel pnlOrdered;
         private Label lblOrder;
-        private ListView listOrdered;
-        private ColumnHeader columnHeader1;
-        private ColumnHeader columnHeader2;
         private Panel pnlMenu;
         private Button btnLunch;
         private Button btnDinner;
@@ -276,7 +286,8 @@
         private FlowLayoutPanel flowMenu;
         private Label lblTotal;
         private Label label1;
+        private FlowLayoutPanel flowCategoryButtons;
+        private FlowLayoutPanel flowOrder;
         private Button btnComment;
-        private Panel pnlCategoryButtons;
     }
 }
