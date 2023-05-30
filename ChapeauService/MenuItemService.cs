@@ -8,13 +8,13 @@ using ChapeauModel;
 
 namespace ChapeauService
 {
-    public static class MenuItemsService
+    public static class MenuItemService
     {
         private static MenuItemDao menuItemDao = new MenuItemDao();
 
-        public static List<MenuItem> GetByMenu(MenuCard menuCard)
+        public static List<MenuItem> GetByCardAndCategory(MenuCardType menuCard, MenuCategoryType menuCategory)
         {
-            return menuItemDao.GetByMenu(menuCard);
+            return menuItemDao.GetByCardAndCategory(menuCard, menuCategory);
         }
     }
 }

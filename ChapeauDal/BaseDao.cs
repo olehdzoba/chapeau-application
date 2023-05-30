@@ -3,7 +3,7 @@ using System.Data.SqlClient;
 using System.Configuration;
 using System.Data;
 
-namespace ChapeauDal
+namespace ChapeauDAL
 {
     public abstract class BaseDao
     {
@@ -37,17 +37,21 @@ namespace ChapeauDal
             connection.Close();
         }
 
-        protected void ExecuteEditQuery(string query, SqlParameter[] sqlParameters)
+        protected object ExecuteEditQuery(string query, SqlParameter[] sqlParameters, bool isReturningId = false)
         {
             SqlCommand command = new SqlCommand();
 
             try
             {
                 command.Connection = OpenConnection();
-                command.CommandText = query;
+                command.CommandText = isReturningId ? query + "; SELECT SCOPE_IDENTITY();" : query;
                 command.Parameters.AddRange(sqlParameters);
                 adapter.InsertCommand = command;
+
+                if (isReturningId) return command.ExecuteScalar();
+                
                 command.ExecuteNonQuery();
+                return null;
             }
             catch
             {

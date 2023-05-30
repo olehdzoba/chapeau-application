@@ -3,28 +3,29 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
-using ChapeauDal;
 using ChapeauModel;
 
 namespace ChapeauDAL
 {
     public class MenuItemDao : BaseDao
     {
-        public List<MenuItem> GetByMenu(MenuCard card)
+        public List<MenuItem> GetByCardAndCategory(MenuCardType card, MenuCategoryType category)
         {
-            string query = @"SELECT MENU_ITEMS.ItemId, MENU_ITEMS.[Name], StockQuantity, [Type], Price, Vat, MENU_CATEGORIES.[Name] AS MenuCategory 
+            string query = @"SELECT MENU_ITEMS.ItemId, MENU_ITEMS.[Name], ShortName, StockQuantity, [Type], Price, Vat, MENU_CATEGORIES.[Name] AS MenuCategory 
                                 FROM MENU_ITEMS
                                     JOIN MENU_CATEGORIES ON MENU_CATEGORIES.CategoryCode = MENU_ITEMS.CategoryCode
 		                            JOIN CARD_ITEMS ON CARD_ITEMS.ItemId = MENU_ITEMS.ItemId
 		                            JOIN MENU_CARDS ON CARD_ITEMS.CardCode = MENU_CARDS.CardCode
-	                            WHERE MENU_CARDS.[Name] = @MenuCard
+	                            WHERE MENU_CARDS.[Name] = @MenuCard AND MENU_CATEGORIES.[Name] = @MenuCategory
 	                            ORDER BY MENU_CATEGORIES.NumericOrder, MENU_ITEMS.ItemId;";
 
             return ReadTables(ExecuteSelectQuery(query, new SqlParameter[]
             {
-                new SqlParameter("@MenuCard", card.ToString())
+                new SqlParameter("@MenuCard", card.ToString()),
+                new SqlParameter("@MenuCategory", category.ToString())
             }));
         }
 
@@ -34,21 +35,22 @@ namespace ChapeauDAL
 
             foreach (DataRow row in dataTable.Rows)
             {
-                Enum.TryParse((string)row["MenuCategory"], out MenuCategory menuCategory);
+                Enum.TryParse((string)row["MenuCategory"], out MenuCategoryType menuCategory);
                 Enum.TryParse((string)row["Type"], out MenuItemType type);
 
-                MenuItem drink = new MenuItem()
+                MenuItem item = new MenuItem()
                 {
                     ItemId = (int)row["ItemId"],
                     Name = (string)row["Name"],
+                    ShortName = DBNull.Value.Equals(row["ShortName"]) ? null : (string)row["ShortName"],
                     StockQuantity = (int)row["StockQuantity"],
                     Type = type,
                     Price = (decimal)row["Price"],
                     Vat = (double)row["VAT"],
-                    MenuCategory = menuCategory,
+                    MenuCategoryType = menuCategory,
                 };
 
-                menuItems.Add(drink);
+                menuItems.Add(item);
             }
 
             return menuItems;
@@ -66,7 +68,7 @@ namespace ChapeauDAL
 
             DataRow row = dataTable.Rows[0];
 
-            Enum.TryParse((string)row["MenuCategory"], out MenuCategory menuCategory);
+            Enum.TryParse((string)row["MenuCategory"], out MenuCategoryType menuCategory);
             Enum.TryParse((string)row["Type"], out MenuItemType type);
 
             MenuItem menuItem = new MenuItem()
@@ -77,7 +79,7 @@ namespace ChapeauDAL
                 Type = type,
                 Price = (decimal)row["Price"],
                 Vat = (double)row["VAT"],
-                MenuCategory = menuCategory
+                MenuCategoryType = menuCategory
             };
 
             return menuItem;

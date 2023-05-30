@@ -8,14 +8,13 @@ namespace ChapeauModel
 {
     public static class ConvertingExtension
     {
-        public static string ToDisplayString(this MenuCategory category)
+        public static string ToDisplayString(this MenuCategoryType category)
         {
             switch (category)
             {
-                case MenuCategory.SoftDrinks: return "Soft drinks";
-                case MenuCategory.Beers: return "Beers on tap";
-                case MenuCategory.SpiritDrinks: return "Spirit drinks";
-                case MenuCategory.CoffeeTea: return "Coffee/Tea";
+                case MenuCategoryType.SoftDrinks: return "Soft drinks";
+                case MenuCategoryType.SpiritDrinks: return "Spirit drinks";
+                case MenuCategoryType.CoffeeTea: return "Coffee/Tea";
                 default: return category.ToString();
             }
         }

@@ -31,72 +31,113 @@
             lblPrice = new Label();
             lblItemName = new Label();
             lblCount = new Label();
-            btnAdd = new Button();
-            btnRemove = new Button();
+            btnIncreaseCount = new Button();
+            btnDecreaseCount = new Button();
+            flowContainer = new FlowLayoutPanel();
+            lblComment = new Label();
+            flowContainer.SuspendLayout();
             SuspendLayout();
             // 
             // lblPrice
             // 
+            lblPrice.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblPrice.AutoSize = true;
-            lblPrice.Location = new Point(301, 9);
+            lblPrice.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
+            lblPrice.Location = new Point(312, 8);
             lblPrice.Name = "lblPrice";
-            lblPrice.Size = new Size(51, 20);
+            lblPrice.Size = new Size(57, 23);
             lblPrice.TabIndex = 9;
             lblPrice.Text = "[Price]";
             // 
             // lblItemName
             // 
             lblItemName.AutoSize = true;
-            lblItemName.Location = new Point(3, 9);
-            lblItemName.MaximumSize = new Size(290, 50);
+            lblItemName.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
+            lblItemName.Location = new Point(3, 0);
             lblItemName.Name = "lblItemName";
-            lblItemName.Size = new Size(131, 20);
+            lblItemName.Size = new Size(156, 25);
             lblItemName.TabIndex = 8;
             lblItemName.Text = "[Menu item name]";
             // 
             // lblCount
             // 
+            lblCount.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblCount.AutoSize = true;
-            lblCount.Location = new Point(421, 9);
+            lblCount.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
+            lblCount.Location = new Point(410, 8);
             lblCount.Name = "lblCount";
-            lblCount.Size = new Size(27, 20);
+            lblCount.Size = new Size(29, 23);
             lblCount.TabIndex = 7;
             lblCount.Text = "[0]";
             lblCount.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // btnAdd
+            // btnIncreaseCount
             // 
-            btnAdd.Location = new Point(454, 5);
-            btnAdd.Name = "btnAdd";
-            btnAdd.Size = new Size(43, 29);
-            btnAdd.TabIndex = 6;
-            btnAdd.Text = "+";
-            btnAdd.UseVisualStyleBackColor = true;
-            btnAdd.Click += btnAdd_Click;
+            btnIncreaseCount.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnIncreaseCount.BackColor = SystemColors.MenuHighlight;
+            btnIncreaseCount.FlatStyle = FlatStyle.Flat;
+            btnIncreaseCount.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            btnIncreaseCount.ForeColor = Color.White;
+            btnIncreaseCount.Location = new Point(442, 6);
+            btnIncreaseCount.Name = "btnIncreaseCount";
+            btnIncreaseCount.Size = new Size(30, 30);
+            btnIncreaseCount.TabIndex = 6;
+            btnIncreaseCount.Text = "+";
+            btnIncreaseCount.UseVisualStyleBackColor = false;
+            btnIncreaseCount.Click += btnIncreaseCount_Click;
             // 
-            // btnRemove
+            // btnDecreaseCount
             // 
-            btnRemove.Location = new Point(373, 5);
-            btnRemove.Name = "btnRemove";
-            btnRemove.Size = new Size(42, 29);
-            btnRemove.TabIndex = 5;
-            btnRemove.Text = "-";
-            btnRemove.UseVisualStyleBackColor = true;
-            btnRemove.Click += btnRemove_Click;
+            btnDecreaseCount.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnDecreaseCount.BackColor = SystemColors.MenuHighlight;
+            btnDecreaseCount.FlatStyle = FlatStyle.Flat;
+            btnDecreaseCount.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            btnDecreaseCount.ForeColor = Color.White;
+            btnDecreaseCount.Location = new Point(375, 6);
+            btnDecreaseCount.Name = "btnDecreaseCount";
+            btnDecreaseCount.Size = new Size(30, 30);
+            btnDecreaseCount.TabIndex = 5;
+            btnDecreaseCount.Text = "-";
+            btnDecreaseCount.UseVisualStyleBackColor = false;
+            btnDecreaseCount.Click += btnDecreaseCount_Click;
             // 
-            // PickableMenuItem
+            // flowContainer
+            // 
+            flowContainer.AutoSize = true;
+            flowContainer.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            flowContainer.Controls.Add(lblItemName);
+            flowContainer.Controls.Add(lblComment);
+            flowContainer.FlowDirection = FlowDirection.TopDown;
+            flowContainer.Location = new Point(0, 0);
+            flowContainer.Name = "flowContainer";
+            flowContainer.Size = new Size(162, 45);
+            flowContainer.TabIndex = 10;
+            // 
+            // lblComment
+            // 
+            lblComment.AutoSize = true;
+            lblComment.Location = new Point(3, 25);
+            lblComment.Name = "lblComment";
+            lblComment.Size = new Size(84, 20);
+            lblComment.TabIndex = 9;
+            lblComment.Text = "[Comment]";
+            // 
+            // MenuItemControl
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoSize = true;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            BackColor = SystemColors.ControlLight;
+            Controls.Add(flowContainer);
             Controls.Add(lblPrice);
-            Controls.Add(lblItemName);
             Controls.Add(lblCount);
-            Controls.Add(btnAdd);
-            Controls.Add(btnRemove);
-            Name = "PickableMenuItem";
-            Size = new Size(500, 37);
+            Controls.Add(btnIncreaseCount);
+            Controls.Add(btnDecreaseCount);
+            Name = "MenuItemControl";
+            Size = new Size(479, 48);
+            flowContainer.ResumeLayout(false);
+            flowContainer.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -106,7 +147,9 @@
         private Label lblPrice;
         private Label lblItemName;
         private Label lblCount;
-        private Button btnAdd;
-        private Button btnRemove;
+        private Button btnIncreaseCount;
+        private Button btnDecreaseCount;
+        private FlowLayoutPanel flowContainer;
+        private Label lblComment;
     }
 }

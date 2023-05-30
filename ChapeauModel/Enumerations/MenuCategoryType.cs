@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ChapeauModel
 {
-    public enum MenuCategory
+    public enum MenuCategoryType
     {
         Starters,
         Mains,
@@ -16,6 +16,6 @@ namespace ChapeauModel
         SpiritDrinks,
         CoffeeTea,
         SoftDrinks,
-        Entrements
+        Entremets
     }
 }

@@ -11,15 +11,27 @@ namespace ChapeauService
     public static class OrderService
     {
         private static OrderDao orderDao = new OrderDao();
+        private static OrderItemDao orderItemDao = new OrderItemDao();
 
         public static List<Order> GetLatestFive()
         {
             return orderDao.GetLatestFive();
         }
 
-        public static Order GetOrderWithItems(int itemId)
+        public static Order GetOneOrder(int orderId)
         {
-            return orderDao.GetOrderWithItems(itemId);
+            return orderDao.GetOneOrder(orderId);
+        }
+
+        public static int GetLastOrderNumber()
+        {
+            return orderDao.GetLastOrderNumber();
+        }
+
+        public static void PlaceOrder(Order order)
+        {
+            orderDao.SaveOrder(order);
+            orderItemDao.DecreaseItemsFromStock(order.OrderItems);
         }
     }
 }

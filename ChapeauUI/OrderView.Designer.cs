@@ -28,28 +28,27 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.pnlContainer = new System.Windows.Forms.Panel();
-            this.lblTable = new System.Windows.Forms.Label();
-            this.btnPlace = new System.Windows.Forms.Button();
-            this.btnDiscard = new System.Windows.Forms.Button();
-            this.pnlOrdered = new System.Windows.Forms.Panel();
-            this.btnComment = new System.Windows.Forms.Button();
-            this.lblTotal = new System.Windows.Forms.Label();
-            this.label1 = new System.Windows.Forms.Label();
-            this.lblOrder = new System.Windows.Forms.Label();
-            this.listOrdered = new System.Windows.Forms.ListView();
-            this.columnHeader1 = new System.Windows.Forms.ColumnHeader();
-            this.columnHeader2 = new System.Windows.Forms.ColumnHeader();
-            this.pnlMenu = new System.Windows.Forms.Panel();
-            this.flowMenu = new System.Windows.Forms.FlowLayoutPanel();
-            this.btnLunch = new System.Windows.Forms.Button();
-            this.btnDinner = new System.Windows.Forms.Button();
-            this.btnDrinks = new System.Windows.Forms.Button();
-            this.btnBack = new System.Windows.Forms.Button();
-            this.pnlContainer.SuspendLayout();
-            this.pnlOrdered.SuspendLayout();
-            this.pnlMenu.SuspendLayout();
-            this.SuspendLayout();
+            pnlContainer = new Panel();
+            lblTable = new Label();
+            btnPlace = new Button();
+            btnDiscard = new Button();
+            pnlOrdered = new Panel();
+            btnComment = new Button();
+            flowOrder = new FlowLayoutPanel();
+            lblTotal = new Label();
+            label1 = new Label();
+            lblOrder = new Label();
+            pnlMenu = new Panel();
+            flowCategoryButtons = new FlowLayoutPanel();
+            flowMenu = new FlowLayoutPanel();
+            btnLunch = new Button();
+            btnDinner = new Button();
+            btnDrinks = new Button();
+            btnBack = new Button();
+            pnlContainer.SuspendLayout();
+            pnlOrdered.SuspendLayout();
+            pnlMenu.SuspendLayout();
+            SuspendLayout();
             // 
             // pnlContainer
             // 
@@ -77,48 +76,67 @@
             // 
             // btnPlace
             // 
-            this.btnPlace.Location = new System.Drawing.Point(788, 437);
-            this.btnPlace.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.btnPlace.Name = "btnPlace";
-            this.btnPlace.Size = new System.Drawing.Size(168, 54);
-            this.btnPlace.TabIndex = 7;
-            this.btnPlace.Text = "Place";
-            this.btnPlace.UseVisualStyleBackColor = true;
+            btnPlace.BackColor = SystemColors.MenuHighlight;
+            btnPlace.FlatStyle = FlatStyle.Flat;
+            btnPlace.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnPlace.ForeColor = Color.White;
+            btnPlace.Location = new Point(900, 583);
+            btnPlace.Name = "btnPlace";
+            btnPlace.Size = new Size(192, 72);
+            btnPlace.TabIndex = 7;
+            btnPlace.Text = "Place";
+            btnPlace.UseVisualStyleBackColor = false;
+            btnPlace.Click += btnPlace_Click;
             // 
             // btnDiscard
             // 
-            this.btnDiscard.Location = new System.Drawing.Point(528, 437);
-            this.btnDiscard.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.btnDiscard.Name = "btnDiscard";
-            this.btnDiscard.Size = new System.Drawing.Size(186, 54);
-            this.btnDiscard.TabIndex = 6;
-            this.btnDiscard.Text = "Discard";
-            this.btnDiscard.UseVisualStyleBackColor = true;
+            btnDiscard.BackColor = Color.OrangeRed;
+            btnDiscard.FlatStyle = FlatStyle.Flat;
+            btnDiscard.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnDiscard.ForeColor = Color.White;
+            btnDiscard.Location = new Point(604, 583);
+            btnDiscard.Name = "btnDiscard";
+            btnDiscard.Size = new Size(212, 72);
+            btnDiscard.TabIndex = 6;
+            btnDiscard.Text = "Discard";
+            btnDiscard.UseVisualStyleBackColor = false;
+            btnDiscard.Click += btnDiscard_Click;
             // 
             // pnlOrdered
             // 
-            this.pnlOrdered.BackColor = System.Drawing.SystemColors.ControlLight;
-            this.pnlOrdered.Controls.Add(this.btnComment);
-            this.pnlOrdered.Controls.Add(this.lblTotal);
-            this.pnlOrdered.Controls.Add(this.label1);
-            this.pnlOrdered.Controls.Add(this.lblOrder);
-            this.pnlOrdered.Controls.Add(this.listOrdered);
-            this.pnlOrdered.Location = new System.Drawing.Point(528, 61);
-            this.pnlOrdered.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.pnlOrdered.Name = "pnlOrdered";
-            this.pnlOrdered.Size = new System.Drawing.Size(427, 362);
-            this.pnlOrdered.TabIndex = 5;
+            pnlOrdered.BackColor = SystemColors.ControlLight;
+            pnlOrdered.Controls.Add(btnComment);
+            pnlOrdered.Controls.Add(flowOrder);
+            pnlOrdered.Controls.Add(lblTotal);
+            pnlOrdered.Controls.Add(label1);
+            pnlOrdered.Controls.Add(lblOrder);
+            pnlOrdered.Location = new Point(604, 81);
+            pnlOrdered.Name = "pnlOrdered";
+            pnlOrdered.Size = new Size(488, 483);
+            pnlOrdered.TabIndex = 5;
             // 
             // btnComment
             // 
-            this.btnComment.Enabled = false;
-            this.btnComment.Location = new System.Drawing.Point(326, 14);
-            this.btnComment.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.btnComment.Name = "btnComment";
-            this.btnComment.Size = new System.Drawing.Size(82, 22);
-            this.btnComment.TabIndex = 8;
-            this.btnComment.Text = "Comment";
-            this.btnComment.UseVisualStyleBackColor = true;
+            btnComment.BackColor = SystemColors.MenuHighlight;
+            btnComment.Enabled = false;
+            btnComment.FlatStyle = FlatStyle.Flat;
+            btnComment.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            btnComment.ForeColor = Color.White;
+            btnComment.Location = new Point(350, 18);
+            btnComment.Name = "btnComment";
+            btnComment.Size = new Size(116, 31);
+            btnComment.TabIndex = 10;
+            btnComment.Text = "Comment";
+            btnComment.UseVisualStyleBackColor = false;
+            btnComment.Click += btnComment_Click;
+            // 
+            // flowOrder
+            // 
+            flowOrder.FlowDirection = FlowDirection.TopDown;
+            flowOrder.Location = new Point(21, 52);
+            flowOrder.Name = "flowOrder";
+            flowOrder.Size = new Size(445, 391);
+            flowOrder.TabIndex = 9;
             // 
             // lblTotal
             // 
@@ -142,101 +160,100 @@
             // 
             // lblOrder
             // 
-            this.lblOrder.AutoSize = true;
-            this.lblOrder.Font = new System.Drawing.Font("Segoe UI", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.lblOrder.Location = new System.Drawing.Point(18, 14);
-            this.lblOrder.Name = "lblOrder";
-            this.lblOrder.Size = new System.Drawing.Size(107, 25);
-            this.lblOrder.TabIndex = 5;
-            this.lblOrder.Text = "Order #002";
-            // 
-            // listOrdered
-            // 
-            this.listOrdered.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
-            this.columnHeader1,
-            this.columnHeader2});
-            this.listOrdered.Location = new System.Drawing.Point(18, 41);
-            this.listOrdered.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.listOrdered.MultiSelect = false;
-            this.listOrdered.Name = "listOrdered";
-            this.listOrdered.Size = new System.Drawing.Size(390, 290);
-            this.listOrdered.TabIndex = 4;
-            this.listOrdered.UseCompatibleStateImageBehavior = false;
-            this.listOrdered.View = System.Windows.Forms.View.Details;
-            // 
-            // columnHeader1
-            // 
-            this.columnHeader1.Text = "Menu Item";
-            this.columnHeader1.Width = 350;
-            // 
-            // columnHeader2
-            // 
-            this.columnHeader2.Text = "Count";
+            lblOrder.AutoSize = true;
+            lblOrder.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
+            lblOrder.Location = new Point(21, 18);
+            lblOrder.Name = "lblOrder";
+            lblOrder.Size = new Size(135, 31);
+            lblOrder.TabIndex = 5;
+            lblOrder.Text = "Order Items";
             // 
             // pnlMenu
             // 
-            this.pnlMenu.BackColor = System.Drawing.SystemColors.ControlLight;
-            this.pnlMenu.Controls.Add(this.flowMenu);
-            this.pnlMenu.Controls.Add(this.btnLunch);
-            this.pnlMenu.Controls.Add(this.btnDinner);
-            this.pnlMenu.Controls.Add(this.btnDrinks);
-            this.pnlMenu.Location = new System.Drawing.Point(22, 59);
-            this.pnlMenu.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.pnlMenu.Name = "pnlMenu";
-            this.pnlMenu.Size = new System.Drawing.Size(490, 432);
-            this.pnlMenu.TabIndex = 4;
+            pnlMenu.BackColor = SystemColors.ControlLight;
+            pnlMenu.Controls.Add(flowCategoryButtons);
+            pnlMenu.Controls.Add(flowMenu);
+            pnlMenu.Controls.Add(btnLunch);
+            pnlMenu.Controls.Add(btnDinner);
+            pnlMenu.Controls.Add(btnDrinks);
+            pnlMenu.Location = new Point(25, 79);
+            pnlMenu.Name = "pnlMenu";
+            pnlMenu.Size = new Size(560, 576);
+            pnlMenu.TabIndex = 4;
+            // 
+            // flowCategoryButtons
+            // 
+            flowCategoryButtons.Location = new Point(11, 80);
+            flowCategoryButtons.Name = "flowCategoryButtons";
+            flowCategoryButtons.Size = new Size(534, 33);
+            flowCategoryButtons.TabIndex = 5;
             // 
             // flowMenu
             // 
-            this.flowMenu.AutoScroll = true;
-            this.flowMenu.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-            this.flowMenu.Location = new System.Drawing.Point(10, 64);
-            this.flowMenu.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.flowMenu.Name = "flowMenu";
-            this.flowMenu.Padding = new System.Windows.Forms.Padding(0, 8, 18, 8);
-            this.flowMenu.Size = new System.Drawing.Size(467, 358);
-            this.flowMenu.TabIndex = 4;
-            this.flowMenu.WrapContents = false;
+            flowMenu.AutoScroll = true;
+            flowMenu.FlowDirection = FlowDirection.TopDown;
+            flowMenu.Location = new Point(11, 119);
+            flowMenu.Name = "flowMenu";
+            flowMenu.Padding = new Padding(0, 10, 20, 10);
+            flowMenu.Size = new Size(534, 444);
+            flowMenu.TabIndex = 4;
+            flowMenu.WrapContents = false;
             // 
             // btnLunch
             // 
-            this.btnLunch.Location = new System.Drawing.Point(10, 17);
-            this.btnLunch.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.btnLunch.Name = "btnLunch";
-            this.btnLunch.Size = new System.Drawing.Size(144, 38);
-            this.btnLunch.TabIndex = 1;
-            this.btnLunch.Text = "Lunch";
-            this.btnLunch.UseVisualStyleBackColor = true;
+            btnLunch.BackColor = SystemColors.MenuHighlight;
+            btnLunch.FlatStyle = FlatStyle.Flat;
+            btnLunch.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point);
+            btnLunch.ForeColor = Color.White;
+            btnLunch.Location = new Point(11, 23);
+            btnLunch.Name = "btnLunch";
+            btnLunch.Size = new Size(168, 51);
+            btnLunch.TabIndex = 1;
+            btnLunch.Text = "Lunch";
+            btnLunch.UseVisualStyleBackColor = false;
+            btnLunch.Click += btnLunch_Click;
             // 
             // btnDinner
             // 
-            this.btnDinner.Location = new System.Drawing.Point(178, 17);
-            this.btnDinner.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.btnDinner.Name = "btnDinner";
-            this.btnDinner.Size = new System.Drawing.Size(135, 38);
-            this.btnDinner.TabIndex = 3;
-            this.btnDinner.Text = "Dinner";
-            this.btnDinner.UseVisualStyleBackColor = true;
+            btnDinner.BackColor = SystemColors.MenuHighlight;
+            btnDinner.FlatStyle = FlatStyle.Flat;
+            btnDinner.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point);
+            btnDinner.ForeColor = Color.White;
+            btnDinner.Location = new Point(195, 23);
+            btnDinner.Name = "btnDinner";
+            btnDinner.Size = new Size(168, 51);
+            btnDinner.TabIndex = 3;
+            btnDinner.Text = "Dinner";
+            btnDinner.UseVisualStyleBackColor = false;
+            btnDinner.Click += btnDinner_Click;
             // 
             // btnDrinks
             // 
-            this.btnDrinks.Location = new System.Drawing.Point(330, 17);
-            this.btnDrinks.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.btnDrinks.Name = "btnDrinks";
-            this.btnDrinks.Size = new System.Drawing.Size(147, 38);
-            this.btnDrinks.TabIndex = 2;
-            this.btnDrinks.Text = "Drinks";
-            this.btnDrinks.UseVisualStyleBackColor = true;
+            btnDrinks.BackColor = SystemColors.MenuHighlight;
+            btnDrinks.FlatStyle = FlatStyle.Flat;
+            btnDrinks.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point);
+            btnDrinks.ForeColor = Color.White;
+            btnDrinks.Location = new Point(377, 23);
+            btnDrinks.Name = "btnDrinks";
+            btnDrinks.Size = new Size(168, 51);
+            btnDrinks.TabIndex = 2;
+            btnDrinks.Text = "Drinks";
+            btnDrinks.UseVisualStyleBackColor = false;
+            btnDrinks.Click += btnDrinks_Click;
             // 
             // btnBack
             // 
-            this.btnBack.Location = new System.Drawing.Point(22, 2);
-            this.btnBack.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.btnBack.Name = "btnBack";
-            this.btnBack.Size = new System.Drawing.Size(87, 36);
-            this.btnBack.TabIndex = 0;
-            this.btnBack.Text = "Back";
-            this.btnBack.UseVisualStyleBackColor = true;
+            btnBack.BackColor = SystemColors.MenuHighlight;
+            btnBack.FlatStyle = FlatStyle.Flat;
+            btnBack.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            btnBack.ForeColor = Color.White;
+            btnBack.Location = new Point(25, 3);
+            btnBack.Name = "btnBack";
+            btnBack.Size = new Size(99, 48);
+            btnBack.TabIndex = 0;
+            btnBack.Text = "Back";
+            btnBack.UseVisualStyleBackColor = false;
+            btnBack.Click += btnBack_Click;
             // 
             // OrderView
             // 
@@ -264,9 +281,6 @@
         private Button btnDiscard;
         private Panel pnlOrdered;
         private Label lblOrder;
-        private ListView listOrdered;
-        private ColumnHeader columnHeader1;
-        private ColumnHeader columnHeader2;
         private Panel pnlMenu;
         private Button btnLunch;
         private Button btnDinner;
@@ -275,6 +289,8 @@
         private FlowLayoutPanel flowMenu;
         private Label lblTotal;
         private Label label1;
+        private FlowLayoutPanel flowCategoryButtons;
+        private FlowLayoutPanel flowOrder;
         private Button btnComment;
     }
 }
