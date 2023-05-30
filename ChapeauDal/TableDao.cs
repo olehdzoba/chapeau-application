@@ -27,7 +27,7 @@ namespace ChapeauDAL
                 {
                     TableId = (int)dr["TableId"],
                     TableNumber = (int)dr["TableNumber"],
-                    Status = (TableStatus)dr["Status"]
+                    Status = (TableStatus)Enum.Parse(typeof(TableStatus), (string)dr["Status"])
                 };
 
                 tables.Add(table);
