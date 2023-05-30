@@ -16,7 +16,7 @@ namespace ChapeauUI
     {
         private ChapeauLayout layout;
         public TableService tableService = new TableService();
-        //public RestaurauntView restaurauntView;
+        private Table selectedTable;
         public RestaurauntView(ChapeauLayout layout)
         {
             this.layout = layout;
@@ -32,12 +32,21 @@ namespace ChapeauUI
         private void RestaurauntView_Load(object sender, EventArgs e)
         {
             flowLayoutTables.Controls.Clear();
-            List<Table> tables = tableService.GetTables();
+            RenderTables();
+        }
 
+        private void RenderTables()
+        {
+            List<Table> tables = tableService.GetTables();
             foreach (Table table in tables)
             {
                 flowLayoutTables.Controls.Add(new TableUserControl(table, this));
             }
+        }
+
+        public void SetSelectedTable(Table table)
+        {
+            selectedTable = table;
         }
     }
 }
