@@ -208,6 +208,7 @@
             this.columnHeader2,
             this.columnHeader3});
             this.listBill.Location = new System.Drawing.Point(4, 3);
+            this.listBill.MultiSelect = false;
             this.listBill.Name = "listBill";
             this.listBill.Size = new System.Drawing.Size(682, 341);
             this.listBill.TabIndex = 0;
