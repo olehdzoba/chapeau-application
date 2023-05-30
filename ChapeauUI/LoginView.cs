@@ -44,7 +44,14 @@ namespace ChapeauUI
             {
                 layout.ShowView(layout.GetKitchenView());
             }
-            
+
+            // TODO: redirect from one payment screen to another
+            /**
+             * billingView = layout.GetBillingView()
+             * billingView.SetTotalPrice(...)
+             * layout.ShowView(billingView);
+             */
+
         }
 
 
