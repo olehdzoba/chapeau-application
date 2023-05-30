@@ -27,6 +27,7 @@ namespace ChapeauService
                 employee.PasswordHash = BCryptTools.HashPassword(employee.PasswordHash);
                 employeeDao.HashingThePassword(employee.PasswordHash, employee);
             }
+            List<Employee> employees = employeeDao.GetAllEmployees();
         }
     }
 }
