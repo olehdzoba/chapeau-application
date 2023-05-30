@@ -193,9 +193,7 @@ namespace ChapeauUI
             {
                 for (int i = 0; i < split; i++)
                 {
-                    //CashPayment cashPaymentControl = new CashPayment(paymentView);
-                    //cashPaymentControl.IncrementLabelNumber();
-                    // Show the cashPaymentControl as needed
+                 
                 }
             }
         }
