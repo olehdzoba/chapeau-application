@@ -29,13 +29,14 @@ namespace ChapeauUI
         {
             
             Employee employee = employeeService.GetEmployeeByUsername(UsernameBox.Text);
-            employeeService.HashingThePassword();
+           
 
-            if (employee == null || employee.PasswordHash != PinBox.Text)
+            if (employee == null || employeeService.CheckingThePassword(employee,PinBox.Text) == false)
             {
                 MessageBox.Show("Invalid credentials");
                 return;
             }
+            
 
             if(employee.Position == "Waiter")
             {
@@ -52,6 +53,7 @@ namespace ChapeauUI
 
         private void Login_Load(object sender, EventArgs e)
         {
+            employeeService.HashingThePassword();
             ContactLbl.Hide();
         }
 

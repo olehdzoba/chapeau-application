@@ -21,13 +21,25 @@ namespace ChapeauService
 
         public void HashingThePassword()
         {
-            List<Employee> employees = employeeDao.GetAllEmployees();
-            foreach (Employee employee in employees)
+            //List<Employee> employees = employeeDao.GetAllEmployees();
+            //foreach (Employee employee in employees)
+            //{
+            //    employee.PasswordHash = BCryptTools.HashPassword(employee.PasswordHash);
+            //    employeeDao.HashingThePassword(employee.PasswordHash, employee);
+            //}
+            
+        }
+
+        public bool CheckingThePassword(Employee employee, string password)
+        {
+            if (BCryptTools.Verify(password, employee.PasswordHash))
             {
-                employee.PasswordHash = BCryptTools.HashPassword(employee.PasswordHash);
-                employeeDao.HashingThePassword(employee.PasswordHash, employee);
+                return true;
             }
-            List<Employee> employees = employeeDao.GetAllEmployees();
+            else
+            {
+                return false;
+            }
         }
     }
 }
