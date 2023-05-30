@@ -110,14 +110,16 @@ namespace ChapeauUI
 
         private void PaymentView_Load(object sender, EventArgs e)
         {
-            cmbPaymentMethod.Items.Add("");
-            cmbPaymentMethod.Items.Add("Card");
+            cmbPaymentMethod.Items.Add("");  // TODO: remove it
+            cmbPaymentMethod.Items.Add("Card"); // TODO: remind me to show you later
             cmbPaymentMethod.Items.Add("Cash");
 
         }
         private void RenderOrderedItems() 
         {
             listBill.Items.Clear();
+
+            // TODO: should be rewritten
 
 
             foreach (MenuItem item in orderedItems.Distinct())
@@ -164,6 +166,7 @@ namespace ChapeauUI
             RedirectBack();
         }
 
+        // TODO: remove these textchanged evnets if you don't need them
         private void textBox2_TextChanged_1(object sender, EventArgs e) //text "box split" cant rename it anymore or whole things gets delted AGAIN!!!
         {
             if (decimal.TryParse(textBox2.Text, out decimal split))
@@ -176,6 +179,8 @@ namespace ChapeauUI
             }
 
         }
+
+        // TODO: overcomplication - you will implmeent spliting the bill later
         public void IncrementLabelNumber()
         {
             int currentNumber = int.Parse(label1.Text.Substring(6)); // Extract the current number
@@ -188,8 +193,8 @@ namespace ChapeauUI
             {
                 for (int i = 0; i < split; i++)
                 {
-                    CashPayment cashPaymentControl = new CashPayment(paymentView);
-                    cashPaymentControl.IncrementLabelNumber();
+                    //CashPayment cashPaymentControl = new CashPayment(paymentView);
+                    //cashPaymentControl.IncrementLabelNumber();
                     // Show the cashPaymentControl as needed
                 }
             }
@@ -199,6 +204,7 @@ namespace ChapeauUI
         {
             if (decimal.TryParse(txtBoxFoodVAT.Text, out decimal totalPrice))
             {
+                // TODO: incorrect vat calculation
                 decimal foodVAT = totalPrice * 0.09m; // Calculate VAT (9%)
                                                       
             }
