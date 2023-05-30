@@ -24,19 +24,19 @@ namespace ChapeauUI
         {
             flowOrder.Controls.Clear();
 
-            order = OrderService.GetOrderWithItems(order.Id);
+            order = OrderService.GetOneOrder(order.Id);
             //order.OrderItems = orderSErved.GetOrderItems(order.id);
 
-            MenuCategory? currentCategory = null;
+            MenuCategoryType? currentCategory = null;
 
             foreach (OrderItem orderItem in order.OrderItems)
             {
-                if (currentCategory == null || orderItem.MenuItem.MenuCategory != currentCategory)
+                if (currentCategory == null || orderItem.MenuItem.MenuCategoryType != currentCategory)
                 {
                     // Create a new control for a new category
-                    MenuCategoryControl menuCategorySeperation = new MenuCategoryControl(orderItem.MenuItem.MenuCategory);
+                    MenuCategoryControl menuCategorySeperation = new MenuCategoryControl(orderItem.MenuItem.MenuCategoryType);
                     flowOrder.Controls.Add(menuCategorySeperation);
-                    currentCategory = orderItem.MenuItem.MenuCategory;
+                    currentCategory = orderItem.MenuItem.MenuCategoryType;
                 }
 
                 OrderItemControl kitchenOrderMenuItem = new OrderItemControl(orderItem);
