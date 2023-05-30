@@ -48,7 +48,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BorderStyle = BorderStyle.Fixed3D;
             Controls.Add(Table_Number);
-            Margin = new Padding(2, 1, 2, 1);
+            Margin = new Padding(15, 6, 15, 6);
             Name = "TableUserControl";
             Size = new Size(109, 86);
             Click += TableUserControl_Click;
