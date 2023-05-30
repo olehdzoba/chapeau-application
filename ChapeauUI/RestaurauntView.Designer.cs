@@ -139,7 +139,7 @@
             Margin = new Padding(6);
             Name = "RestaurauntView";
             Size = new Size(1629, 1214);
-            Load += RestaurauntView_Load;
+            
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();

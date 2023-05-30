@@ -28,10 +28,32 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            Table_Number = new Label();
+            SuspendLayout();
+            // 
+            // Table_Number
+            // 
+            Table_Number.AutoSize = true;
+            Table_Number.Font = new Font("Segoe UI", 18F, FontStyle.Regular, GraphicsUnit.Point);
+            Table_Number.Location = new Point(75, 58);
+            Table_Number.Name = "Table_Number";
+            Table_Number.Size = new Size(54, 65);
+            Table_Number.TabIndex = 0;
+            Table_Number.Text = "1";
+            // 
+            // TableUserControl
+            // 
+            AutoScaleDimensions = new SizeF(13F, 32F);
+            AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(Table_Number);
+            Name = "TableUserControl";
+            Size = new Size(209, 191);
+            ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
+
+        private Label Table_Number;
     }
 }

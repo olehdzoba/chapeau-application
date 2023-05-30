@@ -28,14 +28,14 @@ namespace ChapeauDAL
             return ReadAllTables(ExecuteSelectQuery(query, new SqlParameter[0]));
         }
 
-        public Employee HashingThePassword(string hashedPassword, Employee employee)
+        public void HashingThePassword(string hashedPassword, Employee employee)
         {
             string query = @"UPDATE EMPLOYEES SET PasswordHash = @newPassword WHERE EmployeeNumber = @EmployeeId";
-            return ReadTables(ExecuteSelectQuery(query, new SqlParameter[]
+            ExecuteEditQuery(query, new SqlParameter[]
             {
                 new SqlParameter("newPassword", hashedPassword),
                 new SqlParameter("EmployeeId", employee.ID)
-            }));
+            });
         }
 
         private Employee ReadTables(DataTable dataTable)

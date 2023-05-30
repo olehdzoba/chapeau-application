@@ -12,6 +12,7 @@ namespace ChapeauUI
 {
     public partial class TableUserControl : UserControl
     {
+        //constructor передаю стол и рестарант вью как объект
         public TableUserControl()
         {
             InitializeComponent();
