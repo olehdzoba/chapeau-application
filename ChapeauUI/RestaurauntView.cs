@@ -16,10 +16,12 @@ namespace ChapeauUI
     {
         private ChapeauLayout layout;
         public TableService tableService = new TableService();
+        //public RestaurauntView restaurauntView;
         public RestaurauntView(ChapeauLayout layout)
         {
             this.layout = layout;
             InitializeComponent();
+
         }
 
         private void LogoutBtn_Click(object sender, EventArgs e)
@@ -27,14 +29,15 @@ namespace ChapeauUI
             layout.ShowView(layout.GetLoginView());
         }
 
-        //private void RestaurauntView_Load(object sender, EventArgs e)
-        //{
-        //    List<Table> tables = tableService.GetTables();
-        //    List<TableUserControl> buttons = new List<TableUserControl>();
-        //    foreach(Table table in tables)
-        //    {
-        //        buttons;
-        //    }
-        //}
+        private void RestaurauntView_Load(object sender, EventArgs e)
+        {
+            flowLayoutTables.Controls.Clear();
+            List<Table> tables = tableService.GetTables();
+
+            foreach (Table table in tables)
+            {
+                flowLayoutTables.Controls.Add(new TableUserControl(table, this));
+            }
+        }
     }
 }
