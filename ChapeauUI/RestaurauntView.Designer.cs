@@ -37,6 +37,7 @@
             label1 = new Label();
             label2 = new Label();
             label3 = new Label();
+            flowLayoutTables = new FlowLayoutPanel();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
@@ -124,10 +125,18 @@
             label3.TabIndex = 17;
             label3.Text = "Reserved";
             // 
+            // flowLayoutTables
+            // 
+            flowLayoutTables.Location = new Point(47, 210);
+            flowLayoutTables.Name = "flowLayoutTables";
+            flowLayoutTables.Size = new Size(1503, 567);
+            flowLayoutTables.TabIndex = 18;
+            // 
             // RestaurauntView
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(flowLayoutTables);
             Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(label1);
@@ -139,7 +148,6 @@
             Margin = new Padding(6);
             Name = "RestaurauntView";
             Size = new Size(1629, 1214);
-            
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
@@ -156,5 +164,6 @@
         private Label label1;
         private Label label2;
         private Label label3;
+        private FlowLayoutPanel flowLayoutTables;
     }
 }

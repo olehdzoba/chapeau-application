@@ -45,9 +45,10 @@
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
+            BorderStyle = BorderStyle.FixedSingle;
             Controls.Add(Table_Number);
             Name = "TableUserControl";
-            Size = new Size(209, 191);
+            Size = new Size(207, 189);
             ResumeLayout(false);
             PerformLayout();
         }
