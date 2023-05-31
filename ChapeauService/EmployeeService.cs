@@ -19,27 +19,9 @@ namespace ChapeauService
             return employee;
         }
 
-        public void HashingThePassword()
+        public bool CheckPassword(Employee employee, string password)
         {
-            //List<Employee> employees = employeeDao.GetAllEmployees();
-            //foreach (Employee employee in employees)
-            //{
-            //    employee.PasswordHash = BCryptTools.HashPassword(employee.PasswordHash);
-            //    employeeDao.UpdatingThePasswords(employee.PasswordHash, employee);
-            //}
-            
-        }
-
-        public bool CheckingThePassword(Employee employee, string password)
-        {
-            if (BCryptTools.Verify(password, employee.PasswordHash))
-            {
-                return true;
-            }
-            else
-            {
-                return false;
-            }
+            return BCryptTools.Verify(password, employee.PasswordHash);
         }
     }
 }
