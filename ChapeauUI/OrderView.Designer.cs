@@ -186,6 +186,7 @@
             flowCategoryButtons.Name = "flowCategoryButtons";
             flowCategoryButtons.Size = new Size(534, 33);
             flowCategoryButtons.TabIndex = 5;
+            flowCategoryButtons.WrapContents = false;
             // 
             // flowMenu
             // 
