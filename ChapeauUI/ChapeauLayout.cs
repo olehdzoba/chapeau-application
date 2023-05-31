@@ -9,7 +9,7 @@ namespace ChapeauUI
         private LoginView loginView;
         private RestaurauntView restaurantView;
         private KitchenView kitchenView;
-        private PaymentView paymentView;
+        private BillingView paymentView;
 
         public ChapeauLayout()
         {
@@ -17,7 +17,7 @@ namespace ChapeauUI
             loginView = new LoginView(this);
             restaurantView = new RestaurauntView(this);
             kitchenView = new KitchenView(this);
-            paymentView = new PaymentView(this);
+            paymentView = new BillingView(this);
 
 
             InitializeComponent();
@@ -43,7 +43,7 @@ namespace ChapeauUI
         {
             return restaurantView;
         }
-        public PaymentView GetPaymentView()
+        public BillingView GetPaymentView()
         {
             return paymentView;
         }
