@@ -16,7 +16,7 @@ namespace ChapeauDAL
         {
             string query = @"SELECT EmployeeNumber, FirstName , LastName, Position, PasswordHash, IsAdmin FROM EMPLOYEES WHERE FirstName = @name";
 
-            return ReadAllTables(ExecuteSelectQuery(query, new SqlParameter[]
+            return ReadTables(ExecuteSelectQuery(query, new SqlParameter[]
             {
                 new SqlParameter("@name", name)
             }))[0];
@@ -25,7 +25,7 @@ namespace ChapeauDAL
         public List<Employee> GetAllEmployees()
         {
             string query = "SELECT EmployeeNumber, FirstName, LastName, Position, PasswordHash, IsAdmin FROM EMPLOYEES";
-            return ReadAllTables(ExecuteSelectQuery(query, new SqlParameter[0]));
+            return ReadTables(ExecuteSelectQuery(query, new SqlParameter[0]));
         }
 
         public void UpdatingThePasswords(string hashedPassword, Employee employee)
@@ -38,7 +38,7 @@ namespace ChapeauDAL
             });
         }
 
-        private List<Employee> ReadAllTables(DataTable dataTable)
+        private List<Employee> ReadTables(DataTable dataTable)
         {
             List<Employee> employees = new List<Employee>();
 
