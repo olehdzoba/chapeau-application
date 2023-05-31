@@ -34,7 +34,7 @@
             this.label2 = new System.Windows.Forms.Label();
             this.cmbPaymentMethod = new System.Windows.Forms.ComboBox();
             this.btnPay = new System.Windows.Forms.Button();
-            this.button1 = new System.Windows.Forms.Button();
+            this.btnFeedback = new System.Windows.Forms.Button();
             this.panel4 = new System.Windows.Forms.Panel();
             this.label7 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
@@ -61,7 +61,7 @@
             this.panel2.Controls.Add(this.label2);
             this.panel2.Controls.Add(this.cmbPaymentMethod);
             this.panel2.Controls.Add(this.btnPay);
-            this.panel2.Controls.Add(this.button1);
+            this.panel2.Controls.Add(this.btnFeedback);
             this.panel2.Controls.Add(this.panel4);
             this.panel2.Location = new System.Drawing.Point(0, 47);
             this.panel2.Name = "panel2";
@@ -145,16 +145,18 @@
             this.btnPay.TabIndex = 6;
             this.btnPay.Text = "PAY";
             this.btnPay.UseVisualStyleBackColor = true;
+            this.btnPay.Click += new System.EventHandler(this.btnPay_Click);
             // 
-            // button1
+            // btnFeedback
             // 
-            this.button1.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.button1.Location = new System.Drawing.Point(12, 371);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(261, 82);
-            this.button1.TabIndex = 5;
-            this.button1.Text = "Feedback";
-            this.button1.UseVisualStyleBackColor = true;
+            this.btnFeedback.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.btnFeedback.Location = new System.Drawing.Point(12, 371);
+            this.btnFeedback.Name = "btnFeedback";
+            this.btnFeedback.Size = new System.Drawing.Size(261, 82);
+            this.btnFeedback.TabIndex = 5;
+            this.btnFeedback.Text = "Feedback";
+            this.btnFeedback.UseVisualStyleBackColor = true;
+            this.btnFeedback.Click += new System.EventHandler(this.btnFeedback_Click);
             // 
             // panel4
             // 
@@ -248,7 +250,7 @@
 
         private Panel panel1;
         private Panel panel2;
-        private Button button1;
+        private Button btnFeedback;
         private Panel panel4;
         private Label lblBling;
         private Button btnPay;
