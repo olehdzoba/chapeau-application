@@ -13,7 +13,7 @@ namespace ChapeauUI
     public partial class FeedbackView : UserControl
     {
         private ChapeauLayout layout;
-        public FeedbackView(PaymentView paymentView)
+        public FeedbackView(BillingView paymentView)
         {
             this.layout = layout;
             InitializeComponent();
