@@ -13,7 +13,7 @@ namespace ChapeauUI
 {
     public partial class TableUserControl : UserControl
     {
-       
+
         private Table table;
         RestaurauntView restaurauntView;
 
@@ -29,7 +29,7 @@ namespace ChapeauUI
             Table_Number.Text = table.TableNumber.ToString();
             this.restaurauntView = restaurauntView;
 
-            if(Table.Status == TableStatus.Free)
+            if (Table.Status == TableStatus.Free)
             {
                 BackColor = Color.Green;
             }
@@ -41,6 +41,7 @@ namespace ChapeauUI
 
         private void TableUserControl_Click(object sender, EventArgs e)
         {
+            BorderStyle = BorderStyle.Fixed3D;
             MessageBox.Show("Button is clicked");
             restaurauntView.SetSelectedTable(table);
         }
