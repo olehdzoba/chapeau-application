@@ -32,8 +32,8 @@ namespace ChapeauUI
             for (int i = 0; i < Math.Min(orders.Count, 5); i++)
             {
                 Order order = orders[i];
-                //KitchenOrderControl kitchenOrder = new KitchenOrderControl(order);
-                //kitchenTableLayout.Controls.Add(kitchenOrder, i, 0);
+                KitchenOrderControl kitchenOrder = new KitchenOrderControl(order);
+                kitchenTableLayout.Controls.Add(kitchenOrder, i, 0);
             }
         }
     }

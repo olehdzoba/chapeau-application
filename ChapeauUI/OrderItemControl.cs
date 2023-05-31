@@ -26,7 +26,7 @@ namespace ChapeauUI
         {
             lblKitchenMenuItem.Text = OrderItem.MenuItem.Name;
             lblItemAmount.Text = OrderItem.Count.ToString();
-            lblMenuItemComment.Text = OrderItem.Comment; 
+            lblMenuItemComment.Text = OrderItem.Comment;
         }
     }
 }
