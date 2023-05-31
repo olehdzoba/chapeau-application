@@ -51,12 +51,20 @@ namespace ChapeauUI
 
         private void Freebtn_Click(object sender, EventArgs e)
         {
+            if(selectedTable == null)
+            {
+                return;
+            }
             tableService.ChangeTableStatus(selectedTable, TableStatus.Free);
             RenderTables();
         }
 
         private void Occupybtn_Click(object sender, EventArgs e)
         {
+            if (selectedTable == null)
+            {
+                return;
+            }
             tableService.ChangeTableStatus(selectedTable, TableStatus.Occupied);
             RenderTables();
         }

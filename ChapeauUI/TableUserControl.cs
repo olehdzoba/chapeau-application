@@ -13,7 +13,7 @@ namespace ChapeauUI
 {
     public partial class TableUserControl : UserControl
     {
-
+        public bool IsSelected = false;
         private Table table;
         RestaurauntView restaurauntView;
 
@@ -28,7 +28,28 @@ namespace ChapeauUI
             this.table = table;
             Table_Number.Text = table.TableNumber.ToString();
             this.restaurauntView = restaurauntView;
+            SetDefaultColor();
+        }
 
+        private void TableUserControl_Click(object sender, EventArgs e)
+        {
+
+            //BorderStyle = BorderStyle.Fixed3D; // this is weird can be set as default in designer
+            //MessageBox.Show("Button is clicked");
+            IsSelected = !IsSelected;
+            if (IsSelected == true)
+            {
+                BackColor = Color.Blue;
+            }
+            if (IsSelected == false)
+            {
+                SetDefaultColor();
+            }
+            restaurauntView.SetSelectedTable(table);
+        }
+
+        private void SetDefaultColor()
+        {
             if (Table.Status == TableStatus.Free)
             {
                 BackColor = Color.Green;
@@ -37,20 +58,6 @@ namespace ChapeauUI
             {
                 BackColor = Color.Red;
             }
-        }
-
-        private void TableUserControl_Click(object sender, EventArgs e)
-        {
-            
-            BorderStyle = BorderStyle.Fixed3D; // this is weird can be set as default in designer
-            MessageBox.Show("Button is clicked");
-            //bool IsSelected = !IsSelected;
-            // if isSelecte = true -> color blue (highlight)
-            // if isSelected = false -> color default (free -> green, occupied -> red)
-
-
-            // change to set selection status (of table)
-            restaurauntView.SetSelectedTable(table);
         }
     }
 }
