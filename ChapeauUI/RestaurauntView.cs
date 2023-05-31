@@ -21,7 +21,6 @@ namespace ChapeauUI
         {
             this.layout = layout;
             InitializeComponent();
-
         }
 
         private void LogoutBtn_Click(object sender, EventArgs e)
@@ -47,6 +46,20 @@ namespace ChapeauUI
         public void SetSelectedTable(Table table)
         {
             selectedTable = table;
+        }
+
+        private void Freebtn_Click(object sender, EventArgs e)
+        {
+            tableService.ChangeTableStatus(selectedTable, TableStatus.Free);
+            flowLayoutTables.Controls.Clear();
+            RenderTables();
+        }
+
+        private void Occupybtn_Click(object sender, EventArgs e)
+        {
+            tableService.ChangeTableStatus(selectedTable, TableStatus.Occupied);
+            flowLayoutTables.Controls.Clear();
+            RenderTables();
         }
     }
 }

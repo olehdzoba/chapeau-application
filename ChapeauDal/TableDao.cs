@@ -17,6 +17,16 @@ namespace ChapeauDAL
             return ReadTables(ExecuteSelectQuery(query, new SqlParameter[0]));
         }
 
+        public void ChangeStatusOfTheTable(Table table, TableStatus status)
+        {
+            string query = @"UPDATE TABLES SET Status = @newStatus WHERE TableNumber = @SelectedTableNumber";
+            ExecuteEditQuery(query, new SqlParameter[]
+            {
+                new SqlParameter("newStatus", status),
+                new SqlParameter("SelectedTableNumber", table.TableNumber)
+            });
+        }
+
         private List<Table> ReadTables(DataTable dataTable)
         {
             List<Table> tables = new List<Table>();
