@@ -35,9 +35,10 @@
             // 
             // lblKitchenMenuItem
             // 
+            lblKitchenMenuItem.AutoEllipsis = true;
             lblKitchenMenuItem.Location = new Point(3, 6);
             lblKitchenMenuItem.Name = "lblKitchenMenuItem";
-            lblKitchenMenuItem.Size = new Size(40, 15);
+            lblKitchenMenuItem.Size = new Size(122, 61);
             lblKitchenMenuItem.TabIndex = 0;
             lblKitchenMenuItem.Text = "[Item]";
             // 
@@ -51,22 +52,27 @@
             // 
             // lblMenuItemComment
             // 
-            lblMenuItemComment.Location = new Point(25, 21);
+            lblMenuItemComment.AutoEllipsis = true;
+            lblMenuItemComment.AutoSize = true;
+            lblMenuItemComment.Location = new Point(35, 67);
             lblMenuItemComment.Name = "lblMenuItemComment";
             lblMenuItemComment.Size = new Size(67, 15);
             lblMenuItemComment.TabIndex = 2;
             lblMenuItemComment.Text = "[comment]";
+            lblMenuItemComment.Visible = false;
             // 
             // OrderItemControl
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            AutoSize = true;
             Controls.Add(lblMenuItemComment);
             Controls.Add(lblItemAmount);
             Controls.Add(lblKitchenMenuItem);
             Name = "OrderItemControl";
-            Size = new Size(195, 42);
+            Size = new Size(198, 82);
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
