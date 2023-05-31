@@ -13,7 +13,7 @@ namespace ChapeauUI
 {
     public partial class TableUserControl : UserControl
     {
-        //constructor передаю стол и рестарант вью как объект
+       
         private Table table;
         RestaurauntView restaurauntView;
 
@@ -32,10 +32,6 @@ namespace ChapeauUI
             if(Table.Status == TableStatus.Free)
             {
                 BackColor = Color.Green;
-            }
-            if (Table.Status == TableStatus.Reserved)
-            {
-                BackColor = Color.Yellow;
             }
             if (Table.Status == TableStatus.Occupied)
             {
