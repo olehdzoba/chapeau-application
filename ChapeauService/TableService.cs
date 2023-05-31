@@ -17,5 +17,10 @@ namespace ChapeauService
             List<Table> tables = tableDao.GetAll();
             return tables;
         }
+
+        public void ChangeTableStatus(Table table, TableStatus status)
+        {
+            tableDao.ChangeStatusOfTheTable(table, status);
+        }
     }
 }

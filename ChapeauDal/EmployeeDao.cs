@@ -28,7 +28,7 @@ namespace ChapeauDAL
             return ReadAllTables(ExecuteSelectQuery(query, new SqlParameter[0]));
         }
 
-        public void HashingThePassword(string hashedPassword, Employee employee)
+        public void UpdatingThePasswords(string hashedPassword, Employee employee)
         {
             string query = @"UPDATE EMPLOYEES SET PasswordHash = @newPassword WHERE EmployeeNumber = @EmployeeId";
             ExecuteEditQuery(query, new SqlParameter[]
