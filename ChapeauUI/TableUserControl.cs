@@ -41,9 +41,10 @@ namespace ChapeauUI
 
         private void TableUserControl_Click(object sender, EventArgs e)
         {
+            
             BorderStyle = BorderStyle.Fixed3D; // this is weird can be set as default in designer
             MessageBox.Show("Button is clicked");
-            // isSelected = !isSelected
+            //bool IsSelected = !IsSelected;
             // if isSelecte = true -> color blue (highlight)
             // if isSelected = false -> color default (free -> green, occupied -> red)
 
