@@ -22,12 +22,39 @@ namespace ChapeauUI
         //}
 
         //constructor передаю стол и рестарант вью как объект
-        public TableUserControl(Table table, RestaurauntView restaurauntView = null)
+        private Table table;
+        RestaurauntView restaurauntView;
+
+        public Table Table
+        {
+            get { return table; }
+        }
+
+        public TableUserControl(Table table, RestaurauntView restaurauntView)
         {
             InitializeComponent();
             this.table = table;
-            this.restaurauntView = restaurauntView;
             Table_Number.Text = table.TableNumber.ToString();
+            this.restaurauntView = restaurauntView;
+
+            if(Table.Status == TableStatus.Free)
+            {
+                BackColor = Color.Green;
+            }
+            if (Table.Status == TableStatus.Reserved)
+            {
+                BackColor = Color.Yellow;
+            }
+            if (Table.Status == TableStatus.Occupied)
+            {
+                BackColor = Color.Red;
+            }
+        }
+
+        private void TableUserControl_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Button is clicked");
+            restaurauntView.SetSelectedTable(table);
         }
     }
 }

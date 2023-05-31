@@ -25,7 +25,7 @@ namespace ChapeauService
             //foreach (Employee employee in employees)
             //{
             //    employee.PasswordHash = BCryptTools.HashPassword(employee.PasswordHash);
-            //    employeeDao.HashingThePassword(employee.PasswordHash, employee);
+            //    employeeDao.UpdatingThePasswords(employee.PasswordHash, employee);
             //}
             
         }
