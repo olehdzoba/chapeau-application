@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -19,16 +20,16 @@ namespace ChapeauUI
         private FeedbackView feedbackView;
         private List<MenuItem> orderedItems = new List<MenuItem>();
         private PaymentView paymentView;
-        
-        
-        
-        
-        
+
+
+
+
+
         public BillingView(ChapeauLayout layout)
         {
             feedbackView = new FeedbackView(this);
             paymentView = new PaymentView(this);
-            
+
 
 
             this.layout = layout;
@@ -36,7 +37,10 @@ namespace ChapeauUI
             InitializeViews();
         }
 
-
+        // list of constants 
+        double foodVAT = 0.9;
+        double alcoholVAT = 21.0;
+        decimal Price = 0;
 
         private void InitializeViews()
         {
@@ -82,7 +86,7 @@ namespace ChapeauUI
 
         private void PaymentView_Load(object sender, EventArgs e)
         {
-              // TODO: remove it
+            // TODO: remove it
             cmbPaymentMethod.Items.Add("Card"); // TODO: remind me to show you later // remider to show how this works x2!
             cmbPaymentMethod.Items.Add("Cash");
 
@@ -92,7 +96,7 @@ namespace ChapeauUI
 
 
 
-        
+
 
 
 
@@ -113,12 +117,33 @@ namespace ChapeauUI
 
 
 
-        //TODO: create calculateing alchohol VAT and food VAT event!
+        //TODO: IT DOESNT WORK IM TRIYING EVERYTHING!!!!!
 
+        private Order currentOrder;
 
+        public BillingView(Order order)
+        {
+            InitializeComponent();
+            currentOrder = order;
 
-        
+            DisplayOrderItems();
+        }
 
+        private void DisplayOrderItems()
+        {
+            listBill.Items.Clear();
+
+            foreach (OrderItem orderItem in currentOrder.OrderItems)
+            {
+                MenuItem menuItem = orderItem.MenuItem;
+
+                ListViewItem item = new ListViewItem(menuItem.Name);
+                item.SubItems.Add(orderItem.Count.ToString());
+                item.SubItems.Add(menuItem.Price.ToString("c2"));
+
+                listBill.Items.Add(item);
+            }
+        }
 
 
     }
