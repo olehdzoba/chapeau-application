@@ -136,6 +136,7 @@
             Freebtn.TabIndex = 19;
             Freebtn.Text = "Free";
             Freebtn.UseVisualStyleBackColor = true;
+            Freebtn.Click += Freebtn_Click;
             // 
             // Occupybtn
             // 
@@ -145,6 +146,7 @@
             Occupybtn.TabIndex = 20;
             Occupybtn.Text = "Occupy";
             Occupybtn.UseVisualStyleBackColor = true;
+            Occupybtn.Click += Occupybtn_Click;
             // 
             // Checkoutbtn
             // 
