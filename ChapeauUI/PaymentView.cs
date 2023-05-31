@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -26,8 +27,14 @@ namespace ChapeauUI
             InitializeComponent();
 
         }
-
+        decimal totalPrice = 0;
+        decimal amountPaid = 0; 
         decimal tip = 0;
+       
+        
+        
+        
+        
         private void textBox1_TextChanged(object sender, EventArgs e)
         {
             if (decimal.TryParse(textBox1.Text, out decimal enteredTip))
@@ -44,49 +51,22 @@ namespace ChapeauUI
 
         private void RedirectBack()
         {
-            layout.ShowView(layout.GetRestaurauntView());
+            layout.ShowView(layout.GetRestaurauntView()); //shit doesnt work anymore idk why
             // redirect to restaurant view
         }
-        private void btnBack2_Click(object sender, EventArgs e)
+        private void btnBack_Click(object sender, EventArgs e)
         {
             RedirectBack();
         }
+
 
         internal void IncrementLabelNumber()
         {
             throw new NotImplementedException();
         }
 
-        decimal totalPrice = 0;
-        private void UpdateTotalPrice()
-        {
-            decimal totalPrice = 0;
 
-            foreach (MenuItem item in orderedItems)
-            {
-                totalPrice += item.Price;
-            }
-
-            textBox1.Text = totalPrice.ToString("c2"); //copied this part from orderview bcs i have to do the same thing of adding up a total 
-        }
-
-
-       
-
-        decimal amountPaid = 0; // Declare
-        private void textBox3_TextChanged(object sender, EventArgs e)
-        {
-            if (decimal.TryParse(textBox2.Text, out decimal enteredamountPaid))
-            {
-                amountPaid = enteredamountPaid;
-            }
-            else
-            {
-                MessageBox.Show("Invalid input! Please enter a valid decimal value.");
-                textBox3.Text = ""; // Clear the TextBox
-            }
-            textBox3.Text = amountPaid.ToString();
-        }
+     
         
         
         
@@ -97,12 +77,20 @@ namespace ChapeauUI
             textBox4.Text = change.ToString();
         }
 
-        decimal zero = 0;
+        decimal zero = 0; // lmao 
         private void button2_Click(object sender, EventArgs e)
         {
             amountPaid = totalPrice;
             textBox3.Text = amountPaid.ToString();
             textBox4.Text = zero.ToString();
         }
+
+        public string PaymentLabelText
+        {
+            get { return labelPayment.Text; }
+            set { labelPayment.Text = value; }
+        }
+
+
     }
 }

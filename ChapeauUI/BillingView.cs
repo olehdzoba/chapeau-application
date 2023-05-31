@@ -10,6 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace ChapeauUI
 {
@@ -145,6 +146,32 @@ namespace ChapeauUI
             }
         }
 
+        private void btnFeedback_Click(object sender, EventArgs e)
+        {
+            ShowView(feedbackView);
+        }
 
+
+
+        public void SetTargetUserControl(PaymentView target)
+        {
+            paymentView = target;
+        }
+
+        private void btnPay_Click(object sender, EventArgs e)
+        {
+            ShowView(paymentView);
+
+            if (cmbPaymentMethod.SelectedItem.ToString() == "Cash")
+            {
+                paymentView.PaymentLabelText = "Cash Payment";
+            }
+            if (cmbPaymentMethod.SelectedItem.ToString() == "Card") //i have no clue why but if i put else it gives me an error
+            {
+                paymentView.PaymentLabelText = "Card Payment";
+            }
+        }
+
+        
     }
 }
