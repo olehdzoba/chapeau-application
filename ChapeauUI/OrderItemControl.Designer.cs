@@ -35,42 +35,38 @@
             // 
             // lblKitchenMenuItem
             // 
-            lblKitchenMenuItem.AutoSize = true;
             lblKitchenMenuItem.Location = new Point(3, 6);
             lblKitchenMenuItem.Name = "lblKitchenMenuItem";
-            lblKitchenMenuItem.Size = new Size(116, 15);
+            lblKitchenMenuItem.Size = new Size(40, 15);
             lblKitchenMenuItem.TabIndex = 0;
-            lblKitchenMenuItem.Text = "[Kitchen Menu Item]";
+            lblKitchenMenuItem.Text = "[Item]";
             // 
             // lblItemAmount
             // 
-            lblItemAmount.AutoSize = true;
-            lblItemAmount.Location = new Point(382, 6);
+            lblItemAmount.Location = new Point(131, 6);
             lblItemAmount.Name = "lblItemAmount";
-            lblItemAmount.Size = new Size(86, 15);
+            lblItemAmount.Size = new Size(64, 15);
             lblItemAmount.TabIndex = 1;
-            lblItemAmount.Text = "[Item Amount]";
+            lblItemAmount.Text = "[Amount]";
             // 
             // lblMenuItemComment
             // 
-            lblMenuItemComment.AutoSize = true;
-            lblMenuItemComment.Location = new Point(48, 32);
+            lblMenuItemComment.Location = new Point(25, 21);
             lblMenuItemComment.Name = "lblMenuItemComment";
-            lblMenuItemComment.Size = new Size(128, 15);
+            lblMenuItemComment.Size = new Size(67, 15);
             lblMenuItemComment.TabIndex = 2;
-            lblMenuItemComment.Text = "[Menu item comment]";
+            lblMenuItemComment.Text = "[comment]";
             // 
-            // KitchenOrderMenuItem
+            // OrderItemControl
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(lblMenuItemComment);
             Controls.Add(lblItemAmount);
             Controls.Add(lblKitchenMenuItem);
-            Name = "KitchenOrderMenuItem";
-            Size = new Size(471, 55);
+            Name = "OrderItemControl";
+            Size = new Size(195, 42);
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion

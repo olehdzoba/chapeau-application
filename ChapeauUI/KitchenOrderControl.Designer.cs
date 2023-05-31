@@ -29,36 +29,47 @@
         private void InitializeComponent()
         {
             flowOrder = new FlowLayoutPanel();
-            label1 = new Label();
+            lblOrderNumber = new Label();
+            lblTableInfo = new Label();
             flowOrder.SuspendLayout();
             SuspendLayout();
             // 
             // flowOrder
             // 
-            flowOrder.Controls.Add(label1);
-            flowOrder.Location = new Point(3, 4);
-            flowOrder.Margin = new Padding(3, 4, 3, 4);
+            flowOrder.Controls.Add(lblOrderNumber);
+            flowOrder.Controls.Add(lblTableInfo);
+            flowOrder.Location = new Point(3, 3);
             flowOrder.Name = "flowOrder";
-            flowOrder.Size = new Size(238, 667);
+            flowOrder.Size = new Size(208, 500);
             flowOrder.TabIndex = 0;
             // 
-            // label1
+            // lblOrderNumber
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(3, 0);
-            label1.Name = "label1";
-            label1.Size = new Size(50, 20);
-            label1.TabIndex = 0;
-            label1.Text = "label1";
+            lblOrderNumber.AutoSize = true;
+            lblOrderNumber.Location = new Point(3, 3);
+            lblOrderNumber.Margin = new Padding(3);
+            lblOrderNumber.Name = "lblOrderNumber";
+            lblOrderNumber.Size = new Size(89, 15);
+            lblOrderNumber.TabIndex = 0;
+            lblOrderNumber.Text = "[OrderNumber]";
             // 
-            // KitchenOrder
+            // lblTableInfo
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            lblTableInfo.AutoSize = true;
+            lblTableInfo.Location = new Point(38, 24);
+            lblTableInfo.Margin = new Padding(38, 3, 3, 0);
+            lblTableInfo.Name = "lblTableInfo";
+            lblTableInfo.Size = new Size(119, 15);
+            lblTableInfo.TabIndex = 1;
+            lblTableInfo.Text = "[TableNo:WaiterInfo] ";
+            // 
+            // KitchenOrderControl
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(flowOrder);
-            Margin = new Padding(3, 4, 3, 4);
-            Name = "KitchenOrder";
-            Size = new Size(245, 675);
+            Name = "KitchenOrderControl";
+            Size = new Size(214, 506);
             flowOrder.ResumeLayout(false);
             flowOrder.PerformLayout();
             ResumeLayout(false);
@@ -67,6 +78,7 @@
         #endregion
 
         private FlowLayoutPanel flowOrder;
-        private Label label1;
+        private Label lblOrderNumber;
+        private Label lblTableInfo;
     }
 }
