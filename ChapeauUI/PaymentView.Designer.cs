@@ -37,7 +37,6 @@
             this.label3 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.textBox2 = new System.Windows.Forms.TextBox();
-            this.boxTotal = new System.Windows.Forms.TextBox();
             this.panel3 = new System.Windows.Forms.Panel();
             this.listBill = new System.Windows.Forms.ListView();
             this.columnHeader1 = new System.Windows.Forms.ColumnHeader();
@@ -64,6 +63,7 @@
             this.panel2.Controls.Add(this.btnCash);
             this.panel2.Controls.Add(this.button1);
             this.panel2.Controls.Add(this.panel4);
+            this.panel2.Controls.Add(this.label1);
             this.panel2.Controls.Add(this.panel3);
             this.panel2.Location = new System.Drawing.Point(0, 47);
             this.panel2.Name = "panel2";
@@ -118,9 +118,7 @@
             this.panel4.Controls.Add(this.txtxBoxAlcVAT);
             this.panel4.Controls.Add(this.txtBoxFoodVAT);
             this.panel4.Controls.Add(this.label3);
-            this.panel4.Controls.Add(this.label1);
             this.panel4.Controls.Add(this.textBox2);
-            this.panel4.Controls.Add(this.boxTotal);
             this.panel4.Location = new System.Drawing.Point(6, 4);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(270, 351);
@@ -172,7 +170,7 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(100, 48);
+            this.label1.Location = new System.Drawing.Point(286, 288);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(77, 15);
             this.label1.TabIndex = 3;
@@ -184,21 +182,14 @@
             this.textBox2.Name = "textBox2";
             this.textBox2.Size = new System.Drawing.Size(157, 23);
             this.textBox2.TabIndex = 1;
-            this.textBox2.TextChanged += new System.EventHandler(this.textBox2_TextChanged_1);
-            // 
-            // boxTotal
-            // 
-            this.boxTotal.Location = new System.Drawing.Point(20, 12);
-            this.boxTotal.Name = "boxTotal";
-            this.boxTotal.Size = new System.Drawing.Size(157, 23);
-            this.boxTotal.TabIndex = 0;
+
             // 
             // panel3
             // 
             this.panel3.Controls.Add(this.listBill);
             this.panel3.Location = new System.Drawing.Point(282, 4);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(692, 351);
+            this.panel3.Size = new System.Drawing.Size(692, 270);
             this.panel3.TabIndex = 3;
             // 
             // listBill
@@ -276,7 +267,6 @@
 
         private Panel panel1;
         private Panel panel2;
-        private TextBox boxTotal;
         private Button button1;
         private Panel panel4;
         private Panel panel3;
