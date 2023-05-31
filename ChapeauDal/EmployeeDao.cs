@@ -16,10 +16,10 @@ namespace ChapeauDAL
         {
             string query = @"SELECT EmployeeNumber, FirstName , LastName, Position, PasswordHash, IsAdmin FROM EMPLOYEES WHERE FirstName = @name";
 
-            return ReadTables(ExecuteSelectQuery(query, new SqlParameter[]
+            return ReadAllTables(ExecuteSelectQuery(query, new SqlParameter[]
             {
                 new SqlParameter("@name", name)
-            }));
+            }))[0];
         }
 
         public List<Employee> GetAllEmployees()
@@ -38,29 +38,6 @@ namespace ChapeauDAL
             });
         }
 
-        private Employee ReadTables(DataTable dataTable)
-        {
-            if(dataTable.Rows.Count == 0)
-            {
-                return null;
-            }
-
-            DataRow dr = dataTable.Rows[0];
-            
-            Employee employee = new Employee()
-            {
-                ID = (int)dr["EmployeeNumber"],
-                FirstName = (string)dr["FirstName"],
-                LastName = (string)dr["LastName"],
-                PasswordHash = (string)dr["PasswordHash"],
-                Position = (string)dr["Position"],
-                IsAdmin = (bool)dr["IsAdmin"]
-            };
-            
-            return employee;
-
-        }
-
         private List<Employee> ReadAllTables(DataTable dataTable)
         {
             List<Employee> employees = new List<Employee>();
@@ -73,7 +50,7 @@ namespace ChapeauDAL
                     FirstName = (string)dr["FirstName"],
                     LastName = (string)dr["LastName"],
                     PasswordHash = (string)dr["PasswordHash"],
-                    Position = (string)dr["Position"],
+                    Position = (EmployeePosition)Enum.Parse(typeof(EmployeePosition), (string)dr["Position"]),
                     IsAdmin = (bool)dr["IsAdmin"]
                 };
 

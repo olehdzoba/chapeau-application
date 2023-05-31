@@ -30,12 +30,13 @@ namespace ChapeauUI
 
         private void RestaurauntView_Load(object sender, EventArgs e)
         {
-            flowLayoutTables.Controls.Clear();
+           
             RenderTables();
         }
 
         private void RenderTables()
         {
+            flowLayoutTables.Controls.Clear();
             List<Table> tables = tableService.GetTables();
             foreach (Table table in tables)
             {
@@ -51,14 +52,12 @@ namespace ChapeauUI
         private void Freebtn_Click(object sender, EventArgs e)
         {
             tableService.ChangeTableStatus(selectedTable, TableStatus.Free);
-            flowLayoutTables.Controls.Clear();
             RenderTables();
         }
 
         private void Occupybtn_Click(object sender, EventArgs e)
         {
             tableService.ChangeTableStatus(selectedTable, TableStatus.Occupied);
-            flowLayoutTables.Controls.Clear();
             RenderTables();
         }
     }
