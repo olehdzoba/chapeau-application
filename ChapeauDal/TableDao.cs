@@ -22,7 +22,7 @@ namespace ChapeauDAL
             string query = @"UPDATE TABLES SET Status = @newStatus WHERE TableNumber = @SelectedTableNumber";
             ExecuteEditQuery(query, new SqlParameter[]
             {
-                new SqlParameter("newStatus", status),
+                new SqlParameter("newStatus", status.ToString()),
                 new SqlParameter("SelectedTableNumber", table.TableNumber)
             });
         }
