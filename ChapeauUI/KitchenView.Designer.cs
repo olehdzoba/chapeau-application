@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             pnlKitchen = new Panel();
             kitchenTableLayout = new TableLayoutPanel();
             lblKitchenView = new Label();
@@ -36,20 +37,23 @@
             lblEmployeeName = new Label();
             lblEmployeeId = new Label();
             btnLogout = new Button();
+            timerClock = new System.Windows.Forms.Timer(components);
             pnlKitchen.SuspendLayout();
             SuspendLayout();
             // 
             // pnlKitchen
             // 
+            pnlKitchen.AutoSize = true;
             pnlKitchen.Controls.Add(kitchenTableLayout);
             pnlKitchen.Location = new Point(2, 52);
             pnlKitchen.Margin = new Padding(3, 2, 3, 2);
             pnlKitchen.Name = "pnlKitchen";
-            pnlKitchen.Size = new Size(975, 463);
+            pnlKitchen.Size = new Size(975, 510);
             pnlKitchen.TabIndex = 0;
             // 
             // kitchenTableLayout
             // 
+            kitchenTableLayout.AutoSize = true;
             kitchenTableLayout.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             kitchenTableLayout.ColumnCount = 5;
             kitchenTableLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
@@ -62,7 +66,7 @@
             kitchenTableLayout.Name = "kitchenTableLayout";
             kitchenTableLayout.RowCount = 1;
             kitchenTableLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            kitchenTableLayout.Size = new Size(975, 463);
+            kitchenTableLayout.Size = new Size(975, 510);
             kitchenTableLayout.TabIndex = 0;
             // 
             // lblKitchenView
@@ -132,8 +136,9 @@
             Controls.Add(lblKitchenView);
             Controls.Add(pnlKitchen);
             Name = "KitchenView";
-            Size = new Size(981, 518);
+            Size = new Size(981, 588);
             pnlKitchen.ResumeLayout(false);
+            pnlKitchen.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -148,5 +153,6 @@
         private Label lblEmployeeName;
         private Label lblEmployeeId;
         private Button btnLogout;
+        private System.Windows.Forms.Timer timerClock;
     }
 }
