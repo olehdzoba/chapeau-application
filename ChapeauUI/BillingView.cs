@@ -111,9 +111,25 @@ namespace ChapeauUI
         }
 
 
- 
+
 
         //TODO: create calculateing alchohol VAT and food VAT event!
+
+
+
+        private void RenderOrderedItems()
+        {
+            listBill.Controls.Clear();
+            listBill.Enabled = false;
+
+            foreach (OrderItem item in listBill.OrderItems)
+            {
+                MenuItemControl orderedItem = new MenuItemControl(item.MenuItem, item.Count, item.Comment, listBill.Width, true, this);
+                flowOrder.Controls.Add(orderedItem);
+            }
+        }
+
+
 
     }
 }
