@@ -33,12 +33,13 @@
             // 
             // btnStart
             // 
+            btnStart.BackColor = SystemColors.MenuHighlight;
             btnStart.Location = new Point(0, -1);
             btnStart.Name = "btnStart";
             btnStart.Size = new Size(60, 23);
             btnStart.TabIndex = 0;
             btnStart.Text = "Start";
-            btnStart.UseVisualStyleBackColor = true;
+            btnStart.UseVisualStyleBackColor = false;
             // 
             // KitchenStartButtonControl
             // 
