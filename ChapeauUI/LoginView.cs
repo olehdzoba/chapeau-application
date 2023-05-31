@@ -38,11 +38,11 @@ namespace ChapeauUI
             }
 
 
-            if (employee.Position == "Waiter")
+            if (employee.Position == EmployeePosition.Waiter)
             {
                 layout.ShowView(layout.GetRestaurauntView());
             }
-            if (employee.Position == "Chef")
+            if (employee.Position == EmployeePosition.Chef)
             {
                 layout.ShowView(layout.GetKitchenView());
             }
