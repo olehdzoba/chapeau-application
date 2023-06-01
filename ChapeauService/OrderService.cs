@@ -23,6 +23,12 @@ namespace ChapeauService
             return orderDao.GetOneOrder(orderId);
         }
 
+        public static List<Order> GetOpenOrdersForTable(Table table)
+        {
+            // use dao to:
+            // fetch ORDERS table and filter WHERE TableId = table.TableId AND BillId IS NULL;
+            throw new NotImplementedException();
+        }
         public static int GetLastOrderNumber()
         {
             return orderDao.GetLastOrderNumber();
