@@ -21,7 +21,6 @@ namespace ChapeauUI
         decimal price = 0;
         decimal totalPrice = 0;
 
-        //making the windows for cash payment, cardpayment and feedback open up
         private ChapeauLayout layout;
         private List<Order> tableOrders = new List<Order>();
 
@@ -35,23 +34,22 @@ namespace ChapeauUI
         {
             ApplicationState global = ApplicationState.GetInstance();
 
-            //tableOrders = OrderService.GetOpenOrdersForTable(global.CurrentTable);
+            tableOrders = OrderService.GetOpenOrdersForTable(global.CurrentTable);
 
-            // once all table orders are loaded you display orders items
+            // Once all table orders are loaded, display order items
             DisplayOrderItems();
         }
 
         private void RedirectBack()
         {
             layout.ShowView(layout.GetRestaurauntView());
-            // redirect to restaurant view
+            // Redirect to restaurant view
         }
+
         private void btnBack2_Click(object sender, EventArgs e)
         {
             RedirectBack();
         }
-
-        //TODO: IT DOESNT WORK IM TRIYING 
 
         private void DisplayOrderItems()
         {
@@ -76,11 +74,11 @@ namespace ChapeauUI
         {
             if (cmbPaymentMethod.SelectedItem.ToString() == "Cash")
             {
-                //paymentView.PaymentLabelText = "Cash Payment";
+                // Handle cash payment
             }
-            if (cmbPaymentMethod.SelectedItem.ToString() == "Card") //i have no clue why but if i put else it gives me an error
+            else if (cmbPaymentMethod.SelectedItem.ToString() == "Card")
             {
-                //paymentView.PaymentLabelText = "Card Payment";
+                // Handle card payment
             }
         }
     }
