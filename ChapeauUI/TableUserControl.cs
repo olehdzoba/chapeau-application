@@ -13,19 +13,15 @@ namespace ChapeauUI
 {
     public partial class TableUserControl : UserControl
     {
-        public bool IsSelected = false;
-        private Table table;
+        private bool isSelected = false;
+        private Table Table;
         RestaurauntView restaurauntView;
 
-        public Table Table
-        {
-            get { return table; }
-        }
-
+        
         public TableUserControl(Table table, RestaurauntView restaurauntView)
         {
             InitializeComponent();
-            this.table = table;
+            this.Table = table;
             Table_Number.Text = table.TableNumber.ToString();
             this.restaurauntView = restaurauntView;
             SetDefaultColor();
@@ -34,18 +30,19 @@ namespace ChapeauUI
         private void TableUserControl_Click(object sender, EventArgs e)
         {
 
-            //BorderStyle = BorderStyle.Fixed3D; // this is weird can be set as default in designer
-            //MessageBox.Show("Button is clicked");
-            IsSelected = !IsSelected;
-            if (IsSelected == true)
+            
+            isSelected = !isSelected;
+            if (isSelected == true)
             {
                 BackColor = Color.Blue;
+                restaurauntView.SetSelectedTable(Table);
             }
-            if (IsSelected == false)
+            if (isSelected == false)
             {
                 SetDefaultColor();
+                restaurauntView.SetSelectedTable(null);
             }
-            restaurauntView.SetSelectedTable(table);
+            
         }
 
         private void SetDefaultColor()
