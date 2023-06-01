@@ -21,6 +21,7 @@ namespace ChapeauUI
         decimal price = 0;
         decimal totalPrice = 0;
 
+        private Order currentOrder = new Order();
         private ChapeauLayout layout;
         private List<Order> tableOrders = new List<Order>();
 
@@ -81,5 +82,9 @@ namespace ChapeauUI
                 // Handle card payment
             }
         }
+        
+        
+           
+        
     }
 }
