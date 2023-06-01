@@ -7,6 +7,7 @@ using ChapeauDAL;
 using ChapeauModel;
 using System.Data;
 using System.Data.SqlClient;
+using System.Configuration;
 
 namespace ChapeauDAL
 {
@@ -24,6 +25,60 @@ namespace ChapeauDAL
 
             return orders;
 
+        }
+        public static List<Order> GetOpenOrdersForTable(Table table)
+        {
+            List<Order> orders = new List<Order>();
+
+            OrderItemDao orderItemDao = new OrderItemDao();
+
+            string connectionString = ConfigurationManager.ConnectionStrings["ChapeauDatabase"].ConnectionString;
+
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+
+                string query = @"SELECT O.OrderId, O.EmployeeNumber, M.Name, M.Price, M.VAT
+                        FROM ORDERS AS O
+                        INNER JOIN ORDER_ITEMS AS OI ON O.OrderId = OI.OrderId
+                        INNER JOIN MENU_ITEMS AS M ON OI.ItemId = M.ItemId
+                        WHERE O.TableId = @TableId AND O.BillId IS NULL";
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@TableId", table.TableId);
+
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            Order order = new Order()
+                            {
+                                Id = reader.GetInt32(reader.GetOrdinal("OrderId")),
+                                EmployeeNumber = reader.GetInt32(reader.GetOrdinal("EmployeeNumber")),
+                            };
+
+                            MenuItem menuItem = new MenuItem()
+                            {
+                                Name = reader.GetString(reader.GetOrdinal("Name")),
+                                Price = reader.GetDecimal(reader.GetOrdinal("Price")),
+                                Vat = reader.GetDouble(reader.GetOrdinal("VAT")),
+                            };
+
+                            OrderItem orderItem = new OrderItem()
+                            {
+                                MenuItem = menuItem
+                            };
+
+                            order.OrderItems.Add(orderItem);
+
+                            orders.Add(order);
+                        }
+                    }
+                }
+            }
+
+            return orders;
         }
 
         public Order GetOneOrder(int orderId)
@@ -98,5 +153,6 @@ namespace ChapeauDAL
 
             return orders;
         }
+
     }
 }
