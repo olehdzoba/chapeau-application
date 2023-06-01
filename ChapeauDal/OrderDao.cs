@@ -26,6 +26,7 @@ namespace ChapeauDAL
             return orders;
 
         }
+        
         public static List<Order> GetOpenOrdersForTable(Table table)
         {
             List<Order> orders = new List<Order>();
@@ -38,11 +39,12 @@ namespace ChapeauDAL
             {
                 connection.Open();
 
-                string query = @"SELECT O.OrderId, O.EmployeeNumber, M.Name, M.Price, M.VAT
-                        FROM ORDERS AS O
-                        INNER JOIN ORDER_ITEMS AS OI ON O.OrderId = OI.OrderId
-                        INNER JOIN MENU_ITEMS AS M ON OI.ItemId = M.ItemId
-                        WHERE O.TableId = @TableId AND O.BillId IS NULL";
+                string query = @"
+            SELECT O.OrderId, O.EmployeeNumber, M.Name, M.Price, M.VAT, M.Type
+            FROM ORDERS AS O
+            INNER JOIN ORDER_ITEMS AS OI ON O.OrderId = OI.OrderId
+            INNER JOIN MENU_ITEMS AS M ON OI.ItemId = M.ItemId
+            WHERE O.TableId = @TableId AND O.BillId IS NULL";
 
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
@@ -63,6 +65,7 @@ namespace ChapeauDAL
                                 Name = reader.GetString(reader.GetOrdinal("Name")),
                                 Price = reader.GetDecimal(reader.GetOrdinal("Price")),
                                 Vat = reader.GetDouble(reader.GetOrdinal("VAT")),
+                                Type = GetMenuItemType(reader.GetString(reader.GetOrdinal("Type"))),
                             };
 
                             OrderItem orderItem = new OrderItem()
@@ -80,6 +83,22 @@ namespace ChapeauDAL
 
             return orders;
         }
+
+        private static MenuItemType GetMenuItemType(string type)
+        {
+            switch (type.ToLower())
+            {
+                case "food":
+                    return MenuItemType.Food;
+                case "nonalcoholicdrink":
+                    return MenuItemType.NonAlcoholicDrink;
+                case "alcoholicdrink":
+                    return MenuItemType.AlcoholicDrink;
+                default:
+                    throw new ArgumentException("Invalid MenuItemType value.");
+            }
+        }
+
 
         public Order GetOneOrder(int orderId)
         {
