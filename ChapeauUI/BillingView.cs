@@ -7,6 +7,7 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.Intrinsics.X86;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -16,10 +17,16 @@ namespace ChapeauUI
 {
     public partial class BillingView : UserControl
     {
-        double foodVAT = 0.9;
-        double alcoholVAT = 21.0;
-        decimal price = 0;
+        double foodVAT = 0.09;
+        double alcoholVAT = 0.25;
+        decimal total = 0;
         decimal totalPrice = 0;
+        decimal totalFoodPrice = 0;
+        decimal totalAlcoholPrice = 0;
+        decimal totalNonAlcoholPrice = 0;
+        decimal totalFoodVAT = 0;
+        decimal totalAlcoholVAT = 0;
+        decimal totalNonAlcoholVAT = 0;
 
         private Order currentOrder = new Order();
         private ChapeauLayout layout;
@@ -39,6 +46,15 @@ namespace ChapeauUI
 
             // Once all table orders are loaded, display order items
             DisplayOrderItems();
+
+            totalPrice = CalculateTotalPrice();
+            label3.Text = totalPrice.ToString("c2");
+            
+            totalFoodVAT = totalFoodPrice * (decimal)(foodVAT);
+            totalAlcoholVAT = totalAlcoholPrice * (decimal)(alcoholVAT);
+
+            label6.Text = totalFoodVAT.ToString("c2");
+            label7.Text = totalAlcoholVAT.ToString("c2");
         }
 
         private void RedirectBack()
@@ -82,6 +98,49 @@ namespace ChapeauUI
                 // Handle card payment
             }
         }
+
+
+        private decimal CalculateTotalPrice() // i tried using the one in Order but that shit fdont work, its apparently 'read only'
+        {
+            
+            foreach (Order order in tableOrders)
+            {
+                foreach (OrderItem orderItem in order.OrderItems)
+                {
+                    decimal itemTotal = orderItem.MenuItem.Price;
+                    total += itemTotal;
+                }
+            }
+            foreach (Order order in tableOrders)
+            {
+                foreach (OrderItem orderItem in order.OrderItems)
+                {
+                    MenuItem menuItem = orderItem.MenuItem;
+
+                    if (menuItem.Type == MenuItemType.Food)
+                    {
+                        totalFoodPrice += menuItem.Price;
+                    }
+                    else if (menuItem.Type == MenuItemType.AlcoholicDrink)
+                    {
+                        totalAlcoholPrice += menuItem.Price;
+                    }
+                    else if (menuItem.Type == MenuItemType.NonAlcoholicDrink)
+                    {
+                        totalNonAlcoholPrice += menuItem.Price;
+                    }
+                }
+            }
+
+            decimal totalFoodVAT = totalFoodPrice * (decimal)(foodVAT) + (totalNonAlcoholPrice * (decimal)(foodVAT));
+            decimal totalAlcoholVAT = totalAlcoholPrice * (decimal)(alcoholVAT);
+            
+
+            return total;
+        }
+
+
+
 
     }
 }
