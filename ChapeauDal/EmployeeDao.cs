@@ -19,13 +19,13 @@ namespace ChapeauDAL
             return ReadTables(ExecuteSelectQuery(query, new SqlParameter[]
             {
                 new SqlParameter("@name", name)
-            }));
+            }))[0];
         }
 
         public List<Employee> GetAllEmployees()
         {
             string query = "SELECT EmployeeNumber, FirstName, LastName, Position, PasswordHash, IsAdmin FROM EMPLOYEES";
-            return ReadAllTables(ExecuteSelectQuery(query, new SqlParameter[0]));
+            return ReadTables(ExecuteSelectQuery(query, new SqlParameter[0]));
         }
 
         public void UpdatingThePasswords(string hashedPassword, Employee employee)
@@ -38,30 +38,7 @@ namespace ChapeauDAL
             });
         }
 
-        private Employee ReadTables(DataTable dataTable)
-        {
-            if(dataTable.Rows.Count == 0)
-            {
-                return null;
-            }
-
-            DataRow dr = dataTable.Rows[0];
-            
-            Employee employee = new Employee()
-            {
-                ID = (int)dr["EmployeeNumber"],
-                FirstName = (string)dr["FirstName"],
-                LastName = (string)dr["LastName"],
-                PasswordHash = (string)dr["PasswordHash"],
-                Position = (string)dr["Position"],
-                IsAdmin = (bool)dr["IsAdmin"]
-            };
-            
-            return employee;
-
-        }
-
-        private List<Employee> ReadAllTables(DataTable dataTable)
+        private List<Employee> ReadTables(DataTable dataTable)
         {
             List<Employee> employees = new List<Employee>();
 
@@ -73,7 +50,7 @@ namespace ChapeauDAL
                     FirstName = (string)dr["FirstName"],
                     LastName = (string)dr["LastName"],
                     PasswordHash = (string)dr["PasswordHash"],
-                    Position = (string)dr["Position"],
+                    Position = (EmployeePosition)Enum.Parse(typeof(EmployeePosition), (string)dr["Position"]),
                     IsAdmin = (bool)dr["IsAdmin"]
                 };
 
