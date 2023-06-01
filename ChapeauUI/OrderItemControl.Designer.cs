@@ -35,40 +35,42 @@
             // 
             // lblKitchenMenuItem
             // 
-            lblKitchenMenuItem.AutoSize = true;
+            lblKitchenMenuItem.AutoEllipsis = true;
             lblKitchenMenuItem.Location = new Point(3, 6);
             lblKitchenMenuItem.Name = "lblKitchenMenuItem";
-            lblKitchenMenuItem.Size = new Size(116, 15);
+            lblKitchenMenuItem.Size = new Size(122, 61);
             lblKitchenMenuItem.TabIndex = 0;
-            lblKitchenMenuItem.Text = "[Kitchen Menu Item]";
+            lblKitchenMenuItem.Text = "[Item]";
             // 
             // lblItemAmount
             // 
-            lblItemAmount.AutoSize = true;
-            lblItemAmount.Location = new Point(382, 6);
+            lblItemAmount.Location = new Point(131, 6);
             lblItemAmount.Name = "lblItemAmount";
-            lblItemAmount.Size = new Size(86, 15);
+            lblItemAmount.Size = new Size(64, 15);
             lblItemAmount.TabIndex = 1;
-            lblItemAmount.Text = "[Item Amount]";
+            lblItemAmount.Text = "[Amount]";
             // 
             // lblMenuItemComment
             // 
+            lblMenuItemComment.AutoEllipsis = true;
             lblMenuItemComment.AutoSize = true;
-            lblMenuItemComment.Location = new Point(48, 32);
+            lblMenuItemComment.Location = new Point(35, 67);
             lblMenuItemComment.Name = "lblMenuItemComment";
-            lblMenuItemComment.Size = new Size(128, 15);
+            lblMenuItemComment.Size = new Size(67, 15);
             lblMenuItemComment.TabIndex = 2;
-            lblMenuItemComment.Text = "[Menu item comment]";
+            lblMenuItemComment.Text = "[comment]";
+            lblMenuItemComment.Visible = false;
             // 
-            // KitchenOrderMenuItem
+            // OrderItemControl
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            AutoSize = true;
             Controls.Add(lblMenuItemComment);
             Controls.Add(lblItemAmount);
             Controls.Add(lblKitchenMenuItem);
-            Name = "KitchenOrderMenuItem";
-            Size = new Size(471, 55);
+            Name = "OrderItemControl";
+            Size = new Size(198, 82);
             ResumeLayout(false);
             PerformLayout();
         }
