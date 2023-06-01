@@ -79,7 +79,6 @@
             PinBox.Name = "PinBox";
             PinBox.Size = new Size(117, 23);
             PinBox.TabIndex = 3;
-            
             // 
             // UsernameBox
             // 
@@ -87,7 +86,6 @@
             UsernameBox.Name = "UsernameBox";
             UsernameBox.Size = new Size(117, 23);
             UsernameBox.TabIndex = 4;
-            
             // 
             // EnterBtn
             // 
@@ -112,9 +110,10 @@
             ContactLbl.Size = new Size(205, 25);
             ContactLbl.TabIndex = 6;
             ContactLbl.Text = "Contact your manager!";
+            ContactLbl.Visible = false;
             ContactLbl.Click += ContactLbl_Click;
             // 
-            // Login
+            // LoginView
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -126,9 +125,8 @@
             Controls.Add(PinLbl);
             Controls.Add(ForgotLbl);
             Controls.Add(UsernameLbl);
-            Name = "Login";
+            Name = "LoginView";
             Size = new Size(863, 586);
-            Load += Login_Load;
             ResumeLayout(false);
             PerformLayout();
         }

@@ -16,9 +16,9 @@ namespace ChapeauUI
     public partial class LoginView : UserControl
     {
         private ChapeauLayout layout;
-        
+
         private EmployeeService employeeService = new EmployeeService();
-        
+
         public LoginView(ChapeauLayout layout)
         {
             this.layout = layout;
@@ -27,35 +27,28 @@ namespace ChapeauUI
 
         private void EnterBtn_Click(object sender, EventArgs e)
         {
-            
-            Employee employee = employeeService.GetEmployeeByUsername(UsernameBox.Text);
-           
 
-            if (employee == null || employeeService.CheckingThePassword(employee,PinBox.Text) == false)
+            Employee employee = employeeService.GetEmployeeByUsername(UsernameBox.Text);
+
+
+            if (employee == null || employeeService.CheckPassword(employee, PinBox.Text) == false)
             {
                 MessageBox.Show("Invalid credentials");
                 return;
             }
-            
 
-            if(employee.Position == "Waiter")
+
+            if (employee.Position == EmployeePosition.Waiter)
             {
                 layout.ShowView(layout.GetRestaurauntView());
             }
-            if (employee.Position == "Chef")
+            if (employee.Position == EmployeePosition.Chef)
             {
                 layout.ShowView(layout.GetKitchenView());
             }
-            
+
         }
 
-
-
-        private void Login_Load(object sender, EventArgs e)
-        {
-            employeeService.HashingThePassword();
-            ContactLbl.Hide();
-        }
 
         private void ForgotLbl_Click(object sender, EventArgs e)
         {
