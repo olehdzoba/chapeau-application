@@ -81,7 +81,5 @@ namespace ChapeauUI
                 // Handle card payment
             }
         }
-
-
     }
 }
