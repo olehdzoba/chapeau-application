@@ -16,11 +16,11 @@ namespace ChapeauUI
     // do if else to show food if kitchenview, show drinks if barview
     //change the name to KitchenBarView
 
-    public partial class KitchenView : UserControl
+    public partial class KitchenAndBarView : UserControl
     {
         private ChapeauLayout layout;
 
-        public KitchenView(ChapeauLayout layout)
+        public KitchenAndBarView(ChapeauLayout layout)
         {
             this.layout = layout;
             InitializeComponent();
