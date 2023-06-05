@@ -50,6 +50,7 @@
             this.label4 = new System.Windows.Forms.Label();
             this.lblBling = new System.Windows.Forms.Label();
             this.btnBack2 = new System.Windows.Forms.Button();
+            this.btnSplitPayment = new System.Windows.Forms.Button();
             this.panel2.SuspendLayout();
             this.panel4.SuspendLayout();
             this.SuspendLayout();
@@ -63,6 +64,7 @@
             // 
             // panel2
             // 
+            this.panel2.Controls.Add(this.btnSplitPayment);
             this.panel2.Controls.Add(this.btnChangeAsTIP);
             this.panel2.Controls.Add(this.lblChange);
             this.panel2.Controls.Add(this.label11);
@@ -249,6 +251,7 @@
             this.btnFeedback.TabIndex = 5;
             this.btnFeedback.Text = "Feedback";
             this.btnFeedback.UseVisualStyleBackColor = true;
+            this.btnFeedback.Click += new System.EventHandler(this.btnFeedback_Click);
             // 
             // panel4
             // 
@@ -316,6 +319,16 @@
             this.btnBack2.Text = "Back";
             this.btnBack2.UseVisualStyleBackColor = true;
             // 
+            // btnSplitPayment
+            // 
+            this.btnSplitPayment.Location = new System.Drawing.Point(669, 141);
+            this.btnSplitPayment.Name = "btnSplitPayment";
+            this.btnSplitPayment.Size = new System.Drawing.Size(128, 46);
+            this.btnSplitPayment.TabIndex = 19;
+            this.btnSplitPayment.Text = "Split Payment";
+            this.btnSplitPayment.UseVisualStyleBackColor = true;
+
+            // 
             // BillingView
             // 
             this.Controls.Add(this.btnBack2);
@@ -365,6 +378,7 @@
         private Button btnChangeAsTIP;
         private Label lblChange;
         private Label label11;
+        private Button btnSplitPayment;
     }
 }
 
