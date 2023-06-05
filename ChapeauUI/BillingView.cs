@@ -27,6 +27,10 @@ namespace ChapeauUI
         decimal totalFoodVAT = 0;
         decimal totalAlcoholVAT = 0;
         decimal totalNonAlcoholVAT = 0;
+        decimal totalPricePayed = 0;
+        decimal tipAmount = 0;
+        decimal cashAmount = 0;
+        decimal change = 0;
 
 
         private Order currentOrder = new Order();
@@ -150,6 +154,33 @@ namespace ChapeauUI
             }
             
             
+        }
+
+        private void btnPay_Click(object sender, EventArgs e)
+        {
+            {
+                decimal tipAmount = decimal.Parse(txtBoxTIP.Text);
+
+                // Calculate the total price paid with TIp
+                decimal totalPricePayed = totalPrice + tipAmount;
+            }
+        }
+
+        private void txtBoxCash_TextChanged(object sender, EventArgs e)
+        {
+            if (cmbPaymentMethod.SelectedItem.ToString() == "Cash")
+            {
+                // Get the entered cash amount
+                decimal cashAmount;
+                if (decimal.TryParse(txtBoxCash.Text, out cashAmount))
+                {
+                    // Calculate the change
+                    decimal change = totalPrice - cashAmount * -1;
+
+                    // Update the lblChange label with the calculated change
+                    lblChange.Text = change.ToString("c2");
+                }
+            }
         }
     }
 }

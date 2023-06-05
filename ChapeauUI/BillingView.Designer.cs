@@ -146,6 +146,7 @@
             this.txtBoxCash.Name = "txtBoxCash";
             this.txtBoxCash.Size = new System.Drawing.Size(78, 23);
             this.txtBoxCash.TabIndex = 11;
+            this.txtBoxCash.TextChanged += new System.EventHandler(this.txtBoxCash_TextChanged);
             // 
             // txtBoxTIP
             // 
@@ -236,6 +237,7 @@
             this.btnPay.TabIndex = 6;
             this.btnPay.Text = "PAY";
             this.btnPay.UseVisualStyleBackColor = true;
+            this.btnPay.Click += new System.EventHandler(this.btnPay_Click);
             // 
             // btnFeedback
             // 
