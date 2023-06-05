@@ -138,10 +138,7 @@ namespace ChapeauUI
             return total;
         }
 
-        private void label8_Click(object sender, EventArgs e)
-        {
 
-        }
 
         private void cmbPaymentMethod_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -162,12 +159,14 @@ namespace ChapeauUI
 
         private void btnPay_Click(object sender, EventArgs e)
         {
+            
             {
                 decimal tipAmount = decimal.Parse(txtBoxTIP.Text);
 
                 // Calculate the total price paid with TIp
                 decimal totalPricePayed = totalPrice + tipAmount;
             }
+            
         }
 
         private void txtBoxCash_TextChanged(object sender, EventArgs e)
@@ -189,11 +188,14 @@ namespace ChapeauUI
 
         private void btnChangeAsTIP_Click(object sender, EventArgs e)
         {
-            txtBoxTIP.Text = lblChange.Text;
+            
+            {
+                txtBoxTIP.Text = lblChange.Text;
 
-            lblChange.Text = string.Empty;
+                lblChange.Text = string.Empty;
 
-            txtBoxCash.Text = string.Empty;
+                txtBoxCash.Text = string.Empty;
+            }
 
         }
     }
