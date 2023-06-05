@@ -33,7 +33,7 @@ namespace ChapeauUI
 
         private void RestaurauntView_Load(object sender, EventArgs e)
         {
-
+            NameLbl.Text = global.EmployeeAccount.FullName;
             RenderTables();
         }
 
