@@ -8,14 +8,14 @@ namespace ChapeauUI
         private OrderView orderView;
         private LoginView loginView;
         private RestaurauntView restaurantView;
-        private KitchenView kitchenView;
+        private KitchenAndBarView kitchenView;
 
         public ChapeauLayout()
         {
             orderView = new OrderView(this);
             loginView = new LoginView(this);
             restaurantView = new RestaurauntView(this);
-            kitchenView = new KitchenView(this);
+            kitchenView = new KitchenAndBarView(this);
 
             InitializeComponent();
             InitializeViews();
@@ -31,7 +31,7 @@ namespace ChapeauUI
             return loginView;
         }
 
-        public KitchenView GetKitchenView()
+        public KitchenAndBarView GetKitchenView()
         {
             return kitchenView;
         }
@@ -89,5 +89,6 @@ namespace ChapeauUI
         {
             ShowView(kitchenView);
         }
+
     }
 }

@@ -32,8 +32,8 @@ namespace ChapeauUI
                 flowOrderItems.Controls.Add(kitchenOrderMenuItem);
             }
 
-            lblOrderNumber.Text = order.Number.ToString(); //yeeey works
-            lblTableInfo.Text = "Table #" + order.TableId.ToString() + " " + "Employee #" + order.EmployeeNumber + " " + order.PlacementTime.ToString("HH:mm");
+            lblOrderNumber.Text = "Order " + order.Number.ToString();
+            lblTableInfo.Text = "Table " + order.TableId.ToString() + " " + ": " + order.EmployeeNumber + " " + order.PlacementTime.ToString("HH:mm");
             // Set buttons visible
             btnStart.Visible = true;
             btnReadyToServe.Visible = true;
