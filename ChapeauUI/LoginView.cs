@@ -10,6 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using ChapeauService;
 
 namespace ChapeauUI
 {
@@ -18,9 +19,11 @@ namespace ChapeauUI
         private ChapeauLayout layout;
 
         private EmployeeService employeeService = new EmployeeService();
-
+        private ApplicationState global;
         public LoginView(ChapeauLayout layout)
         {
+            ApplicationState global = ApplicationState.GetInstance();
+            this.global = global;
             this.layout = layout;
             InitializeComponent();
         }
@@ -29,7 +32,7 @@ namespace ChapeauUI
         {
 
             Employee employee = employeeService.GetEmployeeByUsername(UsernameBox.Text);
-
+            
 
             if (employee == null || employeeService.CheckPassword(employee, PinBox.Text) == false)
             {
@@ -40,10 +43,12 @@ namespace ChapeauUI
 
             if (employee.Position == EmployeePosition.Waiter)
             {
+                global.EmployeeAccount = employee;
                 layout.ShowView(layout.GetRestaurauntView());
             }
             if (employee.Position == EmployeePosition.Chef)
             {
+                global.EmployeeAccount = employee;
                 layout.ShowView(layout.GetKitchenView());
             }
 

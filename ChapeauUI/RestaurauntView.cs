@@ -14,12 +14,15 @@ namespace ChapeauUI
 {
     public partial class RestaurauntView : UserControl
     {
+        private ApplicationState global;
         private ChapeauLayout layout;
         public TableService tableService = new TableService();
         private Table selectedTable;
         public RestaurauntView(ChapeauLayout layout)
         {
             this.layout = layout;
+            ApplicationState global = ApplicationState.GetInstance();
+            this.global = global;
             InitializeComponent();
         }
 
@@ -47,6 +50,7 @@ namespace ChapeauUI
         public void SetSelectedTable(Table table)
         {
             selectedTable = table;
+            global.CurrentTable = selectedTable;
         }
 
         private void Freebtn_Click(object sender, EventArgs e)
