@@ -42,6 +42,8 @@ namespace ChapeauUI
             this.layout = layout;
             InitializeComponent();
             txtBoxCash.Enabled = false;
+            btnChangeAsTIP.Enabled = false;
+
         }
 
         private void BillingView_Load(object sender, EventArgs e)
@@ -147,10 +149,12 @@ namespace ChapeauUI
             if (cmbPaymentMethod.SelectedItem.ToString() == "Cash")
             {
                 txtBoxCash.Enabled = true;
+                btnChangeAsTIP.Enabled = true;
             }
             else if (cmbPaymentMethod.SelectedItem.ToString() == "Card")
             {
                 txtBoxCash.Enabled = false;
+                btnChangeAsTIP.Enabled = false;
             }
             
             
@@ -181,6 +185,16 @@ namespace ChapeauUI
                     lblChange.Text = change.ToString("c2");
                 }
             }
+        }
+
+        private void btnChangeAsTIP_Click(object sender, EventArgs e)
+        {
+            txtBoxTIP.Text = lblChange.Text;
+
+            lblChange.Text = string.Empty;
+
+            txtBoxCash.Text = string.Empty;
+
         }
     }
 }

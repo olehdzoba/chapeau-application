@@ -93,6 +93,7 @@
             this.btnChangeAsTIP.TabIndex = 18;
             this.btnChangeAsTIP.Text = "Change as TIP";
             this.btnChangeAsTIP.UseVisualStyleBackColor = true;
+            this.btnChangeAsTIP.Click += new System.EventHandler(this.btnChangeAsTIP_Click);
             // 
             // lblChange
             // 
