@@ -37,7 +37,7 @@ namespace ChapeauUI
             {
                 TableId = 1,
                 TableNumber = 1,
-                Status = TableStatus.Occupied,
+                Status = TableStatusMenu.Occupied,
             };
 
             global.EmployeeAccount = new Employee()
