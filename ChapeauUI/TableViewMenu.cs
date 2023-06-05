@@ -28,13 +28,16 @@ namespace ChapeauUI
             this.layout = layout;
             ApplicationState global = ApplicationState.GetInstance();
             this.global = global;
-            TableNumberLbl.Text = $"Table №{global.CurrentTable.TableNumber.ToString()}";
+            
         }
 
         private void TableViewMenu_Load(object sender, EventArgs e)
         {
-            tableOrders = OrderService.GetOpenOrdersForTable(global.CurrentTable);
             TableOrderView.Items.Clear();
+            TableNumberLbl.Text = $"Table №{global.CurrentTable.TableNumber.ToString()}";
+            EmployeeNameLbl.Text = global.EmployeeAccount.FullName;
+            tableOrders = OrderService.GetOpenOrdersForTable(global.CurrentTable);
+           
 
             foreach (Order order in tableOrders)
             {

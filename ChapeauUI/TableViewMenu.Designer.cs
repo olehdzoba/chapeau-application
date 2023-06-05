@@ -34,14 +34,16 @@
             OrderItemName = new ColumnHeader();
             OrderItemStatus = new ColumnHeader();
             OrderItemAmount = new ColumnHeader();
+            EmployeeNameLbl = new Label();
             SuspendLayout();
             // 
             // TableNumberLbl
             // 
             TableNumberLbl.AutoSize = true;
-            TableNumberLbl.Location = new Point(411, 27);
+            TableNumberLbl.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point);
+            TableNumberLbl.Location = new Point(361, 29);
             TableNumberLbl.Name = "TableNumberLbl";
-            TableNumberLbl.Size = new Size(83, 15);
+            TableNumberLbl.Size = new Size(146, 30);
             TableNumberLbl.TabIndex = 0;
             TableNumberLbl.Text = "Table_Number";
             // 
@@ -54,10 +56,21 @@
             TableOrderView.TabIndex = 1;
             TableOrderView.UseCompatibleStateImageBehavior = false;
             // 
+            // EmployeeNameLbl
+            // 
+            EmployeeNameLbl.AutoSize = true;
+            EmployeeNameLbl.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point);
+            EmployeeNameLbl.Location = new Point(740, 16);
+            EmployeeNameLbl.Name = "EmployeeNameLbl";
+            EmployeeNameLbl.Size = new Size(144, 25);
+            EmployeeNameLbl.TabIndex = 2;
+            EmployeeNameLbl.Text = "EmployeeName";
+            // 
             // TableViewMenu
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(EmployeeNameLbl);
             Controls.Add(TableOrderView);
             Controls.Add(TableNumberLbl);
             Name = "TableViewMenu";
@@ -75,5 +88,6 @@
         private ColumnHeader OrderItemName;
         private ColumnHeader OrderItemStatus;
         private ColumnHeader OrderItemAmount;
+        private Label EmployeeNameLbl;
     }
 }
