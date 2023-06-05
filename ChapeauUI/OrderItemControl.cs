@@ -19,6 +19,16 @@ namespace ChapeauUI
         {
             InitializeComponent();
             OrderItem = orderItem;
+
+            if (!string.IsNullOrEmpty(orderItem.Comment))
+            {
+                lblMenuItemComment.Visible = true;
+            }
+            else
+            {
+                lblMenuItemComment.Visible = false;
+            }
+
             UpdateDisplay();
         }
 
