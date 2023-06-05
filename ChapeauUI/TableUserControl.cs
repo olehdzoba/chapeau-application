@@ -32,7 +32,7 @@ namespace ChapeauUI
 
         private void TableUserControl_Click(object sender, EventArgs e)
         {
-            
+
             isSelected = !isSelected;
             if (isSelected == false)
             {
@@ -45,16 +45,16 @@ namespace ChapeauUI
                 restaurauntView.SetSelectedTable(Table);
             }
 
-            if(this.Table != global.CurrentTable)
-            {
-               isSelected = false;
-            }
-            
+            //if(this.Table != global.CurrentTable)
+            //{
+            //   isSelected = false;
+            //}
+
         }
 
         private void SetDefaultColor()
         {
-            
+
             if (Table.Status == TableStatus.Free)
             {
                 BackColor = Color.Green;

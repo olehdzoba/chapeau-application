@@ -57,16 +57,16 @@
             // 
             NameLbl.AutoSize = true;
             NameLbl.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point);
-            NameLbl.Location = new Point(674, 0);
+            NameLbl.Location = new Point(648, 4);
             NameLbl.Name = "NameLbl";
-            NameLbl.Size = new Size(66, 30);
+            NameLbl.Size = new Size(171, 30);
             NameLbl.TabIndex = 11;
-            NameLbl.Text = "Maria";
+            NameLbl.Text = "[EmployeeName]";
             // 
             // pictureBox1
             // 
             pictureBox1.BackColor = Color.Lime;
-            pictureBox1.Location = new Point(367, 333);
+            pictureBox1.Location = new Point(401, 360);
             pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(33, 27);
             pictureBox1.TabIndex = 12;
@@ -75,7 +75,7 @@
             // pictureBox2
             // 
             pictureBox2.BackColor = Color.Red;
-            pictureBox2.Location = new Point(470, 333);
+            pictureBox2.Location = new Point(504, 360);
             pictureBox2.Name = "pictureBox2";
             pictureBox2.Size = new Size(33, 27);
             pictureBox2.TabIndex = 13;
@@ -84,7 +84,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(371, 363);
+            label1.Location = new Point(405, 390);
             label1.Name = "label1";
             label1.Size = new Size(29, 15);
             label1.TabIndex = 15;
@@ -93,7 +93,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(456, 363);
+            label2.Location = new Point(490, 390);
             label2.Name = "label2";
             label2.Size = new Size(58, 15);
             label2.TabIndex = 16;
@@ -103,12 +103,12 @@
             // 
             flowLayoutTables.Location = new Point(27, 96);
             flowLayoutTables.Name = "flowLayoutTables";
-            flowLayoutTables.Size = new Size(808, 227);
+            flowLayoutTables.Size = new Size(891, 240);
             flowLayoutTables.TabIndex = 18;
             // 
             // Freebtn
             // 
-            Freebtn.Location = new Point(274, 394);
+            Freebtn.Location = new Point(401, 442);
             Freebtn.Name = "Freebtn";
             Freebtn.Size = new Size(83, 45);
             Freebtn.TabIndex = 19;
@@ -118,7 +118,7 @@
             // 
             // Occupybtn
             // 
-            Occupybtn.Location = new Point(520, 394);
+            Occupybtn.Location = new Point(490, 442);
             Occupybtn.Name = "Occupybtn";
             Occupybtn.Size = new Size(83, 45);
             Occupybtn.TabIndex = 20;
@@ -128,7 +128,7 @@
             // 
             // Checkoutbtn
             // 
-            Checkoutbtn.Location = new Point(178, 441);
+            Checkoutbtn.Location = new Point(312, 442);
             Checkoutbtn.Name = "Checkoutbtn";
             Checkoutbtn.Size = new Size(83, 45);
             Checkoutbtn.TabIndex = 21;
@@ -137,7 +137,7 @@
             // 
             // Statusbtn
             // 
-            Statusbtn.Location = new Point(608, 441);
+            Statusbtn.Location = new Point(579, 442);
             Statusbtn.Name = "Statusbtn";
             Statusbtn.Size = new Size(83, 45);
             Statusbtn.TabIndex = 22;
