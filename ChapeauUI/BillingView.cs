@@ -28,6 +28,7 @@ namespace ChapeauUI
         decimal totalAlcoholVAT = 0;
         decimal totalNonAlcoholVAT = 0;
 
+
         private Order currentOrder = new Order();
         private ChapeauLayout layout;
         private List<Order> tableOrders = new List<Order>();
@@ -36,6 +37,7 @@ namespace ChapeauUI
         {
             this.layout = layout;
             InitializeComponent();
+            txtBoxCash.Enabled = false;
         }
 
         private void BillingView_Load(object sender, EventArgs e)
@@ -55,6 +57,8 @@ namespace ChapeauUI
 
             label6.Text = totalFoodVAT.ToString("c2");
             label7.Text = totalAlcoholVAT.ToString("c2");
+
+            
         }
 
         private void RedirectBack()
@@ -71,6 +75,7 @@ namespace ChapeauUI
         private void DisplayOrderItems()
         {
             listBill.Items.Clear();
+            
 
             foreach (Order order in tableOrders)
             {
@@ -87,19 +92,7 @@ namespace ChapeauUI
             }
         }
 
-        private void btnPay_Click(object sender, EventArgs e)
-        {
-            if (cmbPaymentMethod.SelectedItem.ToString() == "Cash")
-            {
-                // Handle cash payment
-            }
-            else if (cmbPaymentMethod.SelectedItem.ToString() == "Card")
-            {
-                // Handle card payment
-            }
-        }
-
-
+        
         private decimal CalculateTotalPrice() // i tried using the one in Order but that shit fdont work, its apparently 'read only'
         {
             
@@ -139,8 +132,24 @@ namespace ChapeauUI
             return total;
         }
 
+        private void label8_Click(object sender, EventArgs e)
+        {
 
+        }
 
-
+        private void cmbPaymentMethod_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            
+            if (cmbPaymentMethod.SelectedItem.ToString() == "Cash")
+            {
+                txtBoxCash.Enabled = true;
+            }
+            else if (cmbPaymentMethod.SelectedItem.ToString() == "Card")
+            {
+                txtBoxCash.Enabled = false;
+            }
+            
+            
+        }
     }
 }
