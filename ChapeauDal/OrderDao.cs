@@ -7,6 +7,9 @@ using ChapeauDAL;
 using ChapeauModel;
 using System.Data;
 using System.Data.SqlClient;
+using System.Xml.Linq;
+using System.Configuration;
+using System.Collections;
 
 namespace ChapeauDAL
 {
@@ -57,6 +60,79 @@ namespace ChapeauDAL
             string query = "SELECT TOP 1 OrderNumber FROM ORDERS ORDER BY OrderNumber DESC;";
             return (int)ExecuteSelectQuery(query).Rows[0][0];
         }
+
+        public static List<Order> GetOpenOrdersForTable(Table selectedTable)
+        {
+            List<Order> orders = new List<Order>();
+
+            OrderItemDao orderItemDao = new OrderItemDao();
+
+            string connectionString = ConfigurationManager.ConnectionStrings["ChapeauDatabase"].ConnectionString;
+
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+
+                string query = @"
+              SELECT O.OrderId, O.EmployeeNumber, M.Name, M.Price, M.VAT, M.Type
+              FROM ORDERS AS O
+              INNER JOIN ORDER_ITEMS AS OI ON O.OrderId = OI.OrderId
+              INNER JOIN MENU_ITEMS AS M ON OI.ItemId = M.ItemId
+              WHERE O.TableId = @TableId AND O.BillId IS NULL";
+
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@TableId", selectedTable.TableId);
+
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            Order order = new Order()
+                            {
+                                Id = reader.GetInt32(reader.GetOrdinal("OrderId")),
+                                EmployeeNumber = reader.GetInt32(reader.GetOrdinal("EmployeeNumber")),
+                            };
+
+                            MenuItem menuItem = new MenuItem()
+                            {
+                                Name = reader.GetString(reader.GetOrdinal("Name")),
+                                Price = reader.GetDecimal(reader.GetOrdinal("Price")),
+                                Vat = reader.GetDouble(reader.GetOrdinal("VAT")),
+                                Type = GetMenuItemType(reader.GetString(reader.GetOrdinal("Type"))),
+                            };
+
+                            OrderItem orderItem = new OrderItem()
+                            {
+                                MenuItem = menuItem
+                            };
+
+                            order.OrderItems.Add(orderItem);
+
+                            orders.Add(order);
+                        }
+                    }
+                }
+            }  return orders;
+        }
+
+
+        private static MenuItemType GetMenuItemType(string type)
+        {
+            switch (type.ToLower())
+            {
+                case "food":
+                    return MenuItemType.Food;
+                case "nonalcoholicdrink":
+                    return MenuItemType.NonAlcoholicDrink;
+                case "alcoholicdrink":
+                    return MenuItemType.AlcoholicDrink;
+                default:
+                    throw new ArgumentException("Invalid MenuItemType value.");
+            }
+        }
+
 
         public void SaveOrder(Order order)
         {

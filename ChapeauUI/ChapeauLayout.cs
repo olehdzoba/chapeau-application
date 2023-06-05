@@ -9,13 +9,14 @@ namespace ChapeauUI
         private LoginView loginView;
         private RestaurauntView restaurantView;
         private KitchenAndBarView kitchenView;
-
+        private TableViewMenu tableViewMenu;
         public ChapeauLayout()
         {
             orderView = new OrderView(this);
             loginView = new LoginView(this);
             restaurantView = new RestaurauntView(this);
             kitchenView = new KitchenAndBarView(this);
+            tableViewMenu = new TableViewMenu(this);
 
             InitializeComponent();
             InitializeViews();
@@ -41,6 +42,11 @@ namespace ChapeauUI
             return restaurantView;
         }
 
+        public TableViewMenu GetTableStaus()
+        {
+            return tableViewMenu;
+        }
+
         private void InitializeViews()
         {
             List<UserControl> views = new List<UserControl>()
@@ -48,6 +54,7 @@ namespace ChapeauUI
                 orderView,
                 loginView,
                 restaurantView,
+                tableViewMenu,
                 kitchenView
             };
 
@@ -90,5 +97,6 @@ namespace ChapeauUI
             ShowView(kitchenView);
         }
 
+        
     }
 }
