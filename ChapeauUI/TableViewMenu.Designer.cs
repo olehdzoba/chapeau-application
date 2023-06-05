@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            label1 = new Label();
+            TableNumberLbl = new Label();
             TableOrderView = new ListView();
             OrderPreparationTime = new ColumnHeader();
             OrderItemName = new ColumnHeader();
@@ -36,14 +36,14 @@
             OrderItemAmount = new ColumnHeader();
             SuspendLayout();
             // 
-            // label1
+            // TableNumberLbl
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(411, 27);
-            label1.Name = "label1";
-            label1.Size = new Size(83, 15);
-            label1.TabIndex = 0;
-            label1.Text = "Table_Number";
+            TableNumberLbl.AutoSize = true;
+            TableNumberLbl.Location = new Point(411, 27);
+            TableNumberLbl.Name = "TableNumberLbl";
+            TableNumberLbl.Size = new Size(83, 15);
+            TableNumberLbl.TabIndex = 0;
+            TableNumberLbl.Text = "Table_Number";
             // 
             // TableOrderView
             // 
@@ -59,16 +59,17 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(TableOrderView);
-            Controls.Add(label1);
+            Controls.Add(TableNumberLbl);
             Name = "TableViewMenu";
             Size = new Size(954, 590);
+            Load += TableViewMenu_Load;
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private Label label1;
+        private Label TableNumberLbl;
         private ListView TableOrderView;
         private ColumnHeader OrderPreparationTime;
         private ColumnHeader OrderItemName;

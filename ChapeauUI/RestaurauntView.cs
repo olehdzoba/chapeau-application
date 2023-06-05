@@ -33,7 +33,7 @@ namespace ChapeauUI
 
         private void RestaurauntView_Load(object sender, EventArgs e)
         {
-           
+
             RenderTables();
         }
 
@@ -55,7 +55,7 @@ namespace ChapeauUI
 
         private void Freebtn_Click(object sender, EventArgs e)
         {
-            if(selectedTable == null)
+            if (selectedTable == null)
             {
                 return;
             }
@@ -71,6 +71,11 @@ namespace ChapeauUI
             }
             tableService.ChangeTableStatus(selectedTable, TableStatus.Occupied);
             RenderTables();
+        }
+
+        private void Statusbtn_Click(object sender, EventArgs e)
+        {
+            layout.ShowView(layout.GetTableStaus());
         }
     }
 }

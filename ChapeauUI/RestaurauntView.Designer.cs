@@ -165,6 +165,7 @@
             Statusbtn.TabIndex = 22;
             Statusbtn.Text = "Table status";
             Statusbtn.UseVisualStyleBackColor = true;
+            Statusbtn.Click += Statusbtn_Click;
             // 
             // RestaurauntView
             // 
