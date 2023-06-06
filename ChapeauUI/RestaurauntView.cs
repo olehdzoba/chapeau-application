@@ -14,12 +14,16 @@ namespace ChapeauUI
 {
     public partial class RestaurauntView : UserControl
     {
+        private ApplicationState global;
         private ChapeauLayout layout;
         public TableService tableService = new TableService();
         private Table selectedTable;
+        public List<TableUserControl> Tables = new List<TableUserControl>();
         public RestaurauntView(ChapeauLayout layout)
         {
             this.layout = layout;
+            ApplicationState global = ApplicationState.GetInstance();
+            this.global = global;
             InitializeComponent();
         }
 
@@ -30,7 +34,7 @@ namespace ChapeauUI
 
         private void RestaurauntView_Load(object sender, EventArgs e)
         {
-           
+            NameLbl.Text = global.EmployeeAccount.FullName;
             RenderTables();
         }
 
@@ -40,18 +44,35 @@ namespace ChapeauUI
             List<Table> tables = tableService.GetTables();
             foreach (Table table in tables)
             {
-                flowLayoutTables.Controls.Add(new TableUserControl(table, this));
+                TableUserControl tv = new TableUserControl(table, this);
+                flowLayoutTables.Controls.Add(tv);
+                Tables.Add(tv);
             }
         }
 
         public void SetSelectedTable(Table table)
         {
             selectedTable = table;
+            global.CurrentTable = selectedTable;
+        }
+
+        public void DeselectAllTables()
+        {
+            foreach(TableUserControl table in Tables)
+            {
+                table.SetDefaultColor();
+            }
+            // iteracte over all tables
+            /*
+             * foreach (TableUserControl table in talbes) {
+             *  table.SetDefaultColor();
+             * }
+             * */
         }
 
         private void Freebtn_Click(object sender, EventArgs e)
         {
-            if(selectedTable == null)
+            if (selectedTable == null)
             {
                 return;
             }
@@ -67,6 +88,11 @@ namespace ChapeauUI
             }
             tableService.ChangeTableStatus(selectedTable, TableStatus.Occupied);
             RenderTables();
+        }
+
+        private void Statusbtn_Click(object sender, EventArgs e)
+        {
+            layout.ShowView(layout.GetTableStaus());
         }
     }
 }

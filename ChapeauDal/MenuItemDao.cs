@@ -68,7 +68,7 @@ namespace ChapeauDAL
 
             DataRow row = dataTable.Rows[0];
 
-            Enum.TryParse((string)row["MenuCategory"], out MenuCategoryType menuCategory);
+            //Enum.TryParse((string)row["MenuCategory"], out MenuCategoryType menuCategory);
             Enum.TryParse((string)row["Type"], out MenuItemType type);
 
             MenuItem menuItem = new MenuItem()
@@ -79,7 +79,7 @@ namespace ChapeauDAL
                 Type = type,
                 Price = (decimal)row["Price"],
                 Vat = (double)row["VAT"],
-                MenuCategoryType = menuCategory
+                //MenuCategoryType = menuCategory
             };
 
             return menuItem;
