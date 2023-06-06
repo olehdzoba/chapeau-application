@@ -22,27 +22,22 @@ namespace ChapeauUI
 
         public void LoadOrder(Order order)
         {
-            flowOrder.Controls.Clear();
+            flowOrderItems.Controls.Clear();
 
             order = OrderService.GetOneOrder(order.Id);
-            //order.OrderItems = orderSErved.GetOrderItems(order.id);
-
-            MenuCategoryType? currentCategory = null;
 
             foreach (OrderItem orderItem in order.OrderItems)
             {
-                if (currentCategory == null || orderItem.MenuItem.MenuCategoryType != currentCategory)
-                {
-                    // Create a new control for a new category
-                    MenuCategoryControl menuCategorySeperation = new MenuCategoryControl(orderItem.MenuItem.MenuCategoryType);
-                    flowOrder.Controls.Add(menuCategorySeperation);
-                    currentCategory = orderItem.MenuItem.MenuCategoryType;
-                }
-
                 OrderItemControl kitchenOrderMenuItem = new OrderItemControl(orderItem);
-
-                flowOrder.Controls.Add(kitchenOrderMenuItem);
+                flowOrderItems.Controls.Add(kitchenOrderMenuItem);
             }
+
+            lblOrderNumber.Text = order.Number.ToString(); //yeeey works
+            lblTableInfo.Text = "Table #" + order.TableId.ToString() + " " + "Employee #" + order.EmployeeNumber + " " + order.PlacementTime.ToString("HH:mm");
+            // Set buttons visible
+            btnStart.Visible = true;
+            btnReadyToServe.Visible = true;
         }
+
     }
 }
