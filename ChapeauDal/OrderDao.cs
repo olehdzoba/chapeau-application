@@ -82,41 +82,58 @@ namespace ChapeauDAL
 
         public List<Order> GetOpenOrdersForSelectedTable(Table selectedTable)
         {
-            string query = @"
-            SELECT O.PlacementTime, M.Name, OI.Count, OI.Status
-            FROM ORDERS AS O
-            INNER JOIN ORDER_ITEMS AS OI ON O.OrderId = OI.OrderId
-            INNER JOIN MENU_ITEMS AS M ON OI.ItemId = M.ItemId
-            WHERE O.TableId = @TableId AND O.BillId IS NULL";
+            throw new NotImplementedException();
 
-            DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter("TableId", selectedTable.TableId));
+            // in service layer
 
-            List<Order> orders = ReadTables(dataTable);
+            // list of order items (OrderItem)
+            // pizza x 2 (Order: PlacementTime = 12:45; OrderItem: Count = 2, MenuItem = Pizza)
+            // pizza x 1 (Order: PlacementTime = 12:55; OrderItem: Count = 1, MenuItem = Pizza)
 
-            foreach(Order order in orders)
-            {
-                order.OrderItems = orderItemDao.GetOrderItems(order);
-            }
 
-            return orders;
+            // => pizza x 3 (Order: PlacementTime = ?; OrderItem: Count = 3, MenuItem = Pizza)
+
+            // ---------------------------------------------------
+
+            // 1) iterate over all order items from all order for the selected table
+            // 1) foreach (Order in Orders)
+            // foreach (OrderItem in Order.OrderItems)
+            // ...
+
+            // 1) [ all order items from all orders ] (List<OrderItem>) ({1, 2, 3}).Concat({1, 2, 3}) -> {1,2,3,1,2,3}
+
+            // 2) [ reducted order item ] - create empty list for items with optimized count
+            // 2) take order item from that list 1
+            // 2) if order item (orderItem.MenuItem.ItemId) exists in list 2
+            // then you add this item count to item count of existing item in the list 2
+            // 2) if does not exist
+            // then just add it to the list 2
+
+            // 3) return this optimzed list 2
+
+
+            // in design ui take this list 2 and display in ListView (waiting time
+
+
+
+            //string query = @"
+            //SELECT O.PlacementTime, M.Name, OI.Count, OI.Status
+            //FROM ORDERS AS O
+            //INNER JOIN ORDER_ITEMS AS OI ON O.OrderId = OI.OrderId
+            //INNER JOIN MENU_ITEMS AS M ON OI.ItemId = M.ItemId
+            //WHERE O.TableId = @TableId AND O.BillId IS NULL";
+
+            //DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter("TableId", selectedTable.TableId));
+
+            //List<Order> orders = ReadTables(dataTable);
+
+            //foreach(Order order in orders)
+            //{
+            //    order.OrderItems = orderItemDao.GetOrderItems(order);
+            //}
+
+            //return orders;
         }
-
-
-        private static MenuItemType GetMenuItemType(string type)
-        {
-            switch (type.ToLower())
-            {
-                case "food":
-                    return MenuItemType.Food;
-                case "nonalcoholicdrink":
-                    return MenuItemType.NonAlcoholicDrink;
-                case "alcoholicdrink":
-                    return MenuItemType.AlcoholicDrink;
-                default:
-                    throw new ArgumentException("Invalid MenuItemType value.");
-            }
-        }
-
 
         public void SaveOrder(Order order)
         {
