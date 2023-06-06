@@ -28,7 +28,7 @@ namespace ChapeauUI
             this.layout = layout;
             ApplicationState global = ApplicationState.GetInstance();
             this.global = global;
-            
+
         }
 
         private void TableViewMenu_Load(object sender, EventArgs e)
@@ -37,7 +37,7 @@ namespace ChapeauUI
             TableNumberLbl.Text = $"Table №{global.CurrentTable.TableNumber.ToString()}";
             EmployeeNameLbl.Text = global.EmployeeAccount.FullName;
             tableOrders = OrderService.GetOpenOrdersForSelectedTable(global.CurrentTable);
-           
+
 
             foreach (Order order in tableOrders)
             {

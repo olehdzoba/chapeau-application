@@ -15,52 +15,44 @@ namespace ChapeauUI
     public partial class TableUserControl : UserControl
     {
         private bool isSelected = false;
-        private Table Table;
+        private Table table;
         RestaurauntView restaurauntView;
-        private ApplicationState global;
 
         public TableUserControl(Table table, RestaurauntView restaurauntView)
         {
             InitializeComponent();
-            this.Table = table;
-            Table_Number.Text = table.TableNumber.ToString();
+            this.table = table;
             this.restaurauntView = restaurauntView;
-            ApplicationState global = ApplicationState.GetInstance();
-            this.global = global;
+            Table_Number.Text = table.TableNumber.ToString();
+            
             SetDefaultColor();
         }
 
         private void TableUserControl_Click(object sender, EventArgs e)
         {
-           
-            SetDefaultColor();
             isSelected = !isSelected;
-            if (isSelected == false)
+            if (isSelected)
+            {
+                // must become selected
+                restaurauntView.DeselectAllTables();
+
+                BackColor = Color.Blue;
+                restaurauntView.SetSelectedTable(table);
+            }
+            else
             {
                 SetDefaultColor();
                 restaurauntView.SetSelectedTable(null);
             }
-            if (isSelected == true)
-            {
-                BackColor = Color.Blue;
-                restaurauntView.SetSelectedTable(Table);
-            }
-
-            //if(this.Table != global.CurrentTable)
-            //{
-            //   isSelected = false;
-            //}
-
         }
 
         private void SetDefaultColor()
         {
-
-            if (Table.Status == TableStatus.Free)
+            if (table.Status == TableStatus.Free)
             {
                 BackColor = Color.Green;
             }
-            if (Table.Status == TableStatus.Occupied)
+            if (table.Status == TableStatus.Occupied)
             {
                 BackColor = Color.Red;
             }
