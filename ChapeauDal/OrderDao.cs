@@ -27,78 +27,24 @@ namespace ChapeauDAL
 
         }
         
-        public static List<Order> GetOpenOrdersForTable(Table table)
+        public List<Order> GetOpenOrdersForTable(Table table)
         {
-            List<Order> orders = new List<Order>();
+            string query = @"SELECT * FROM ORDERS WHERE TableId = @TableId AND BillId IS NULL";
 
-            OrderItemDao orderItemDao = new OrderItemDao();
-
-            string connectionString = ConfigurationManager.ConnectionStrings["ChapeauDatabase"].ConnectionString;
-
-            using (SqlConnection connection = new SqlConnection(connectionString))
+            DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter[]
             {
-                connection.Open();
+                new SqlParameter("@TableId", table.TableId)
+            }) ;
 
-                string query = @"
-            SELECT O.OrderId, O.EmployeeNumber, M.Name, M.Price, M.VAT, M.Type
-            FROM ORDERS AS O
-            INNER JOIN ORDER_ITEMS AS OI ON O.OrderId = OI.OrderId
-            INNER JOIN MENU_ITEMS AS M ON OI.ItemId = M.ItemId
-            WHERE O.TableId = @TableId AND O.BillId IS NULL";
+            List<Order> orders = ReadTables(dataTable);
 
-                using (SqlCommand command = new SqlCommand(query, connection))
-                {
-                    command.Parameters.AddWithValue("@TableId", table.TableId);
-
-                    using (SqlDataReader reader = command.ExecuteReader())
-                    {
-                        while (reader.Read())
-                        {
-                            Order order = new Order()
-                            {
-                                Id = reader.GetInt32(reader.GetOrdinal("OrderId")),
-                                EmployeeNumber = reader.GetInt32(reader.GetOrdinal("EmployeeNumber")),
-                            };
-
-                            MenuItem menuItem = new MenuItem()
-                            {
-                                Name = reader.GetString(reader.GetOrdinal("Name")),
-                                Price = reader.GetDecimal(reader.GetOrdinal("Price")),
-                                Vat = reader.GetDouble(reader.GetOrdinal("VAT")),
-                                Type = GetMenuItemType(reader.GetString(reader.GetOrdinal("Type"))),
-                            };
-
-                            OrderItem orderItem = new OrderItem()
-                            {
-                                MenuItem = menuItem
-                            };
-
-                            order.OrderItems.Add(orderItem);
-
-                            orders.Add(order);
-                        }
-                    }
-                }
+            foreach (Order order in orders)
+            {
+                order.OrderItems = orderItemDao.GetOrderItems(order);
             }
 
             return orders;
         }
-
-        private static MenuItemType GetMenuItemType(string type)
-        {
-            switch (type.ToLower())
-            {
-                case "food":
-                    return MenuItemType.Food;
-                case "nonalcoholicdrink":
-                    return MenuItemType.NonAlcoholicDrink;
-                case "alcoholicdrink":
-                    return MenuItemType.AlcoholicDrink;
-                default:
-                    throw new ArgumentException("Invalid MenuItemType value.");
-            }
-        }
-
 
         public Order GetOneOrder(int orderId)
         {

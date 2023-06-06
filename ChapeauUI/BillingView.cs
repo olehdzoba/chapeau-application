@@ -57,14 +57,9 @@ namespace ChapeauUI
 
             totalPrice = CalculateTotalPrice();
             label3.Text = totalPrice.ToString("c2");
-            
-            totalFoodVAT = totalFoodPrice * (decimal)(foodVAT);
-            totalAlcoholVAT = totalAlcoholPrice * (decimal)(alcoholVAT);
 
             label6.Text = totalFoodVAT.ToString("c2");
             label7.Text = totalAlcoholVAT.ToString("c2");
-
-            
         }
 
         private void RedirectBack()
@@ -81,7 +76,6 @@ namespace ChapeauUI
         private void DisplayOrderItems()
         {
             listBill.Items.Clear();
-            
 
             foreach (Order order in tableOrders)
             {
@@ -98,10 +92,10 @@ namespace ChapeauUI
             }
         }
 
-        
+
         private decimal CalculateTotalPrice() // i tried using the one in Order but that shit fdont work, its apparently 'read only'
         {
-            
+
             foreach (Order order in tableOrders)
             {
                 foreach (OrderItem orderItem in order.OrderItems)
@@ -131,9 +125,9 @@ namespace ChapeauUI
                 }
             }
 
-            decimal totalFoodVAT = totalFoodPrice * (decimal)(foodVAT) + (totalNonAlcoholPrice * (decimal)(foodVAT));
-            decimal totalAlcoholVAT = totalAlcoholPrice * (decimal)(alcoholVAT);
-            
+            totalFoodVAT = totalFoodPrice * (decimal)(foodVAT) + (totalNonAlcoholPrice * (decimal)(foodVAT));
+            totalAlcoholVAT = totalAlcoholPrice * (decimal)(alcoholVAT);
+
 
             return total;
         }
@@ -142,7 +136,7 @@ namespace ChapeauUI
 
         private void cmbPaymentMethod_SelectedIndexChanged(object sender, EventArgs e)
         {
-            
+
             if (cmbPaymentMethod.SelectedItem.ToString() == "Cash")
             {
                 txtBoxCash.Enabled = true;
@@ -153,20 +147,20 @@ namespace ChapeauUI
                 txtBoxCash.Enabled = false;
                 btnChangeAsTIP.Enabled = false;
             }
-            
-            
+
+
         }
 
         private void btnPay_Click(object sender, EventArgs e)
         {
-            
+
             {
                 decimal tipAmount = decimal.Parse(txtBoxTIP.Text);
 
                 // Calculate the total price paid with TIp
                 decimal totalPricePayed = totalPrice + tipAmount;
             }
-            
+
         }
 
         private void txtBoxCash_TextChanged(object sender, EventArgs e)
@@ -188,7 +182,7 @@ namespace ChapeauUI
 
         private void btnChangeAsTIP_Click(object sender, EventArgs e)
         {
-            
+
             {
                 txtBoxTIP.Text = lblChange.Text;
 
@@ -204,13 +198,11 @@ namespace ChapeauUI
         {
             string feedback = Microsoft.VisualBasic.Interaction.InputBox("Please provide your feedback:", "Bill Feedback");
 
-            
+
             if (!string.IsNullOrEmpty(feedback))
             {
                 MessageBox.Show("Thank you for your feedback!", "Feedback Submitted", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
-
-    
     }
 }
