@@ -13,9 +13,9 @@ namespace ChapeauService
         private static OrderDao orderDao = new OrderDao();
         private static OrderItemDao orderItemDao = new OrderItemDao();
 
-        public static List<Order> GetLatestFive()
+        public static List<Order> GetTodayOrders()
         {
-            return orderDao.GetLatestFive();
+            return orderDao.GetTodayOrders();
         }
 
         public static Order GetOneOrder(int orderId)
@@ -23,6 +23,11 @@ namespace ChapeauService
             return orderDao.GetOneOrder(orderId);
         }
 
+
+        public static List<Order> GetOpenOrdersForTable(Table table)
+        {
+            return orderDao.GetOpenOrdersForTable(table);
+        }
         public static int GetLastOrderNumber()
         {
             return orderDao.GetLastOrderNumber();
@@ -32,6 +37,11 @@ namespace ChapeauService
         {
             orderDao.SaveOrder(order);
             orderItemDao.DecreaseItemsFromStock(order.OrderItems);
+        }
+
+        public static List<Order> GetOpenOrdersForSelectedTable(Table table)
+        {
+            return orderDao.GetOpenOrdersForSelectedTable(table);
         }
     }
 }
