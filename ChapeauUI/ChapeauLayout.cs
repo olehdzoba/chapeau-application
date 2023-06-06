@@ -34,7 +34,7 @@ namespace ChapeauUI
             return loginView;
         }
 
-        public KitchenView GetKitchenView()
+        public KitchenAndBarView GetKitchenView()
         {
             return kitchenView;
         }

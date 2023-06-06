@@ -46,7 +46,7 @@
             flowOrder.Controls.Add(btnReadyToServe);
             flowOrder.Location = new Point(3, 3);
             flowOrder.Name = "flowOrder";
-            flowOrder.Size = new Size(208, 500);
+            flowOrder.Size = new Size(208, 437);
             flowOrder.TabIndex = 0;
             // 
             // lblOrderNumber
@@ -69,15 +69,16 @@
             // 
             // flowOrderItems
             // 
+            flowOrderItems.AutoScroll = true;
             flowOrderItems.Location = new Point(3, 45);
             flowOrderItems.Name = "flowOrderItems";
-            flowOrderItems.Size = new Size(200, 414);
+            flowOrderItems.Size = new Size(200, 361);
             flowOrderItems.TabIndex = 5;
             // 
             // btnStart
             // 
             btnStart.BackColor = SystemColors.MenuHighlight;
-            btnStart.Location = new Point(3, 465);
+            btnStart.Location = new Point(3, 412);
             btnStart.Name = "btnStart";
             btnStart.Size = new Size(98, 22);
             btnStart.TabIndex = 3;
@@ -86,7 +87,7 @@
             // 
             // btnReadyToServe
             // 
-            btnReadyToServe.Location = new Point(107, 465);
+            btnReadyToServe.Location = new Point(107, 412);
             btnReadyToServe.Name = "btnReadyToServe";
             btnReadyToServe.Size = new Size(96, 22);
             btnReadyToServe.TabIndex = 4;
@@ -101,7 +102,7 @@
             BorderStyle = BorderStyle.FixedSingle;
             Controls.Add(flowOrder);
             Name = "KitchenOrderControl";
-            Size = new Size(214, 506);
+            Size = new Size(214, 443);
             flowOrder.ResumeLayout(false);
             ResumeLayout(false);
         }

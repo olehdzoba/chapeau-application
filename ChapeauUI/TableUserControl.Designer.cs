@@ -1,6 +1,6 @@
 ﻿namespace ChapeauUI
 {
-    partial class KitchenStartButtonControl
+    partial class TableUserControl
     {
         /// <summary> 
         /// Required designer variable.
@@ -28,31 +28,36 @@
         /// </summary>
         private void InitializeComponent()
         {
-            btnStart = new Button();
+            Table_Number = new Label();
             SuspendLayout();
             // 
-            // btnStart
+            // Table_Number
             // 
-            btnStart.BackColor = SystemColors.MenuHighlight;
-            btnStart.Location = new Point(0, -1);
-            btnStart.Name = "btnStart";
-            btnStart.Size = new Size(60, 23);
-            btnStart.TabIndex = 0;
-            btnStart.Text = "Start";
-            btnStart.UseVisualStyleBackColor = false;
+            Table_Number.AutoSize = true;
+            Table_Number.Font = new Font("Segoe UI", 18F, FontStyle.Regular, GraphicsUnit.Point);
+            Table_Number.Location = new Point(40, 27);
+            Table_Number.Margin = new Padding(2, 0, 2, 0);
+            Table_Number.Name = "Table_Number";
+            Table_Number.Size = new Size(27, 32);
+            Table_Number.TabIndex = 0;
+            Table_Number.Text = "1";
             // 
-            // KitchenStartButtonControl
+            // TableUserControl
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            Controls.Add(btnStart);
-            Name = "KitchenStartButtonControl";
-            Size = new Size(60, 22);
+            BorderStyle = BorderStyle.Fixed3D;
+            Controls.Add(Table_Number);
+            Margin = new Padding(15, 6, 15, 6);
+            Name = "TableUserControl";
+            Size = new Size(109, 86);
+            Click += TableUserControl_Click;
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
 
-        private Button btnStart;
+        private Label Table_Number;
     }
 }
