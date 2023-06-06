@@ -26,7 +26,7 @@ namespace ChapeauService
 
         public static List<Order> GetOpenOrdersForTable(Table table)
         {
-            return OrderDao.GetOpenOrdersForTable(table);
+            return orderDao.GetOpenOrdersForTable(table);
         }
         public static int GetLastOrderNumber()
         {
