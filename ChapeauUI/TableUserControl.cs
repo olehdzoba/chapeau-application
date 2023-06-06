@@ -32,7 +32,8 @@ namespace ChapeauUI
 
         private void TableUserControl_Click(object sender, EventArgs e)
         {
-
+           
+            SetDefaultColor();
             isSelected = !isSelected;
             if (isSelected == false)
             {

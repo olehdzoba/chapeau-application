@@ -34,9 +34,9 @@ namespace ChapeauService
             orderItemDao.DecreaseItemsFromStock(order.OrderItems);
         }
 
-        public static List<Order> GetOpenOrdersForTable(Table table)
+        public static List<Order> GetOpenOrdersForSelectedTable(Table table)
         {
-            return OrderDao.GetOpenOrdersForTable(table);
+            return orderDao.GetOpenOrdersForSelectedTable(table);
         }
     }
 }

@@ -61,60 +61,25 @@ namespace ChapeauDAL
             return (int)ExecuteSelectQuery(query).Rows[0][0];
         }
 
-        public static List<Order> GetOpenOrdersForTable(Table selectedTable)
+        public List<Order> GetOpenOrdersForSelectedTable(Table selectedTable)
         {
-            List<Order> orders = new List<Order>();
+            string query = @"
+            SELECT O.PlacementTime, M.Name, OI.Count, OI.Status
+            FROM ORDERS AS O
+            INNER JOIN ORDER_ITEMS AS OI ON O.OrderId = OI.OrderId
+            INNER JOIN MENU_ITEMS AS M ON OI.ItemId = M.ItemId
+            WHERE O.TableId = @TableId AND O.BillId IS NULL";
 
-            OrderItemDao orderItemDao = new OrderItemDao();
+            DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter("TableId", selectedTable.TableId));
 
-            string connectionString = ConfigurationManager.ConnectionStrings["ChapeauDatabase"].ConnectionString;
+            List<Order> orders = ReadTables(dataTable);
 
-            using (SqlConnection connection = new SqlConnection(connectionString))
+            foreach(Order order in orders)
             {
-                connection.Open();
+                order.OrderItems = orderItemDao.GetOrderItems(order);
+            }
 
-                string query = @"
-              SELECT O.OrderId, O.EmployeeNumber, M.Name, M.Price, M.VAT, M.Type
-              FROM ORDERS AS O
-              INNER JOIN ORDER_ITEMS AS OI ON O.OrderId = OI.OrderId
-              INNER JOIN MENU_ITEMS AS M ON OI.ItemId = M.ItemId
-              WHERE O.TableId = @TableId AND O.BillId IS NULL";
-
-
-                using (SqlCommand command = new SqlCommand(query, connection))
-                {
-                    command.Parameters.AddWithValue("@TableId", selectedTable.TableId);
-
-                    using (SqlDataReader reader = command.ExecuteReader())
-                    {
-                        while (reader.Read())
-                        {
-                            Order order = new Order()
-                            {
-                                Id = reader.GetInt32(reader.GetOrdinal("OrderId")),
-                                EmployeeNumber = reader.GetInt32(reader.GetOrdinal("EmployeeNumber")),
-                            };
-
-                            MenuItem menuItem = new MenuItem()
-                            {
-                                Name = reader.GetString(reader.GetOrdinal("Name")),
-                                Price = reader.GetDecimal(reader.GetOrdinal("Price")),
-                                Vat = reader.GetDouble(reader.GetOrdinal("VAT")),
-                                Type = GetMenuItemType(reader.GetString(reader.GetOrdinal("Type"))),
-                            };
-
-                            OrderItem orderItem = new OrderItem()
-                            {
-                                MenuItem = menuItem
-                            };
-
-                            order.OrderItems.Add(orderItem);
-
-                            orders.Add(order);
-                        }
-                    }
-                }
-            }  return orders;
+            return orders;
         }
 
 

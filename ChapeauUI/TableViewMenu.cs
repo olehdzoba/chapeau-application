@@ -36,7 +36,7 @@ namespace ChapeauUI
             TableOrderView.Items.Clear();
             TableNumberLbl.Text = $"Table №{global.CurrentTable.TableNumber.ToString()}";
             EmployeeNameLbl.Text = global.EmployeeAccount.FullName;
-            tableOrders = OrderService.GetOpenOrdersForTable(global.CurrentTable);
+            tableOrders = OrderService.GetOpenOrdersForSelectedTable(global.CurrentTable);
            
 
             foreach (Order order in tableOrders)
