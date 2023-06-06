@@ -25,6 +25,7 @@
         {
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.btnSplitPayment = new System.Windows.Forms.Button();
             this.btnChangeAsTIP = new System.Windows.Forms.Button();
             this.lblChange = new System.Windows.Forms.Label();
             this.label11 = new System.Windows.Forms.Label();
@@ -50,7 +51,6 @@
             this.label4 = new System.Windows.Forms.Label();
             this.lblBling = new System.Windows.Forms.Label();
             this.btnBack2 = new System.Windows.Forms.Button();
-            this.btnSplitPayment = new System.Windows.Forms.Button();
             this.panel2.SuspendLayout();
             this.panel4.SuspendLayout();
             this.SuspendLayout();
@@ -85,6 +85,15 @@
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(982, 468);
             this.panel2.TabIndex = 0;
+            // 
+            // btnSplitPayment
+            // 
+            this.btnSplitPayment.Location = new System.Drawing.Point(669, 141);
+            this.btnSplitPayment.Name = "btnSplitPayment";
+            this.btnSplitPayment.Size = new System.Drawing.Size(128, 46);
+            this.btnSplitPayment.TabIndex = 19;
+            this.btnSplitPayment.Text = "Split Payment";
+            this.btnSplitPayment.UseVisualStyleBackColor = true;
             // 
             // btnChangeAsTIP
             // 
@@ -319,16 +328,6 @@
             this.btnBack2.Text = "Back";
             this.btnBack2.UseVisualStyleBackColor = true;
             // 
-            // btnSplitPayment
-            // 
-            this.btnSplitPayment.Location = new System.Drawing.Point(669, 141);
-            this.btnSplitPayment.Name = "btnSplitPayment";
-            this.btnSplitPayment.Size = new System.Drawing.Size(128, 46);
-            this.btnSplitPayment.TabIndex = 19;
-            this.btnSplitPayment.Text = "Split Payment";
-            this.btnSplitPayment.UseVisualStyleBackColor = true;
-
-            // 
             // BillingView
             // 
             this.Controls.Add(this.btnBack2);
@@ -336,6 +335,7 @@
             this.Controls.Add(this.panel2);
             this.Name = "BillingView";
             this.Size = new System.Drawing.Size(983, 518);
+            this.Load += new System.EventHandler(this.BillingView_Load);
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
             this.panel4.ResumeLayout(false);
