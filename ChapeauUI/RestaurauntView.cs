@@ -18,6 +18,7 @@ namespace ChapeauUI
         private ChapeauLayout layout;
         public TableService tableService = new TableService();
         private Table selectedTable;
+        public List<TableUserControl> Tables = new List<TableUserControl>();
         public RestaurauntView(ChapeauLayout layout)
         {
             this.layout = layout;
@@ -44,10 +45,8 @@ namespace ChapeauUI
             foreach (Table table in tables)
             {
                 TableUserControl tv = new TableUserControl(table, this);
-
-                // you save this table to a list
-
                 flowLayoutTables.Controls.Add(tv);
+                Tables.Add(tv);
             }
         }
 
@@ -59,6 +58,10 @@ namespace ChapeauUI
 
         public void DeselectAllTables()
         {
+            foreach(TableUserControl table in Tables)
+            {
+                table.SetDefaultColor();
+            }
             // iteracte over all tables
             /*
              * foreach (TableUserControl table in talbes) {
