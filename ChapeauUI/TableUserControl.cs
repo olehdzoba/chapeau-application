@@ -15,7 +15,7 @@ namespace ChapeauUI
     public partial class TableUserControl : UserControl
     {
         private bool isSelected = false;
-        private Table table;
+        public Table table;
         RestaurauntView restaurauntView;
 
         public TableUserControl(Table table, RestaurauntView restaurauntView)
@@ -24,7 +24,7 @@ namespace ChapeauUI
             this.table = table;
             this.restaurauntView = restaurauntView;
             Table_Number.Text = table.TableNumber.ToString();
-            
+
             SetDefaultColor();
         }
 
@@ -46,7 +46,7 @@ namespace ChapeauUI
             }
         }
 
-        private void SetDefaultColor()
+        public void SetDefaultColor()
         {
             if (table.Status == TableStatus.Free)
             {

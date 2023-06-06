@@ -65,7 +65,7 @@
             // 
             // pictureBox1
             // 
-            pictureBox1.BackColor = Color.Lime;
+            pictureBox1.BackColor = Color.Green;
             pictureBox1.Location = new Point(401, 360);
             pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(33, 27);
@@ -101,9 +101,9 @@
             // 
             // flowLayoutTables
             // 
-            flowLayoutTables.Location = new Point(27, 96);
+            flowLayoutTables.Location = new Point(74, 96);
             flowLayoutTables.Name = "flowLayoutTables";
-            flowLayoutTables.Size = new Size(891, 240);
+            flowLayoutTables.Size = new Size(844, 258);
             flowLayoutTables.TabIndex = 18;
             // 
             // Freebtn

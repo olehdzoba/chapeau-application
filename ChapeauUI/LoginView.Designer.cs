@@ -43,7 +43,7 @@
             UsernameLbl.BackColor = SystemColors.Control;
             UsernameLbl.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point);
             UsernameLbl.ForeColor = SystemColors.ActiveCaptionText;
-            UsernameLbl.Location = new Point(475, 101);
+            UsernameLbl.Location = new Point(447, 115);
             UsernameLbl.Name = "UsernameLbl";
             UsernameLbl.Size = new Size(102, 25);
             UsernameLbl.TabIndex = 0;
@@ -56,7 +56,7 @@
             ForgotLbl.Cursor = Cursors.Hand;
             ForgotLbl.Font = new Font("Segoe UI", 12F, FontStyle.Underline, GraphicsUnit.Point);
             ForgotLbl.ForeColor = SystemColors.ActiveCaptionText;
-            ForgotLbl.Location = new Point(465, 404);
+            ForgotLbl.Location = new Point(425, 390);
             ForgotLbl.Name = "ForgotLbl";
             ForgotLbl.Size = new Size(138, 21);
             ForgotLbl.TabIndex = 1;
@@ -68,7 +68,7 @@
             PinLbl.AutoSize = true;
             PinLbl.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point);
             PinLbl.ForeColor = SystemColors.ActiveCaptionText;
-            PinLbl.Location = new Point(478, 202);
+            PinLbl.Location = new Point(447, 206);
             PinLbl.Name = "PinLbl";
             PinLbl.Size = new Size(80, 25);
             PinLbl.TabIndex = 2;
@@ -77,15 +77,16 @@
             // PinBox
             // 
             PinBox.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point);
-            PinBox.Location = new Point(444, 230);
+            PinBox.Location = new Point(416, 234);
             PinBox.Name = "PinBox";
+            PinBox.PasswordChar = '*';
             PinBox.Size = new Size(159, 33);
             PinBox.TabIndex = 3;
             // 
             // UsernameBox
             // 
             UsernameBox.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point);
-            UsernameBox.Location = new Point(444, 129);
+            UsernameBox.Location = new Point(416, 143);
             UsernameBox.Name = "UsernameBox";
             UsernameBox.Size = new Size(159, 33);
             UsernameBox.TabIndex = 4;
@@ -94,7 +95,7 @@
             // 
             EnterBtn.BackColor = SystemColors.ActiveCaption;
             EnterBtn.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
-            EnterBtn.Location = new Point(465, 291);
+            EnterBtn.Location = new Point(435, 292);
             EnterBtn.Name = "EnterBtn";
             EnterBtn.Size = new Size(114, 35);
             EnterBtn.TabIndex = 5;
@@ -108,7 +109,7 @@
             ContactLbl.Cursor = Cursors.Hand;
             ContactLbl.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point);
             ContactLbl.ForeColor = Color.Red;
-            ContactLbl.Location = new Point(429, 368);
+            ContactLbl.Location = new Point(389, 356);
             ContactLbl.Name = "ContactLbl";
             ContactLbl.Size = new Size(205, 25);
             ContactLbl.TabIndex = 6;

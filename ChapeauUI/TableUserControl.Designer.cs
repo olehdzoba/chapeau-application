@@ -41,6 +41,7 @@
             Table_Number.Size = new Size(27, 32);
             Table_Number.TabIndex = 0;
             Table_Number.Text = "1";
+            Table_Number.Click += TableUserControl_Click;
             // 
             // TableUserControl
             // 
