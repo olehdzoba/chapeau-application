@@ -15,9 +15,9 @@ namespace ChapeauDAL
     {
         private OrderItemDao orderItemDao = new OrderItemDao();
 
-        public List<Order> GetLatestFive()
+        public List<Order> GetTodayOrders()
         {
-            string query = "SELECT TOP 5 * FROM Orders ORDER BY placementtime DESC";
+            string query = "SELECT * FROM Orders WHERE CAST(PlacementTime AS DATE) = CAST(GETDATE() AS DATE) ORDER BY PlacementTime ASC";
 
             DataTable dataTable = ExecuteSelectQuery(query);
 
