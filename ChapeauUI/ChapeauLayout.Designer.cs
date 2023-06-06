@@ -45,66 +45,67 @@
             menuStrip1.Items.AddRange(new ToolStripItem[] { logInToolStripMenuItem, seatingGuestsToolStripMenuItem, takingOrdersToolStripMenuItem, kitchenViewToolStripMenuItem, barViewToolStripMenuItem, payingTheBillToolStripMenuItem, logOutToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Padding = new Padding(5, 2, 0, 2);
-            menuStrip1.Size = new Size(976, 24);
+            menuStrip1.Size = new Size(1115, 28);
             menuStrip1.TabIndex = 0;
             menuStrip1.Text = "menuStrip1";
             // 
             // logInToolStripMenuItem
             // 
             logInToolStripMenuItem.Name = "logInToolStripMenuItem";
-            logInToolStripMenuItem.Size = new Size(52, 20);
+            logInToolStripMenuItem.Size = new Size(64, 24);
             logInToolStripMenuItem.Text = "Log in";
             logInToolStripMenuItem.Click += logInToolStripMenuItem_Click;
             // 
             // seatingGuestsToolStripMenuItem
             // 
             seatingGuestsToolStripMenuItem.Name = "seatingGuestsToolStripMenuItem";
-            seatingGuestsToolStripMenuItem.Size = new Size(95, 20);
+            seatingGuestsToolStripMenuItem.Size = new Size(119, 24);
             seatingGuestsToolStripMenuItem.Text = "Seating guests";
             seatingGuestsToolStripMenuItem.Click += seatingGuestsToolStripMenuItem_Click;
             // 
             // takingOrdersToolStripMenuItem
             // 
             takingOrdersToolStripMenuItem.Name = "takingOrdersToolStripMenuItem";
-            takingOrdersToolStripMenuItem.Size = new Size(89, 20);
+            takingOrdersToolStripMenuItem.Size = new Size(111, 24);
             takingOrdersToolStripMenuItem.Text = "Taking orders";
             takingOrdersToolStripMenuItem.Click += takingOrdersToolStripMenuItem_Click;
             // 
             // kitchenViewToolStripMenuItem
             // 
             kitchenViewToolStripMenuItem.Name = "kitchenViewToolStripMenuItem";
-            kitchenViewToolStripMenuItem.Size = new Size(86, 20);
+            kitchenViewToolStripMenuItem.Size = new Size(106, 24);
             kitchenViewToolStripMenuItem.Text = "Kitchen view";
             kitchenViewToolStripMenuItem.Click += kitchenViewToolStripMenuItem_Click;
             // 
             // barViewToolStripMenuItem
             // 
             barViewToolStripMenuItem.Name = "barViewToolStripMenuItem";
-            barViewToolStripMenuItem.Size = new Size(63, 20);
+            barViewToolStripMenuItem.Size = new Size(79, 24);
             barViewToolStripMenuItem.Text = "Bar view";
+            barViewToolStripMenuItem.Click += kitchenViewToolStripMenuItem_Click;
             // 
             // payingTheBillToolStripMenuItem
             // 
             payingTheBillToolStripMenuItem.Name = "payingTheBillToolStripMenuItem";
-            payingTheBillToolStripMenuItem.Size = new Size(94, 20);
+            payingTheBillToolStripMenuItem.Size = new Size(116, 24);
             payingTheBillToolStripMenuItem.Text = "Paying the bill";
+            payingTheBillToolStripMenuItem.Click += payingTheBillToolStripMenuItem_Click;
             // 
             // logOutToolStripMenuItem
             // 
             logOutToolStripMenuItem.Name = "logOutToolStripMenuItem";
-            logOutToolStripMenuItem.Size = new Size(60, 20);
+            logOutToolStripMenuItem.Size = new Size(74, 24);
             logOutToolStripMenuItem.Text = "Log out";
             // 
-            // ChapeauForm
+            // ChapeauLayout
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(976, 540);
+            ClientSize = new Size(1115, 720);
             Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
             Margin = new Padding(3, 2, 3, 2);
-            Name = "ChapeauForm";
+            Name = "ChapeauLayout";
             Text = "Chapeau Ordering System";
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
