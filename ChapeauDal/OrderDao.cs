@@ -7,6 +7,7 @@ using ChapeauDAL;
 using ChapeauModel;
 using System.Data;
 using System.Data.SqlClient;
+using System.Configuration;
 
 namespace ChapeauDAL
 {
@@ -24,6 +25,25 @@ namespace ChapeauDAL
 
             return orders;
 
+        }
+        
+        public List<Order> GetOpenOrdersForTable(Table table)
+        {
+            string query = @"SELECT * FROM ORDERS WHERE TableId = @TableId AND BillId IS NULL";
+
+            DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter[]
+            {
+                new SqlParameter("@TableId", table.TableId)
+            }) ;
+
+            List<Order> orders = ReadTables(dataTable);
+
+            foreach (Order order in orders)
+            {
+                order.OrderItems = orderItemDao.GetOrderItems(order);
+            }
+
+            return orders;
         }
 
         public Order GetOneOrder(int orderId)
@@ -98,5 +118,6 @@ namespace ChapeauDAL
 
             return orders;
         }
+
     }
 }
