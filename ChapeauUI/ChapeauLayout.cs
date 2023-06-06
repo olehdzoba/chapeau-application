@@ -8,7 +8,7 @@ namespace ChapeauUI
         private OrderView orderView;
         private LoginView loginView;
         private RestaurauntView restaurantView;
-        private KitchenView kitchenView;
+        private KitchenAndBarView kitchenView;
         private BillingView paymentView;
 
         public ChapeauLayout()
@@ -16,7 +16,7 @@ namespace ChapeauUI
             orderView = new OrderView(this);
             loginView = new LoginView(this);
             restaurantView = new RestaurauntView(this);
-            kitchenView = new KitchenView(this);
+            kitchenView = new KitchenAndBarView(this);
             paymentView = new BillingView(this);
 
 
