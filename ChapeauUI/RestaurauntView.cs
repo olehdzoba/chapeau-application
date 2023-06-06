@@ -43,7 +43,11 @@ namespace ChapeauUI
             List<Table> tables = tableService.GetTables();
             foreach (Table table in tables)
             {
-                flowLayoutTables.Controls.Add(new TableUserControl(table, this));
+                TableUserControl tv = new TableUserControl(table, this);
+
+                // you save this table to a list
+
+                flowLayoutTables.Controls.Add(tv);
             }
         }
 
@@ -51,6 +55,16 @@ namespace ChapeauUI
         {
             selectedTable = table;
             global.CurrentTable = selectedTable;
+        }
+
+        public void DeselectAllTables()
+        {
+            // iteracte over all tables
+            /*
+             * foreach (TableUserControl table in talbes) {
+             *  table.SetDefaultColor();
+             * }
+             * */
         }
 
         private void Freebtn_Click(object sender, EventArgs e)
