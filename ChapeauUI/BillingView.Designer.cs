@@ -128,7 +128,7 @@
             // label10
             // 
             this.label10.AutoSize = true;
-            this.label10.Location = new System.Drawing.Point(850, 60);
+            this.label10.Location = new System.Drawing.Point(840, 60);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(36, 15);
             this.label10.TabIndex = 15;
@@ -145,7 +145,7 @@
             // label8
             // 
             this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(850, 12);
+            this.label8.Location = new System.Drawing.Point(840, 12);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(26, 15);
             this.label8.TabIndex = 13;
