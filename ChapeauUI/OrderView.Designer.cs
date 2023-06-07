@@ -52,26 +52,27 @@
             // 
             // pnlContainer
             // 
-            pnlContainer.Controls.Add(lblTable);
-            pnlContainer.Controls.Add(btnPlace);
-            pnlContainer.Controls.Add(btnDiscard);
-            pnlContainer.Controls.Add(pnlOrdered);
-            pnlContainer.Controls.Add(pnlMenu);
-            pnlContainer.Controls.Add(btnBack);
-            pnlContainer.Location = new Point(2, 17);
-            pnlContainer.Name = "pnlContainer";
-            pnlContainer.Size = new Size(1115, 671);
-            pnlContainer.TabIndex = 2;
+            this.pnlContainer.Controls.Add(this.lblTable);
+            this.pnlContainer.Controls.Add(this.btnPlace);
+            this.pnlContainer.Controls.Add(this.btnDiscard);
+            this.pnlContainer.Controls.Add(this.pnlOrdered);
+            this.pnlContainer.Controls.Add(this.pnlMenu);
+            this.pnlContainer.Controls.Add(this.btnBack);
+            this.pnlContainer.Location = new System.Drawing.Point(2, 13);
+            this.pnlContainer.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.pnlContainer.Name = "pnlContainer";
+            this.pnlContainer.Size = new System.Drawing.Size(976, 503);
+            this.pnlContainer.TabIndex = 2;
             // 
             // lblTable
             // 
-            lblTable.AutoSize = true;
-            lblTable.Font = new Font("Segoe UI", 24F, FontStyle.Regular, GraphicsUnit.Point);
-            lblTable.Location = new Point(474, 3);
-            lblTable.Name = "lblTable";
-            lblTable.Size = new Size(148, 54);
-            lblTable.TabIndex = 8;
-            lblTable.Text = "Table 1";
+            this.lblTable.AutoSize = true;
+            this.lblTable.Font = new System.Drawing.Font("Segoe UI", 24F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.lblTable.Location = new System.Drawing.Point(415, 2);
+            this.lblTable.Name = "lblTable";
+            this.lblTable.Size = new System.Drawing.Size(119, 45);
+            this.lblTable.TabIndex = 8;
+            this.lblTable.Text = "Table 1";
             // 
             // btnPlace
             // 
@@ -139,23 +140,23 @@
             // 
             // lblTotal
             // 
-            lblTotal.AutoSize = true;
-            lblTotal.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
-            lblTotal.Location = new Point(101, 446);
-            lblTotal.Name = "lblTotal";
-            lblTotal.Size = new Size(64, 31);
-            lblTotal.TabIndex = 7;
-            lblTotal.Text = "€ --,-";
+            this.lblTotal.AutoSize = true;
+            this.lblTotal.Font = new System.Drawing.Font("Segoe UI", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.lblTotal.Location = new System.Drawing.Point(88, 334);
+            this.lblTotal.Name = "lblTotal";
+            this.lblTotal.Size = new System.Drawing.Size(55, 25);
+            this.lblTotal.TabIndex = 7;
+            this.lblTotal.Text = "€ --,-";
             // 
             // label1
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
-            label1.Location = new Point(21, 446);
-            label1.Name = "label1";
-            label1.Size = new Size(74, 31);
-            label1.TabIndex = 6;
-            label1.Text = "Total: \r\n";
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.label1.Location = new System.Drawing.Point(18, 334);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(61, 25);
+            this.label1.TabIndex = 6;
+            this.label1.Text = "Total: \r\n";
             // 
             // lblOrder
             // 
@@ -257,18 +258,20 @@
             // 
             // OrderView
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
-            AutoScaleMode = AutoScaleMode.Font;
-            AutoSize = true;
-            Controls.Add(pnlContainer);
-            Name = "OrderView";
-            Size = new Size(1120, 691);
-            pnlContainer.ResumeLayout(false);
-            pnlContainer.PerformLayout();
-            pnlOrdered.ResumeLayout(false);
-            pnlOrdered.PerformLayout();
-            pnlMenu.ResumeLayout(false);
-            ResumeLayout(false);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoSize = true;
+            this.Controls.Add(this.pnlContainer);
+            this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.Name = "OrderView";
+            this.Size = new System.Drawing.Size(981, 518);
+            this.pnlContainer.ResumeLayout(false);
+            this.pnlContainer.PerformLayout();
+            this.pnlOrdered.ResumeLayout(false);
+            this.pnlOrdered.PerformLayout();
+            this.pnlMenu.ResumeLayout(false);
+            this.ResumeLayout(false);
+
         }
 
         #endregion
