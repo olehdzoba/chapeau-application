@@ -143,13 +143,7 @@ namespace ChapeauDAL
 
             return orders;
         }
-        //public int OrderItemId { get; set; }
-        //public int OrderId { get; set; }
-        //public OrderItemStatus Status { get; set; }
-        //public int Count { get; set; }
-        //public string Comment { get; set; }
-        //public MenuItem MenuItem { get; set; }
-
+        
         private List<OrderItem> ReadSelectedTable(DataTable dataTable)
         {
             List<OrderItem> orderItems = new List<OrderItem>();
