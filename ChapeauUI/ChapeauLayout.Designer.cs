@@ -83,12 +83,14 @@
             barViewToolStripMenuItem.Name = "barViewToolStripMenuItem";
             barViewToolStripMenuItem.Size = new Size(79, 24);
             barViewToolStripMenuItem.Text = "Bar view";
+            barViewToolStripMenuItem.Click += kitchenViewToolStripMenuItem_Click;
             // 
             // payingTheBillToolStripMenuItem
             // 
             payingTheBillToolStripMenuItem.Name = "payingTheBillToolStripMenuItem";
             payingTheBillToolStripMenuItem.Size = new Size(116, 24);
             payingTheBillToolStripMenuItem.Text = "Paying the bill";
+            payingTheBillToolStripMenuItem.Click += payingTheBillToolStripMenuItem_Click;
             // 
             // logOutToolStripMenuItem
             // 
