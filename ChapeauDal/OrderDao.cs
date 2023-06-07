@@ -84,7 +84,7 @@ namespace ChapeauDAL
         {
            
             string query = @"
-            SELECT MIN(O.PlacementTime) as [time], M.Name, SUM(OI.Count) as [Count], OI.Status
+            SELECT MIN(O.PlacementTime) as [Waiting_Time], M.Name, SUM(OI.Count) as [Count], OI.Status
             FROM ORDERS AS O
             INNER JOIN ORDER_ITEMS AS OI ON O.OrderId = OI.OrderId
             INNER JOIN MENU_ITEMS AS M ON OI.ItemId = M.ItemId
@@ -158,7 +158,7 @@ namespace ChapeauDAL
             {
                 OrderItem orderItem = new OrderItem()
                 {
-                    PlacementTime = (DateTime)row["time"],
+                    PlacementTime = (DateTime)row["Waiting_Time"],
                     Status = (OrderItemStatus)Enum.Parse(typeof(OrderItemStatus), (string)row["Status"]),
                     Count = (int)row["Count"],
                     MenuItem = new MenuItem() {Name = (string)row["Name"]}
