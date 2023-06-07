@@ -58,7 +58,7 @@ namespace ChapeauUI
 
         public void DeselectAllTables()
         {
-            foreach(TableUserControl table in Tables)
+            foreach (TableUserControl table in Tables)
             {
                 table.SetDefaultColor();
             }
@@ -93,6 +93,11 @@ namespace ChapeauUI
         private void Statusbtn_Click(object sender, EventArgs e)
         {
             layout.ShowView(layout.GetTableStaus());
+        }
+
+        private void Checkoutbtn_Click(object sender, EventArgs e)
+        {
+            layout.ShowView(layout.GetPaymentView());
         }
     }
 }
