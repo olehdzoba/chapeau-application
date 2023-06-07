@@ -25,6 +25,8 @@
         {
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.label13 = new System.Windows.Forms.Label();
+            this.lblTIP = new System.Windows.Forms.Label();
             this.btnSplitPayment = new System.Windows.Forms.Button();
             this.btnChangeAsTIP = new System.Windows.Forms.Button();
             this.lblChange = new System.Windows.Forms.Label();
@@ -64,6 +66,8 @@
             // 
             // panel2
             // 
+            this.panel2.Controls.Add(this.label13);
+            this.panel2.Controls.Add(this.lblTIP);
             this.panel2.Controls.Add(this.btnSplitPayment);
             this.panel2.Controls.Add(this.btnChangeAsTIP);
             this.panel2.Controls.Add(this.lblChange);
@@ -86,6 +90,26 @@
             this.panel2.Size = new System.Drawing.Size(982, 468);
             this.panel2.TabIndex = 0;
             // 
+            // label13
+            // 
+            this.label13.AutoSize = true;
+            this.label13.Font = new System.Drawing.Font("Segoe UI", 6F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point);
+            this.label13.Location = new System.Drawing.Point(16, 295);
+            this.label13.Name = "label13";
+            this.label13.Size = new System.Drawing.Size(18, 11);
+            this.label13.TabIndex = 21;
+            this.label13.Text = "TIP:";
+            // 
+            // lblTIP
+            // 
+            this.lblTIP.AutoSize = true;
+            this.lblTIP.Font = new System.Drawing.Font("Segoe UI", 6F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point);
+            this.lblTIP.Location = new System.Drawing.Point(903, 295);
+            this.lblTIP.Name = "lblTIP";
+            this.lblTIP.Size = new System.Drawing.Size(13, 11);
+            this.lblTIP.TabIndex = 20;
+            this.lblTIP.Text = "[0]";
+            // 
             // btnSplitPayment
             // 
             this.btnSplitPayment.Location = new System.Drawing.Point(669, 141);
@@ -98,7 +122,7 @@
             // btnChangeAsTIP
             // 
             this.btnChangeAsTIP.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.btnChangeAsTIP.Location = new System.Drawing.Point(290, 371);
+            this.btnChangeAsTIP.Location = new System.Drawing.Point(288, 383);
             this.btnChangeAsTIP.Name = "btnChangeAsTIP";
             this.btnChangeAsTIP.Size = new System.Drawing.Size(261, 82);
             this.btnChangeAsTIP.TabIndex = 18;
@@ -172,7 +196,7 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label3.Location = new System.Drawing.Point(905, 282);
+            this.label3.Location = new System.Drawing.Point(903, 277);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(22, 15);
             this.label3.TabIndex = 9;
@@ -195,7 +219,7 @@
             // clmnDish
             // 
             this.clmnDish.Text = "Dish";
-            this.clmnDish.Width = 450;
+            this.clmnDish.Width = 420;
             // 
             // clmnQuantity
             // 
@@ -211,7 +235,7 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label1.Location = new System.Drawing.Point(15, 282);
+            this.label1.Location = new System.Drawing.Point(12, 277);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(83, 15);
             this.label1.TabIndex = 3;
@@ -221,7 +245,7 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.label2.Location = new System.Drawing.Point(669, 12);
+            this.label2.Location = new System.Drawing.Point(669, 7);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(128, 21);
             this.label2.TabIndex = 8;
@@ -243,7 +267,7 @@
             // btnPay
             // 
             this.btnPay.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.btnPay.Location = new System.Drawing.Point(634, 371);
+            this.btnPay.Location = new System.Drawing.Point(632, 383);
             this.btnPay.Name = "btnPay";
             this.btnPay.Size = new System.Drawing.Size(333, 82);
             this.btnPay.TabIndex = 6;
@@ -254,7 +278,7 @@
             // btnFeedback
             // 
             this.btnFeedback.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.btnFeedback.Location = new System.Drawing.Point(12, 371);
+            this.btnFeedback.Location = new System.Drawing.Point(10, 383);
             this.btnFeedback.Name = "btnFeedback";
             this.btnFeedback.Size = new System.Drawing.Size(261, 82);
             this.btnFeedback.TabIndex = 5;
@@ -268,7 +292,7 @@
             this.panel4.Controls.Add(this.label6);
             this.panel4.Controls.Add(this.label5);
             this.panel4.Controls.Add(this.label4);
-            this.panel4.Location = new System.Drawing.Point(12, 308);
+            this.panel4.Location = new System.Drawing.Point(10, 320);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(955, 57);
             this.panel4.TabIndex = 4;
@@ -379,6 +403,8 @@
         private Label lblChange;
         private Label label11;
         private Button btnSplitPayment;
+        private Label lblTIP;
+        private Label label13;
     }
 }
 

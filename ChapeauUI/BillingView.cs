@@ -193,6 +193,8 @@ namespace ChapeauUI
             {
                 txtBoxTIP.Text = lblChange.Text;
 
+                lblTIP.Text = lblChange.Text;
+
                 lblChange.Text = string.Empty;
 
                 txtBoxCash.Text = string.Empty;
@@ -211,5 +213,6 @@ namespace ChapeauUI
                 MessageBox.Show("Thank you for your feedback!", "Feedback Submitted", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
+
     }
 }
