@@ -172,10 +172,17 @@ namespace ChapeauUI
                 if (decimal.TryParse(txtBoxCash.Text, out cashAmount))
                 {
                     // Calculate the change
-                    decimal change = totalPrice - cashAmount * -1;
+                    decimal change = cashAmount - totalPrice;
 
                     // Update the lblChange label with the calculated change
-                    lblChange.Text = change.ToString("c2");
+                    if (change > 0)
+                    {
+                        lblChange.Text = change.ToString("c2");
+                    }
+                    else
+                    {
+                        lblChange.Text = ""; // Clear the label if the change is not positive
+                    }
                 }
             }
         }
