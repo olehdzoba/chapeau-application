@@ -21,7 +21,7 @@ namespace ChapeauUI
         public TableService tableService = new TableService();
         private Table selectedTable;
         private ApplicationState global;
-        private List<Order> tableOrders = new List<Order>();
+        private Order tableOrders = new ();
         public TableViewMenu(ChapeauLayout layout)
         {
             InitializeComponent();
@@ -36,20 +36,21 @@ namespace ChapeauUI
             TableOrderView.Items.Clear();
             TableNumberLbl.Text = $"Table №{global.CurrentTable.TableNumber.ToString()}";
             EmployeeNameLbl.Text = global.EmployeeAccount.FullName;
-            tableOrders = OrderService.GetOpenOrdersForTable(global.CurrentTable);
+            tableOrders = OrderService.GetOpenOrdersForSelectedTable(global.CurrentTable);
 
             //List<OrderItem> orderItems = new List<OrderItem>();
             //orderItems = OrderService.GetAllOrderItemsOfTable(selectedTable);
-            foreach (Order order in tableOrders)
+            foreach (OrderItem orderItem in tableOrders.OrderItems)
             {
                 ListViewItem li = new ListViewItem(new string[]
                 {
-                    order.PlacementTime.ToString(),
-                    order.OrderItems.Count.ToString(),
-                    order.OrderItems.ToString()
+                    orderItem.PlacementTime.ToString(),
+                    orderItem.MenuItem.ToString(),
+                    orderItem.Status.ToString(),
+                    orderItem.Count.ToString()
                 });
 
-                li.Tag = order;
+                li.Tag = orderItem;
                 TableOrderView.Items.Add(li);
             }
         }
