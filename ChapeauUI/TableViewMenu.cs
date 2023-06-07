@@ -38,14 +38,15 @@ namespace ChapeauUI
             EmployeeNameLbl.Text = global.EmployeeAccount.FullName;
             tableOrders = OrderService.GetOpenOrdersForTable(global.CurrentTable);
 
-
+            //List<OrderItem> orderItems = new List<OrderItem>();
+            //orderItems = OrderService.GetAllOrderItemsOfTable(selectedTable);
             foreach (Order order in tableOrders)
             {
                 ListViewItem li = new ListViewItem(new string[]
                 {
                     order.PlacementTime.ToString(),
-                    order.OrderItems.ToString(),
-                    order.Number.ToString()
+                    order.OrderItems.Count.ToString(),
+                    order.OrderItems.ToString()
                 });
 
                 li.Tag = order;

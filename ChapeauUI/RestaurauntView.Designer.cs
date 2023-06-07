@@ -134,6 +134,7 @@
             Checkoutbtn.TabIndex = 21;
             Checkoutbtn.Text = "Checkout";
             Checkoutbtn.UseVisualStyleBackColor = true;
+            Checkoutbtn.Click += Checkoutbtn_Click;
             // 
             // Statusbtn
             // 

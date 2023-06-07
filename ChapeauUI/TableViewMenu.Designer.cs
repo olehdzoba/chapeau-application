@@ -56,6 +56,22 @@
             TableOrderView.TabIndex = 1;
             TableOrderView.UseCompatibleStateImageBehavior = false;
             // 
+            // OrderPreparationTime
+            // 
+            OrderPreparationTime.Width = 150;
+            // 
+            // OrderItemName
+            // 
+            OrderItemName.Width = 150;
+            // 
+            // OrderItemStatus
+            // 
+            OrderItemStatus.Width = 150;
+            // 
+            // OrderItemAmount
+            // 
+            OrderItemAmount.Width = 150;
+            // 
             // EmployeeNameLbl
             // 
             EmployeeNameLbl.AutoSize = true;
