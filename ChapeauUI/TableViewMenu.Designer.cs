@@ -35,6 +35,7 @@
             columnHeader3 = new ColumnHeader();
             columnHeader4 = new ColumnHeader();
             columnHeader1 = new ColumnHeader();
+            Markbtn = new Button();
             SuspendLayout();
             // 
             // TableNumberLbl
@@ -62,7 +63,7 @@
             // listView1
             // 
             listView1.Columns.AddRange(new ColumnHeader[] { columnHeader2, columnHeader3, columnHeader4, columnHeader1 });
-            listView1.Location = new Point(98, 228);
+            listView1.Location = new Point(98, 153);
             listView1.Margin = new Padding(6);
             listView1.Name = "listView1";
             listView1.Size = new Size(1561, 808);
@@ -94,10 +95,23 @@
             columnHeader1.Text = "Waiting Time";
             columnHeader1.Width = 155;
             // 
+            // Markbtn
+            // 
+            Markbtn.BackColor = Color.Lime;
+            Markbtn.Font = new Font("Segoe UI", 13.875F, FontStyle.Regular, GraphicsUnit.Point);
+            Markbtn.Location = new Point(699, 992);
+            Markbtn.Name = "Markbtn";
+            Markbtn.Size = new Size(457, 120);
+            Markbtn.TabIndex = 4;
+            Markbtn.Text = "Mark as served";
+            Markbtn.UseVisualStyleBackColor = false;
+            Markbtn.Click += Markbtn_Click;
+            // 
             // TableViewMenu
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(Markbtn);
             Controls.Add(listView1);
             Controls.Add(EmployeeNameLbl);
             Controls.Add(TableNumberLbl);
@@ -118,5 +132,6 @@
         private ColumnHeader columnHeader3;
         private ColumnHeader columnHeader4;
         private ColumnHeader columnHeader1;
+        private Button Markbtn;
     }
 }

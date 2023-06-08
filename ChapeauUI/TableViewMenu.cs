@@ -48,8 +48,8 @@ namespace ChapeauUI
             listView1.Items.Clear();
 
             List<Order> tableOrders = new List<Order>();
-            List<OrderItem> orderItems = new List<OrderItem>();
-            List<OrderItem> optimizedItems = new List<OrderItem>();
+            //List<OrderItem> orderItems = new List<OrderItem>();
+            //List<OrderItem> optimizedItems = new List<OrderItem>();
             tableOrders = OrderService.GetOpenOrdersForTable(global.CurrentTable);
 
             foreach (Order order in tableOrders)
@@ -71,6 +71,26 @@ namespace ChapeauUI
                 }
             }
 
+        }
+
+        private void Markbtn_Click(object sender, EventArgs e)
+        {
+            List<Order> tableOrders = new List<Order>();
+            tableOrders = OrderService.GetOpenOrdersForTable(global.CurrentTable);
+
+            foreach (Order order in tableOrders)
+            {
+                foreach (OrderItem Item in order.OrderItems)
+                {
+                    if(Item.Status == OrderItemStatus.Ready)
+                    {
+                        OrderService.MarkAsServed(Item);
+                    }
+                }
+            }
+
+            RenderOrderItemsList();
+            
         }
     }
 }
