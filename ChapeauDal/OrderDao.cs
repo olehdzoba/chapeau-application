@@ -80,59 +80,27 @@ namespace ChapeauDAL
             return (int)ExecuteSelectQuery(query).Rows[0][0];
         }
 
-        public List<Order> GetOpenOrdersForSelectedTable(Table selectedTable)
+        public Order GetOpenOrdersForSelectedTable(Table selectedTable)
         {
-            throw new NotImplementedException();
+           
+            string query = @"
+            SELECT MIN(O.PlacementTime) as [Waiting_Time], M.Name, SUM(OI.Count) as [Count], OI.Status
+            FROM ORDERS AS O
+            INNER JOIN ORDER_ITEMS AS OI ON O.OrderId = OI.OrderId
+            INNER JOIN MENU_ITEMS AS M ON OI.ItemId = M.ItemId
+            WHERE O.TableId = @SelectedTableID AND O.BillId IS NULL
+			GROUP BY M.Name, OI.Status, OI.Count";
 
-            // in service layer
+            DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter[]
+            {
+                new SqlParameter("@SelectedTableId", selectedTable.TableId)
+            });
 
-            // list of order items (OrderItem)
-            // pizza x 2 (Order: PlacementTime = 12:45; OrderItem: Count = 2, MenuItem = Pizza)
-            // pizza x 1 (Order: PlacementTime = 12:55; OrderItem: Count = 1, MenuItem = Pizza)
+            List<OrderItem> orderItems = ReadSelectedTable(dataTable);
+            Order order = new Order();
+            order.OrderItems = orderItems;  
 
-
-            // => pizza x 3 (Order: PlacementTime = ?; OrderItem: Count = 3, MenuItem = Pizza)
-
-            // ---------------------------------------------------
-
-            // 1) iterate over all order items from all order for the selected table
-            // 1) foreach (Order in Orders)
-            // foreach (OrderItem in Order.OrderItems)
-            // ...
-
-            // 1) [ all order items from all orders ] (List<OrderItem>) ({1, 2, 3}).Concat({1, 2, 3}) -> {1,2,3,1,2,3}
-
-            // 2) [ reducted order item ] - create empty list for items with optimized count
-            // 2) take order item from that list 1
-            // 2) if order item (orderItem.MenuItem.ItemId) exists in list 2
-            // then you add this item count to item count of existing item in the list 2
-            // 2) if does not exist
-            // then just add it to the list 2
-
-            // 3) return this optimzed list 2
-
-
-            // in design ui take this list 2 and display in ListView (waiting time
-
-
-
-            //string query = @"
-            //SELECT O.PlacementTime, M.Name, OI.Count, OI.Status
-            //FROM ORDERS AS O
-            //INNER JOIN ORDER_ITEMS AS OI ON O.OrderId = OI.OrderId
-            //INNER JOIN MENU_ITEMS AS M ON OI.ItemId = M.ItemId
-            //WHERE O.TableId = @TableId AND O.BillId IS NULL";
-
-            //DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter("TableId", selectedTable.TableId));
-
-            //List<Order> orders = ReadTables(dataTable);
-
-            //foreach(Order order in orders)
-            //{
-            //    order.OrderItems = orderItemDao.GetOrderItems(order);
-            //}
-
-            //return orders;
+            return order;
         }
 
         public void SaveOrder(Order order)
@@ -174,6 +142,26 @@ namespace ChapeauDAL
             }
 
             return orders;
+        }
+        
+        private List<OrderItem> ReadSelectedTable(DataTable dataTable)
+        {
+            List<OrderItem> orderItems = new List<OrderItem>();
+
+            foreach (DataRow row in dataTable.Rows)
+            {
+                OrderItem orderItem = new OrderItem()
+                {
+                    PlacementTime = (DateTime)row["Waiting_Time"],
+                    Status = (OrderItemStatus)Enum.Parse(typeof(OrderItemStatus), (string)row["Status"]),
+                    Count = (int)row["Count"],
+                    MenuItem = new MenuItem() {Name = (string)row["Name"]}
+                };
+
+                orderItems.Add(orderItem);
+            }
+
+            return orderItems;
         }
 
     }

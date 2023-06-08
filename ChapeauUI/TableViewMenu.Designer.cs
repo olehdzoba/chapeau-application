@@ -29,12 +29,12 @@
         private void InitializeComponent()
         {
             TableNumberLbl = new Label();
-            TableOrderView = new ListView();
-            OrderPreparationTime = new ColumnHeader();
-            OrderItemName = new ColumnHeader();
-            OrderItemStatus = new ColumnHeader();
-            OrderItemAmount = new ColumnHeader();
             EmployeeNameLbl = new Label();
+            listView1 = new ListView();
+            columnHeader1 = new ColumnHeader();
+            columnHeader2 = new ColumnHeader();
+            columnHeader3 = new ColumnHeader();
+            columnHeader4 = new ColumnHeader();
             SuspendLayout();
             // 
             // TableNumberLbl
@@ -47,15 +47,6 @@
             TableNumberLbl.TabIndex = 0;
             TableNumberLbl.Text = "Table_Number";
             // 
-            // TableOrderView
-            // 
-            TableOrderView.Columns.AddRange(new ColumnHeader[] { OrderPreparationTime, OrderItemName, OrderItemStatus, OrderItemAmount });
-            TableOrderView.Location = new Point(61, 100);
-            TableOrderView.Name = "TableOrderView";
-            TableOrderView.Size = new Size(796, 356);
-            TableOrderView.TabIndex = 1;
-            TableOrderView.UseCompatibleStateImageBehavior = false;
-            // 
             // EmployeeNameLbl
             // 
             EmployeeNameLbl.AutoSize = true;
@@ -66,12 +57,41 @@
             EmployeeNameLbl.TabIndex = 2;
             EmployeeNameLbl.Text = "EmployeeName";
             // 
+            // listView1
+            // 
+            listView1.Columns.AddRange(new ColumnHeader[] { columnHeader2, columnHeader3, columnHeader4, columnHeader1 });
+            listView1.Location = new Point(151, 114);
+            listView1.Name = "listView1";
+            listView1.Size = new Size(607, 374);
+            listView1.TabIndex = 3;
+            listView1.UseCompatibleStateImageBehavior = false;
+            // 
+            // columnHeader1
+            // 
+            columnHeader1.DisplayIndex = 0;
+            columnHeader1.Text = "Waiting Time";
+            // 
+            // columnHeader2
+            // 
+            columnHeader2.DisplayIndex = 1;
+            columnHeader2.Text = "Name";
+            // 
+            // columnHeader3
+            // 
+            columnHeader3.DisplayIndex = 2;
+            columnHeader3.Text = "Status";
+            // 
+            // columnHeader4
+            // 
+            columnHeader4.DisplayIndex = 3;
+            columnHeader4.Text = "Amount";
+            // 
             // TableViewMenu
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(listView1);
             Controls.Add(EmployeeNameLbl);
-            Controls.Add(TableOrderView);
             Controls.Add(TableNumberLbl);
             Name = "TableViewMenu";
             Size = new Size(954, 590);
@@ -83,11 +103,11 @@
         #endregion
 
         private Label TableNumberLbl;
-        private ListView TableOrderView;
-        private ColumnHeader OrderPreparationTime;
-        private ColumnHeader OrderItemName;
-        private ColumnHeader OrderItemStatus;
-        private ColumnHeader OrderItemAmount;
         private Label EmployeeNameLbl;
+        private ListView listView1;
+        private ColumnHeader columnHeader2;
+        private ColumnHeader columnHeader3;
+        private ColumnHeader columnHeader4;
+        private ColumnHeader columnHeader1;
     }
 }
