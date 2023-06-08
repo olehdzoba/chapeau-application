@@ -35,16 +35,21 @@ namespace ChapeauUI
 
         private void TableViewMenu_Load(object sender, EventArgs e)
         {
-            //listView1.Items.Clear();
-            TableNumberLbl.Text = $"Table №{global.CurrentTable.TableNumber.ToString()}";
-            EmployeeNameLbl.Text = global.EmployeeAccount.FullName;
-
+            timer1.Start();
+            timer1.Interval = 1000;
+            timer1.Tick += Refreshing;
             RenderOrderItemsList();
         }
 
-
-        private void RenderOrderItemsList()
+        public void Refreshing(object sender, EventArgs e)
         {
+            Refresh();
+        }
+
+        public void RenderOrderItemsList()
+        {
+            TableNumberLbl.Text = $"Table №{global.CurrentTable.TableNumber.ToString()}";
+            EmployeeNameLbl.Text = global.EmployeeAccount.FullName;
             listView1.Items.Clear();
 
             List<Order> tableOrders = new List<Order>();
@@ -82,15 +87,13 @@ namespace ChapeauUI
             {
                 foreach (OrderItem Item in order.OrderItems)
                 {
-                    if(Item.Status == OrderItemStatus.Ready)
+                    if (Item.Status == OrderItemStatus.Ready)
                     {
                         OrderService.MarkAsServed(Item);
                     }
                 }
             }
-
             RenderOrderItemsList();
-            
         }
     }
 }

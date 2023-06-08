@@ -19,6 +19,7 @@ namespace ChapeauUI
         public TableService tableService = new TableService();
         private Table selectedTable;
         public List<TableUserControl> Tables = new List<TableUserControl>();
+        private TableViewMenu menu;
         public RestaurauntView(ChapeauLayout layout)
         {
             this.layout = layout;
@@ -76,6 +77,7 @@ namespace ChapeauUI
         {
             selectedTable = table;
             global.CurrentTable = selectedTable;
+            
         }
 
         public void DeselectAllTables()
@@ -114,7 +116,6 @@ namespace ChapeauUI
                 return;
             }
             layout.ShowView(layout.GetTableStaus());
-            
         }
 
         private void Checkoutbtn_Click(object sender, EventArgs e)
