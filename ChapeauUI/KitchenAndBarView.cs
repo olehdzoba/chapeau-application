@@ -17,6 +17,7 @@ namespace ChapeauUI
 {
     public partial class KitchenAndBarView : UserControl
     {
+        private ApplicationState global;
         private ChapeauLayout layout;
         private List<Order> orders; // Store all fetched orders here
 
@@ -24,12 +25,26 @@ namespace ChapeauUI
 
         public KitchenAndBarView(ChapeauLayout layout) // layout.employee.employeerole == chef, show kitchen, if employee.employeerole == barman, show  bar view
         {
-            this.layout = layout;
             InitializeComponent();
+            this.layout = layout;
+
+            global = ApplicationState.GetInstance();
+            this.global = global;
+
+            //Mocking, remove later.
+            global.EmployeeAccount = new Employee()
+            {
+                FirstName = "Pierre",
+                LastName = "Dubois",
+                ID = 332 // should be employee number
+            };
 
             timerClock.Interval = 1000; //means one second
             timerClock.Tick += TimerClock_Tick;
             timerClock.Start();
+            lblEmployeeName.Text = global.EmployeeAccount.FullName;
+            lblEmployeeId.Text = "Employee ID:" + global.EmployeeAccount.ID.ToString();
+
             FetchRunningOrders();
             LoadOrders();
         }

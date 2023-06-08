@@ -50,7 +50,7 @@
             pnlKitchen.Location = new Point(4, 87);
             pnlKitchen.Margin = new Padding(6, 4, 6, 4);
             pnlKitchen.Name = "pnlKitchen";
-            pnlKitchen.Size = new Size(1813, 1001);
+            pnlKitchen.Size = new Size(1813, 1014);
             pnlKitchen.TabIndex = 0;
             // 
             // flowLayoutOrders
@@ -58,8 +58,9 @@
             flowLayoutOrders.AutoScroll = true;
             flowLayoutOrders.Location = new Point(2, 7);
             flowLayoutOrders.Name = "flowLayoutOrders";
-            flowLayoutOrders.Size = new Size(1808, 988);
+            flowLayoutOrders.Size = new Size(1808, 999);
             flowLayoutOrders.TabIndex = 0;
+            flowLayoutOrders.WrapContents = false;
             // 
             // lblKitchenView
             // 
