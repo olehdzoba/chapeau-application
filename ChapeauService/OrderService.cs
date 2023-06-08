@@ -38,5 +38,10 @@ namespace ChapeauService
             orderDao.SaveOrder(order);
             orderItemDao.DecreaseItemsFromStock(order.OrderItems);
         }
+
+        public static void MarkAsServed(OrderItem item)
+        {
+            orderItemDao.MarkAsServed(item);
+        }
     }
 }
