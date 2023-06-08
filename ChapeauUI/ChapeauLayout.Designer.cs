@@ -45,7 +45,8 @@
             menuStrip1.Items.AddRange(new ToolStripItem[] { logInToolStripMenuItem, seatingGuestsToolStripMenuItem, takingOrdersToolStripMenuItem, kitchenViewToolStripMenuItem, barViewToolStripMenuItem, payingTheBillToolStripMenuItem, logOutToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(1115, 28);
+            menuStrip1.Padding = new Padding(6, 3, 0, 3);
+            menuStrip1.Size = new Size(1115, 30);
             menuStrip1.TabIndex = 0;
             menuStrip1.Text = "menuStrip1";
             // 
@@ -103,8 +104,10 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1115, 720);
             Controls.Add(menuStrip1);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             MainMenuStrip = menuStrip1;
-            Margin = new Padding(3, 2, 3, 2);
+            MaximizeBox = false;
+            MinimizeBox = false;
             Name = "ChapeauLayout";
             Text = "Chapeau Ordering System";
             menuStrip1.ResumeLayout(false);
