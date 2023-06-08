@@ -71,5 +71,17 @@ namespace ChapeauDAL
                 });
             }
         }
+
+        public void UpdateOrderItemStatus(OrderItem orderItem)
+        {
+            string query = @"UPDATE Order_Items SET Status = @Status WHERE OrderItemId = @OrderItemId";
+
+            ExecuteEditQuery(query, new SqlParameter[]
+            {
+        new SqlParameter("@Status", orderItem.Status.ToString()),
+        new SqlParameter("@OrderItemId", orderItem.OrderItemId)
+            });
+        }
+
     }
 }

@@ -14,9 +14,21 @@ namespace ChapeauDAL
     {
         private OrderItemDao orderItemDao = new OrderItemDao();
 
-        public List<Order> GetTodayOrders()
+        public List<Order> GetTodayOrders() // add boolean parameter, if you want running orders or completed orders, and return me list depending on that.
         {
-            string query = "SELECT * FROM Orders WHERE CAST(PlacementTime AS DATE) = CAST(GETDATE() AS DATE) ORDER BY PlacementTime ASC";
+            string query = @"
+        SELECT 
+            o.OrderId, o.OrderNumber, o.PlacementTime, o.EmployeeNumber, o.TableId, o.BillId,
+            oi.OrderItemId, oi.Status, oi.Count, oi.Comment, oi.ItemId,
+            mi.ItemId, mi.Name, mi.ShortName, mi.StockQuantity, mi.Type, mi.Price, mi.Vat, mi.CategoryCode
+        FROM
+            Orders o
+            JOIN Order_Items oi ON o.OrderId = oi.OrderId
+            JOIN Menu_Items mi ON oi.ItemId = mi.ItemId
+        WHERE
+            CONVERT(DATE, o.PlacementTime AT TIME ZONE 'Central European Standard Time') = CONVERT(DATE, SYSDATETIMEOFFSET() AT TIME ZONE 'Central European Standard Time')
+        ORDER BY
+            o.OrderId, oi.OrderItemId";
 
             DataTable dataTable = ExecuteSelectQuery(query);
 
@@ -24,32 +36,6 @@ namespace ChapeauDAL
 
             return orders;
 
-        }
-
-        public Order GetOneOrder(int orderId)
-        {
-            string query = @"SELECT OrderId, OrderNumber, PlacementTime, EmployeeNumber, TableId, BillId 
-                                FROM ORDERS
-                                WHERE OrderId = @OrderId";
-
-            DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter("@OrderId", orderId));
-            if (dataTable.Rows.Count == 0) return null;
-
-            DataRow row = dataTable.Rows[0];
-
-            Order order = new Order()
-            {
-                Id = (int)row["OrderId"],
-                Number = (int)row["OrderNumber"],
-                PlacementTime = (DateTime)row["PlacementTime"],
-                EmployeeNumber = (int)row["EmployeeNumber"],
-                TableId = (int)row["TableId"],
-                BillId = DBNull.Value.Equals(row["BillId"]) ? null : (int)row["BillId"]
-            };
-
-            order.OrderItems = orderItemDao.GetOrderItems(order);
-
-            return order;
         }
 
         public int GetLastOrderNumber()
@@ -83,20 +69,102 @@ namespace ChapeauDAL
 
             foreach (DataRow row in dataTable.Rows)
             {
-                Order order = new Order()
+                int orderId = (int)row["OrderId"];
+
+                Order order = orders.FirstOrDefault(o => o.Id == orderId);
+
+                if (order == null)
                 {
-                    Id = (int)row["OrderId"],
-                    Number = (int)row["OrderNumber"],
-                    PlacementTime = (DateTime)row["PlacementTime"],
-                    EmployeeNumber = (int)row["EmployeeNumber"],
-                    TableId = (int)row["TableId"],
-                    BillId = DBNull.Value.Equals(row["BillId"]) ? null : (int)row["BillId"]
+                    order = new Order()
+                    {
+                        Id = orderId,
+                        Number = (int)row["OrderNumber"],
+                        PlacementTime = (DateTime)row["PlacementTime"],
+                        EmployeeNumber = (int)row["EmployeeNumber"],
+                        TableId = (int)row["TableId"],
+                        BillId = DBNull.Value.Equals(row["BillId"]) ? null : (int)row["BillId"],
+                        OrderItems = new List<OrderItem>()
+                    };
+
+                    orders.Add(order);
+                }
+
+                OrderItem orderItem = new OrderItem()
+                {
+                    OrderItemId = (int)row["OrderItemId"],
+                    OrderId = orderId,
+                    Status = (OrderItemStatus)Enum.Parse(typeof(OrderItemStatus), row["Status"].ToString()),
+                    Count = (int)row["Count"],
+                    Comment = row["Comment"].ToString(),
+                    MenuItem = new MenuItem()
+                    {
+                        ItemId = (int)row["ItemId"],
+                        Name = row["Name"].ToString(),
+                        ShortName = row["ShortName"].ToString(),
+                        StockQuantity = (int)row["StockQuantity"],
+                        Type = (MenuItemType)Enum.Parse(typeof(MenuItemType), row["Type"].ToString()),
+                        Price = (decimal)row["Price"],
+                        Vat = (double)row["Vat"],
+                    }
                 };
 
-                orders.Add(order);
+                order.OrderItems.Add(orderItem);
             }
 
             return orders;
+        }
+
+        public List<Order> GetRunningOrders()
+        {
+            string query = @"
+        SELECT 
+            o.OrderId, o.OrderNumber, o.PlacementTime, o.EmployeeNumber, o.TableId, o.BillId,
+            oi.OrderItemId, oi.Status, oi.Count, oi.Comment, oi.ItemId,
+            mi.ItemId, mi.Name, mi.ShortName, mi.StockQuantity, mi.Type, mi.Price, mi.Vat, mi.CategoryCode
+        FROM
+            Orders o
+            JOIN Order_Items oi ON o.OrderId = oi.OrderId
+            JOIN Menu_Items mi ON oi.ItemId = mi.ItemId
+        WHERE
+            oi.Status = @Status1 OR oi.Status = @Status2";
+
+            // Parameters for the query
+            SqlParameter[] parameters = new SqlParameter[]
+            {
+        new SqlParameter("@Status1", OrderItemStatus.Opened.ToString()),
+        new SqlParameter("@Status2", OrderItemStatus.Preparing.ToString())
+            };
+
+            DataTable dataTable = ExecuteSelectQuery(query, parameters);
+            List<Order> runningOrders = ReadTables(dataTable);
+            return runningOrders;
+        }
+
+
+        public List<Order> GetCompletedOrders()
+        {
+            string query = @"
+        SELECT 
+            o.OrderId, o.OrderNumber, o.PlacementTime, o.EmployeeNumber, o.TableId, o.BillId,
+            oi.OrderItemId, oi.Status, oi.Count, oi.Comment, oi.ItemId,
+            mi.ItemId, mi.Name, mi.ShortName, mi.StockQuantity, mi.Type, mi.Price, mi.Vat, mi.CategoryCode
+        FROM
+            Orders o
+            JOIN Order_Items oi ON o.OrderId = oi.OrderId
+            JOIN Menu_Items mi ON oi.ItemId = mi.ItemId
+        WHERE
+            oi.Status = @Status1 OR oi.Status = @Status2";
+
+            // Parameters for the query
+            SqlParameter[] parameters = new SqlParameter[]
+            {
+        new SqlParameter("@Status1", OrderItemStatus.Ready.ToString()),
+        new SqlParameter("@Status2", OrderItemStatus.Served.ToString())
+            };
+
+            DataTable dataTable = ExecuteSelectQuery(query, parameters);
+            List<Order> completedOrders = ReadTables(dataTable);
+            return completedOrders;
         }
     }
 }

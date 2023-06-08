@@ -1,4 +1,6 @@
-﻿using ChapeauModel;
+﻿using ChapeauDAL;
+using ChapeauModel;
+using ChapeauModel.Enumerations;
 using ChapeauService;
 using System;
 using System.Collections.Generic;
@@ -13,52 +15,70 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace ChapeauUI
 {
-    // do if else to show food if kitchenview, show drinks if barview
-    //change the name to KitchenBarView
-
     public partial class KitchenAndBarView : UserControl
     {
         private ChapeauLayout layout;
+        private List<Order> orders; // Store all fetched orders here
 
-        public KitchenAndBarView(ChapeauLayout layout)
+        public ViewMode currentViewMode { get; set; }
+
+        public KitchenAndBarView(ChapeauLayout layout) // layout.employee.employeerole == chef, show kitchen, if employee.employeerole == barman, show  bar view
         {
             this.layout = layout;
             InitializeComponent();
 
-            // Configure the timer
-            timerClock.Interval = 1000; // 1 second
+            timerClock.Interval = 1000; //means one second
             timerClock.Tick += TimerClock_Tick;
-
-            // Start the timer
             timerClock.Start();
-
+            FetchOrders();
             LoadOrders();
-            //printEmployeeInfo
-
         }
 
         public void LoadOrders()
         {
             kitchenTableLayout.Controls.Clear();
-            List<Order> orders = OrderService.GetTodayOrders();
 
-            for (int i = 0; i < Math.Min(orders.Count, 5); i++)
+            foreach (Order order in orders)
             {
-                Order order = orders[i];
-                KitchenOrderControl kitchenOrder = new KitchenOrderControl(order);
-                kitchenTableLayout.Controls.Add(kitchenOrder, i, 0);
-
+                KitchenOrderControl kitchenOrder = new KitchenOrderControl(order, currentViewMode);
+                kitchenTableLayout.Controls.Add(kitchenOrder);
             }
         }
 
         private void TimerClock_Tick(object sender, EventArgs e)
         {
-            // Update the label with the current time
             lblSystemClock.Text = DateTime.Now.ToString("HH:mm:ss");
-            DateTime currentDate = DateTime.Now;
-            lblsystemDate.Text = currentDate.ToString("yyyy-MM-dd");
+            lblsystemDate.Text = DateTime.Now.ToString("yyyy-MM-dd");
         }
 
-        //public void printEmployeeInfo (Employee employee)
+        private void FetchOrders()
+        {
+            orders = OrderService.GetTodayOrders();
+        }
+
+        private void FetchRunningOrders()
+        {
+            orders = OrderService.GetRunningOrders();
+        }
+
+        private void FetchCompletedOrders()
+        {
+            orders = OrderService.GetCompletedOrders();
+        }
+
+        private void btnRunningOrders_Click(object sender, EventArgs e)
+        {
+            FetchRunningOrders();
+            LoadOrders();
+        }
+
+        private void btnCompletedOrders_Click(object sender, EventArgs e)
+        {
+            FetchCompletedOrders();
+            LoadOrders();
+        }
+
+
     }
+
 }
