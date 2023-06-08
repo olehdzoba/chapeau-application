@@ -13,7 +13,7 @@ namespace ChapeauUI
 {
     public partial class MenuCategoryButtonControl : UserControl
     {
-        const int CategoryButtonPadding = 10;
+        const int ButtonMargin = 5;
 
         private OrderView orderView;
         private MenuCardType menuCard;
@@ -34,14 +34,14 @@ namespace ChapeauUI
             this.menuCard = menuCard;
             this.menuCategory = menuCategory;
 
-            int totalButtonsPadding = (categoriesCount - 1) * CategoryButtonPadding;
-            int categoryButtonWidth = (parentWidth - totalButtonsPadding) / categoriesCount;
-            int padding = isLast ? 0 : CategoryButtonPadding;
+            int totalButtonsMargin = (categoriesCount - 1) * ButtonMargin;
+            int categoryButtonWidth = (parentWidth - totalButtonsMargin) / categoriesCount;
+            int padding = isLast ? 0 : ButtonMargin;
 
             btnCategory.Text = menuCategory.ToDisplayString();
             btnCategory.Width = categoryButtonWidth - 2;
             btnCategory.Height = parentHeight - 2;
-            btnCategory.Padding = new Padding(0, 0, padding, 0);
+            btnCategory.Margin = new Padding(0, 0, padding, 0);
         }
 
         private void btnCategory_Click(object sender, EventArgs e)
