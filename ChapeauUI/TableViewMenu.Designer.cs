@@ -31,19 +31,20 @@
             TableNumberLbl = new Label();
             EmployeeNameLbl = new Label();
             listView1 = new ListView();
-            columnHeader1 = new ColumnHeader();
             columnHeader2 = new ColumnHeader();
             columnHeader3 = new ColumnHeader();
             columnHeader4 = new ColumnHeader();
+            columnHeader1 = new ColumnHeader();
             SuspendLayout();
             // 
             // TableNumberLbl
             // 
             TableNumberLbl.AutoSize = true;
             TableNumberLbl.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point);
-            TableNumberLbl.Location = new Point(361, 29);
+            TableNumberLbl.Location = new Point(670, 62);
+            TableNumberLbl.Margin = new Padding(6, 0, 6, 0);
             TableNumberLbl.Name = "TableNumberLbl";
-            TableNumberLbl.Size = new Size(146, 30);
+            TableNumberLbl.Size = new Size(290, 57);
             TableNumberLbl.TabIndex = 0;
             TableNumberLbl.Text = "Table_Number";
             // 
@@ -51,50 +52,58 @@
             // 
             EmployeeNameLbl.AutoSize = true;
             EmployeeNameLbl.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point);
-            EmployeeNameLbl.Location = new Point(740, 16);
+            EmployeeNameLbl.Location = new Point(1374, 34);
+            EmployeeNameLbl.Margin = new Padding(6, 0, 6, 0);
             EmployeeNameLbl.Name = "EmployeeNameLbl";
-            EmployeeNameLbl.Size = new Size(144, 25);
+            EmployeeNameLbl.Size = new Size(285, 51);
             EmployeeNameLbl.TabIndex = 2;
             EmployeeNameLbl.Text = "EmployeeName";
             // 
             // listView1
             // 
             listView1.Columns.AddRange(new ColumnHeader[] { columnHeader2, columnHeader3, columnHeader4, columnHeader1 });
-            listView1.Location = new Point(151, 114);
+            listView1.Location = new Point(98, 228);
+            listView1.Margin = new Padding(6);
             listView1.Name = "listView1";
-            listView1.Size = new Size(607, 374);
+            listView1.Size = new Size(1561, 808);
             listView1.TabIndex = 3;
             listView1.UseCompatibleStateImageBehavior = false;
-            // 
-            // columnHeader1
-            // 
-            columnHeader1.DisplayIndex = 0;
-            columnHeader1.Text = "Waiting Time";
+            listView1.View = View.Details;
             // 
             // columnHeader2
             // 
             columnHeader2.DisplayIndex = 1;
             columnHeader2.Text = "Name";
+            columnHeader2.Width = 500;
             // 
             // columnHeader3
             // 
             columnHeader3.DisplayIndex = 2;
             columnHeader3.Text = "Status";
+            columnHeader3.Width = 150;
             // 
             // columnHeader4
             // 
             columnHeader4.DisplayIndex = 3;
             columnHeader4.Text = "Amount";
+            columnHeader4.Width = 130;
+            // 
+            // columnHeader1
+            // 
+            columnHeader1.DisplayIndex = 0;
+            columnHeader1.Text = "Waiting Time";
+            columnHeader1.Width = 200;
             // 
             // TableViewMenu
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(listView1);
             Controls.Add(EmployeeNameLbl);
             Controls.Add(TableNumberLbl);
+            Margin = new Padding(6);
             Name = "TableViewMenu";
-            Size = new Size(954, 590);
+            Size = new Size(1772, 1259);
             Load += TableViewMenu_Load;
             ResumeLayout(false);
             PerformLayout();

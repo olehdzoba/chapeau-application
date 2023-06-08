@@ -23,7 +23,7 @@ namespace ChapeauUI
         public TableService tableService = new TableService();
         private Table selectedTable;
         private ApplicationState global;
-        private Order tableOrders = new();
+
         public TableViewMenu(ChapeauLayout layout)
         {
             InitializeComponent();
@@ -42,36 +42,32 @@ namespace ChapeauUI
             RenderOrderItemsList();
         }
 
-        //orderItem.PlacementTime.ToString(),
-        //            orderItem.MenuItem.ToString(),
-        //            orderItem.Status.ToString(),
-        //            orderItem.Count.ToString()
 
         private void RenderOrderItemsList()
         {
             listView1.Items.Clear();
-            tableOrders = OrderService.GetOpenOrdersForSelectedTable(global.CurrentTable);
 
-            foreach (OrderItem orderItem in tableOrders.OrderItems)
+            List<Order> tableOrders = new List<Order>();
+            tableOrders = OrderService.GetOpenOrdersForTable(global.CurrentTable);
+            foreach (Order order in tableOrders)
             {
+                TimeSpan waitingTime = DateTime.Now - order.PlacementTime;
 
-
-                //ListViewItem row = new ListViewItem();
-                //row.Text = orderItem.PlacementTime.ToString();
-                //row.SubItems.AddRange(new string[] { orderItem.MenuItem.ToString(), orderItem.Status.ToString(), orderItem.Count.ToString()});
-                //TableOrderView.Items.Add(row);
-
-                ListViewItem li = new ListViewItem(new string[]
+                foreach (OrderItem Item in order.OrderItems)
                 {
-                    orderItem.PlacementTime.ToString(),
-                    orderItem.MenuItem.ToString(),
-                    orderItem.Status.ToString(),
-                    orderItem.Count.ToString()
-                });
+                    ListViewItem li = new ListViewItem(new string[]
+                    {
+                        Item.MenuItem.Name,
+                        Item.Status.ToString(),
+                        Item.Count.ToString(),
+                        waitingTime.ToString("mm\\:ss")
+                    });
 
-                li.Tag = orderItem;
-                listView1.Items.Add(li);
+                    li.Tag = order;
+                    listView1.Items.Add(li);
+                }
             }
+
         }
     }
 }
