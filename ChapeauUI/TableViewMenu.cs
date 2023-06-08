@@ -48,7 +48,10 @@ namespace ChapeauUI
             listView1.Items.Clear();
 
             List<Order> tableOrders = new List<Order>();
+            List<OrderItem> orderItems = new List<OrderItem>();
+            List<OrderItem> optimizedItems = new List<OrderItem>();
             tableOrders = OrderService.GetOpenOrdersForTable(global.CurrentTable);
+
             foreach (Order order in tableOrders)
             {
                 TimeSpan waitingTime = DateTime.Now - order.PlacementTime;
