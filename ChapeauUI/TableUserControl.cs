@@ -17,8 +17,8 @@ namespace ChapeauUI
         private bool isSelected = false;
         public Table table;
         RestaurauntView restaurauntView;
-
-
+        TableViewMenu tableViewMenu;
+        private ChapeauLayout layout;
         public TableUserControl(Table table, RestaurauntView restaurauntView)
         {
             InitializeComponent();
@@ -27,10 +27,13 @@ namespace ChapeauUI
             Table_Number.Text = table.TableNumber.ToString();
 
             SetDefaultColor();
+           
         }
 
         private void TableUserControl_Click(object sender, EventArgs e)
         {
+            
+            
             isSelected = !isSelected;
             if (isSelected)
             {
