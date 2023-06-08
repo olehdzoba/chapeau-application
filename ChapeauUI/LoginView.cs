@@ -42,7 +42,7 @@ namespace ChapeauUI
             }
             if (employee.Position == "Chef")
             {
-                layout.ShowView(layout.GetKitchenView());
+                layout.ShowView(layout.GetKitchenAndBarView());
             }
             
         }

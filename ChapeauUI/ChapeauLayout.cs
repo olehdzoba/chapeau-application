@@ -1,5 +1,6 @@
 using ChapeauService;
 using ChapeauModel;
+using ChapeauModel.Enumerations;
 
 namespace ChapeauUI
 {
@@ -8,16 +9,14 @@ namespace ChapeauUI
         private OrderView orderView;
         private LoginView loginView;
         private RestaurauntView restaurantView;
-        private KitchenAndBarView kitchenView;
-        private KitchenAndBarView barView;
+        private KitchenAndBarView kitchenAndBarView;
 
         public ChapeauLayout()
         {
             orderView = new OrderView(this);
             loginView = new LoginView(this);
             restaurantView = new RestaurauntView(this);
-            kitchenView = new KitchenAndBarView(this);
-            barView = new KitchenAndBarView(this);
+            kitchenAndBarView = new KitchenAndBarView(this);
 
             InitializeComponent();
             InitializeViews();
@@ -33,9 +32,9 @@ namespace ChapeauUI
             return loginView;
         }
 
-        public KitchenAndBarView GetKitchenView()
+        public KitchenAndBarView GetKitchenAndBarView()
         {
-            return kitchenView;
+            return kitchenAndBarView;
         }
 
         public RestaurauntView GetRestaurauntView()
@@ -50,8 +49,7 @@ namespace ChapeauUI
                 orderView,
                 loginView,
                 restaurantView,
-                kitchenView,
-                barView
+                kitchenAndBarView
             };
 
             foreach (UserControl view in views)
@@ -90,16 +88,14 @@ namespace ChapeauUI
 
         private void kitchenViewToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            kitchenView.currentViewMode = ChapeauModel.Enumerations.ViewMode.Kitchen; // should be inside kitcvhenbarview, but since we have toolstrip for now, it must stay
-            kitchenView.lblKitchenView.Text = "Kitchen View"; // should be inside kitcvhenbarview, but since we have toolstrip for now, it must stay
-            ShowView(kitchenView);
+            kitchenAndBarView.SetViewMode(ViewMode.Kitchen);
+            ShowView(kitchenAndBarView);
         }
 
         private void barViewToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            barView.currentViewMode = ChapeauModel.Enumerations.ViewMode.Bar; // should be inside kitcvhenbarview, but since we have toolstrip for now, it must stay
-            barView.lblKitchenView.Text = "Bar View"; // should be inside kitcvhenbarview, but since we have toolstrip for now, it must stay
-            ShowView(barView);
+            kitchenAndBarView.SetViewMode(ViewMode.Bar);
+            ShowView(kitchenAndBarView);
         }
     }
 }

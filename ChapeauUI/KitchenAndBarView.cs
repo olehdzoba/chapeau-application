@@ -20,7 +20,7 @@ namespace ChapeauUI
         private ChapeauLayout layout;
         private List<Order> orders; // Store all fetched orders here
 
-        public ViewMode currentViewMode { get; set; }
+        private ViewMode currentViewMode { get; set; }
 
         public KitchenAndBarView(ChapeauLayout layout) // layout.employee.employeerole == chef, show kitchen, if employee.employeerole == barman, show  bar view
         {
@@ -31,6 +31,13 @@ namespace ChapeauUI
             timerClock.Tick += TimerClock_Tick;
             timerClock.Start();
             FetchRunningOrders();
+            LoadOrders();
+        }
+
+        public void SetViewMode(ViewMode viewMode) // Setter method
+        {
+            currentViewMode = viewMode;
+            lblKitchenView.Text = viewMode == ViewMode.Kitchen ? "Kitchen View" : "Bar View";
             LoadOrders();
         }
 
@@ -49,11 +56,6 @@ namespace ChapeauUI
         {
             lblSystemClock.Text = DateTime.Now.ToString("HH:mm:ss");
             lblsystemDate.Text = DateTime.Now.ToString("yyyy-MM-dd");
-        }
-
-        private void FetchOrders()
-        {
-            orders = OrderService.GetTodayOrders();
         }
 
         private void FetchRunningOrders()
