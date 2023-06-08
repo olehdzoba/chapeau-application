@@ -39,27 +39,9 @@ namespace ChapeauService
             orderItemDao.DecreaseItemsFromStock(order.OrderItems);
         }
 
-        //public static Order GetOpenOrdersForSelectedTable(Table table)
-        //{
-        //    return orderDao.GetOpenOrdersForSelectedTable(table);
-        //}
-
-        //public static List<OrderItem> GetAllOrderItemsOfTable(Table table)
-        //{
-        //    List<OrderItem> AllOrderItems = new List<OrderItem>();
-        //    List<OrderItem> reductedOrderItems = new List<OrderItem>();
-        //    List<Order> orders = new List<Order>();
-        //    AllOrderItems = orderDao.GetOpenOrdersForSelectedTable(table);
-
-        //    //foreach(Order order in orders)
-        //    //{
-        //    //    foreach(OrderItem item in order.OrderItems)
-        //    //    {
-        //    //        AllOrderItems.Concat<List<OrderItem> AllOrderItems;
-        //    //    }
-        //    //}
-        //    return AllOrderItems;
-            
-        //}
+        public static void MarkAsServed(OrderItem item)
+        {
+            orderItemDao.MarkAsServed(item);
+        }
     }
 }

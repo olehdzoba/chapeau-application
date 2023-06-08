@@ -23,5 +23,7 @@ namespace ChapeauService
         {
             return BCryptTools.Verify(password, employee.PasswordHash);
         }
+
+        
     }
 }
