@@ -80,29 +80,6 @@ namespace ChapeauDAL
             return (int)ExecuteSelectQuery(query).Rows[0][0];
         }
 
-        public Order GetOpenOrdersForSelectedTable(Table selectedTable)
-        {
-           
-            string query = @"
-            SELECT MIN(O.PlacementTime) as [Waiting_Time], M.Name, SUM(OI.Count) as [Count], OI.Status
-            FROM ORDERS AS O
-            INNER JOIN ORDER_ITEMS AS OI ON O.OrderId = OI.OrderId
-            INNER JOIN MENU_ITEMS AS M ON OI.ItemId = M.ItemId
-            WHERE O.TableId = @SelectedTableID AND O.BillId IS NULL
-			GROUP BY M.Name, OI.Status, OI.Count";
-
-            DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter[]
-            {
-                new SqlParameter("@SelectedTableId", selectedTable.TableId)
-            });
-
-            List<OrderItem> orderItems = ReadSelectedTable(dataTable);
-            Order order = new Order();
-            order.OrderItems = orderItems;  
-
-            return order;
-        }
-
         public void SaveOrder(Order order)
         {
             string query = @"INSERT INTO ORDERS (OrderNumber, PlacementTime, EmployeeNumber, TableId) 
@@ -144,25 +121,7 @@ namespace ChapeauDAL
             return orders;
         }
         
-        private List<OrderItem> ReadSelectedTable(DataTable dataTable)
-        {
-            List<OrderItem> orderItems = new List<OrderItem>();
-
-            foreach (DataRow row in dataTable.Rows)
-            {
-                OrderItem orderItem = new OrderItem()
-                {
-                    PlacementTime = (DateTime)row["Waiting_Time"],
-                    Status = (OrderItemStatus)Enum.Parse(typeof(OrderItemStatus), (string)row["Status"]),
-                    Count = (int)row["Count"],
-                    MenuItem = new MenuItem() {Name = (string)row["Name"]}
-                };
-
-                orderItems.Add(orderItem);
-            }
-
-            return orderItems;
-        }
+        
 
     }
 }
