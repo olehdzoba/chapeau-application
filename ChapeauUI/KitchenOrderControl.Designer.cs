@@ -74,13 +74,13 @@
             flowOrderItems.Location = new Point(6, 94);
             flowOrderItems.Margin = new Padding(6);
             flowOrderItems.Name = "flowOrderItems";
-            flowOrderItems.Size = new Size(385, 739);
+            flowOrderItems.Size = new Size(385, 768);
             flowOrderItems.TabIndex = 5;
             // 
             // btnStart
             // 
             btnStart.BackColor = SystemColors.MenuHighlight;
-            btnStart.Location = new Point(6, 845);
+            btnStart.Location = new Point(6, 874);
             btnStart.Margin = new Padding(6);
             btnStart.Name = "btnStart";
             btnStart.Size = new Size(182, 47);
@@ -90,7 +90,7 @@
             // 
             // btnReadyToServe
             // 
-            btnReadyToServe.Location = new Point(200, 845);
+            btnReadyToServe.Location = new Point(200, 874);
             btnReadyToServe.Margin = new Padding(6);
             btnReadyToServe.Name = "btnReadyToServe";
             btnReadyToServe.Size = new Size(178, 47);
