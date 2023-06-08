@@ -29,7 +29,7 @@ namespace ChapeauModel
                 {
                     existingItem.Count += orderItem.Count;
                 }
-            }
+            }//TODO; add the calculations here, and only call tehm once in BillingView ;D
         }
     }
 }
