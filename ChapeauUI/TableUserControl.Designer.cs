@@ -47,7 +47,7 @@
             // RunLbl
             // 
             RunLbl.AutoSize = true;
-            RunLbl.Location = new Point(25, 123);
+            RunLbl.Location = new Point(14, 123);
             RunLbl.Name = "RunLbl";
             RunLbl.Size = new Size(155, 32);
             RunLbl.TabIndex = 1;
