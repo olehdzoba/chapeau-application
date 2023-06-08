@@ -25,7 +25,6 @@
         {
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.btnSplitPayment = new System.Windows.Forms.Button();
             this.btnChangeAsTIP = new System.Windows.Forms.Button();
             this.lblChange = new System.Windows.Forms.Label();
             this.label11 = new System.Windows.Forms.Label();
@@ -64,7 +63,6 @@
             // 
             // panel2
             // 
-            this.panel2.Controls.Add(this.btnSplitPayment);
             this.panel2.Controls.Add(this.btnChangeAsTIP);
             this.panel2.Controls.Add(this.lblChange);
             this.panel2.Controls.Add(this.label11);
@@ -86,15 +84,6 @@
             this.panel2.Size = new System.Drawing.Size(982, 468);
             this.panel2.TabIndex = 0;
             // 
-            // btnSplitPayment
-            // 
-            this.btnSplitPayment.Location = new System.Drawing.Point(669, 141);
-            this.btnSplitPayment.Name = "btnSplitPayment";
-            this.btnSplitPayment.Size = new System.Drawing.Size(128, 46);
-            this.btnSplitPayment.TabIndex = 19;
-            this.btnSplitPayment.Text = "Split Payment";
-            this.btnSplitPayment.UseVisualStyleBackColor = true;
-            // 
             // btnChangeAsTIP
             // 
             this.btnChangeAsTIP.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
@@ -112,7 +101,7 @@
             this.lblChange.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
             this.lblChange.Location = new System.Drawing.Point(775, 108);
             this.lblChange.Name = "lblChange";
-            this.lblChange.Size = new System.Drawing.Size(22, 15);
+            this.lblChange.Size = new System.Drawing.Size(36, 25);
             this.lblChange.TabIndex = 17;
             this.lblChange.Text = "[0]";
             // 
@@ -121,7 +110,7 @@
             this.label11.AutoSize = true;
             this.label11.Location = new System.Drawing.Point(669, 108);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(98, 15);
+            this.label11.Size = new System.Drawing.Size(146, 25);
             this.label11.TabIndex = 16;
             this.label11.Text = "Change Amount:";
             // 
@@ -130,7 +119,7 @@
             this.label10.AutoSize = true;
             this.label10.Location = new System.Drawing.Point(850, 60);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(36, 15);
+            this.label10.Size = new System.Drawing.Size(54, 25);
             this.label10.TabIndex = 15;
             this.label10.Text = "Cash:";
             // 
@@ -139,7 +128,7 @@
             this.label9.AutoSize = true;
             this.label9.Location = new System.Drawing.Point(683, 123);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(0, 15);
+            this.label9.Size = new System.Drawing.Size(0, 25);
             this.label9.TabIndex = 14;
             // 
             // label8
@@ -147,7 +136,7 @@
             this.label8.AutoSize = true;
             this.label8.Location = new System.Drawing.Point(850, 12);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(26, 15);
+            this.label8.Size = new System.Drawing.Size(40, 25);
             this.label8.TabIndex = 13;
             this.label8.Text = "TIP:";
             // 
@@ -156,7 +145,7 @@
             this.txtBoxCash.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtBoxCash.Location = new System.Drawing.Point(889, 58);
             this.txtBoxCash.Name = "txtBoxCash";
-            this.txtBoxCash.Size = new System.Drawing.Size(78, 23);
+            this.txtBoxCash.Size = new System.Drawing.Size(78, 31);
             this.txtBoxCash.TabIndex = 11;
             this.txtBoxCash.TextChanged += new System.EventHandler(this.txtBoxCash_TextChanged);
             // 
@@ -165,7 +154,7 @@
             this.txtBoxTIP.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtBoxTIP.Location = new System.Drawing.Point(889, 10);
             this.txtBoxTIP.Name = "txtBoxTIP";
-            this.txtBoxTIP.Size = new System.Drawing.Size(78, 23);
+            this.txtBoxTIP.Size = new System.Drawing.Size(78, 31);
             this.txtBoxTIP.TabIndex = 10;
             // 
             // label3
@@ -174,7 +163,7 @@
             this.label3.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
             this.label3.Location = new System.Drawing.Point(905, 282);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(22, 15);
+            this.label3.Size = new System.Drawing.Size(36, 25);
             this.label3.TabIndex = 9;
             this.label3.Text = "[0]";
             // 
@@ -213,7 +202,7 @@
             this.label1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
             this.label1.Location = new System.Drawing.Point(15, 282);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(83, 15);
+            this.label1.Size = new System.Drawing.Size(130, 25);
             this.label1.TabIndex = 3;
             this.label1.Text = "Total amount:";
             // 
@@ -223,7 +212,7 @@
             this.label2.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.label2.Location = new System.Drawing.Point(669, 12);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(128, 21);
+            this.label2.Size = new System.Drawing.Size(198, 32);
             this.label2.TabIndex = 8;
             this.label2.Text = "Payment Method";
             // 
@@ -236,7 +225,7 @@
             "Cash"});
             this.cmbPaymentMethod.Location = new System.Drawing.Point(669, 39);
             this.cmbPaymentMethod.Name = "cmbPaymentMethod";
-            this.cmbPaymentMethod.Size = new System.Drawing.Size(163, 45);
+            this.cmbPaymentMethod.Size = new System.Drawing.Size(163, 62);
             this.cmbPaymentMethod.TabIndex = 7;
             this.cmbPaymentMethod.SelectedIndexChanged += new System.EventHandler(this.cmbPaymentMethod_SelectedIndexChanged);
             // 
@@ -278,7 +267,7 @@
             this.label7.AutoSize = true;
             this.label7.Location = new System.Drawing.Point(893, 35);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(21, 15);
+            this.label7.Size = new System.Drawing.Size(32, 25);
             this.label7.TabIndex = 11;
             this.label7.Text = "[0]";
             // 
@@ -287,7 +276,7 @@
             this.label6.AutoSize = true;
             this.label6.Location = new System.Drawing.Point(893, 9);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(21, 15);
+            this.label6.Size = new System.Drawing.Size(32, 25);
             this.label6.TabIndex = 10;
             this.label6.Text = "[0]";
             // 
@@ -296,7 +285,7 @@
             this.label5.AutoSize = true;
             this.label5.Location = new System.Drawing.Point(6, 35);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(73, 15);
+            this.label5.Size = new System.Drawing.Size(111, 25);
             this.label5.TabIndex = 9;
             this.label5.Text = "Alcohol VAT:";
             // 
@@ -305,7 +294,7 @@
             this.label4.AutoSize = true;
             this.label4.Location = new System.Drawing.Point(6, 9);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(59, 15);
+            this.label4.Size = new System.Drawing.Size(93, 25);
             this.label4.TabIndex = 8;
             this.label4.Text = "Food VAT:";
             // 
@@ -315,7 +304,7 @@
             this.lblBling.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.lblBling.Location = new System.Drawing.Point(452, 0);
             this.lblBling.Name = "lblBling";
-            this.lblBling.Size = new System.Drawing.Size(71, 30);
+            this.lblBling.Size = new System.Drawing.Size(107, 45);
             this.lblBling.TabIndex = 9;
             this.lblBling.Text = "Billing";
             // 
@@ -378,7 +367,6 @@
         private Button btnChangeAsTIP;
         private Label lblChange;
         private Label label11;
-        private Button btnSplitPayment;
     }
 }
 
