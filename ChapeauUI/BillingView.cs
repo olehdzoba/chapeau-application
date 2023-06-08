@@ -77,20 +77,33 @@ namespace ChapeauUI
         {
             listBill.Items.Clear();
 
+            Dictionary<string, int> menuItemCounts = new Dictionary<string, int>();
+
             foreach (Order order in tableOrders)
             {
                 foreach (OrderItem orderItem in order.OrderItems)
                 {
                     MenuItem menuItem = orderItem.MenuItem;
 
-                    ListViewItem item = new ListViewItem(menuItem.Name);
-                    item.SubItems.Add(orderItem.Count.ToString());
-                    item.SubItems.Add(menuItem.Price.ToString("c2"));
+                    string menuItemName = menuItem.Name;
+                    if (menuItemCounts.ContainsKey(menuItemName))
+                    {
+                        menuItemCounts[menuItemName] += orderItem.Count;
+                    }
+                    else
+                    {
+                        menuItemCounts[menuItemName] = orderItem.Count;
 
-                    listBill.Items.Add(item);
+                        ListViewItem item = new ListViewItem(menuItemName);
+                        item.SubItems.Add(orderItem.Count.ToString());
+                        item.SubItems.Add(menuItem.Price.ToString("c2"));
+
+                        listBill.Items.Add(item);
+                    }
                 }
             }
         }
+
 
 
         private decimal CalculateTotalPrice() // i tried using the one in Order but that shit fdont work, its apparently 'read only'
@@ -172,10 +185,17 @@ namespace ChapeauUI
                 if (decimal.TryParse(txtBoxCash.Text, out cashAmount))
                 {
                     // Calculate the change
-                    decimal change = totalPrice - cashAmount * -1;
+                    decimal change = cashAmount - totalPrice;
 
                     // Update the lblChange label with the calculated change
-                    lblChange.Text = change.ToString("c2");
+                    if (change > 0)
+                    {
+                        lblChange.Text = change.ToString("c2");
+                    }
+                    else
+                    {
+                        lblChange.Text = ""; // Clear the label if the change is not positive
+                    }
                 }
             }
         }
@@ -185,6 +205,8 @@ namespace ChapeauUI
 
             {
                 txtBoxTIP.Text = lblChange.Text;
+
+                //lblTIP.Text = lblChange.Text;
 
                 lblChange.Text = string.Empty;
 
@@ -204,5 +226,6 @@ namespace ChapeauUI
                 MessageBox.Show("Thank you for your feedback!", "Feedback Submitted", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
+
     }
 }
