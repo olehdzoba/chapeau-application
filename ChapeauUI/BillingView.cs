@@ -35,7 +35,8 @@ namespace ChapeauUI
 
         private Order currentOrder = new Order();
         private ChapeauLayout layout;
-        private List<Order> tableOrders = new List<Order>();
+        private Bill currentBill;
+        //private List<Order> tableOrders = new List<Order>();
 
         public BillingView(ChapeauLayout layout)
         {
@@ -50,7 +51,14 @@ namespace ChapeauUI
         {
             ApplicationState global = ApplicationState.GetInstance();
 
-            tableOrders = OrderService.GetOpenOrdersForTable(global.CurrentTable);
+            var tableOrders = OrderService.GetOpenOrdersForTable(global.CurrentTable);
+            currentBill = new Bill();
+
+            foreach (Order order in tableOrders)
+            {
+                currentBill.AddOrder(order);
+            };
+
 
             // Once all table orders are loaded, display order items
             DisplayOrderItems();
@@ -77,30 +85,17 @@ namespace ChapeauUI
         {
             listBill.Items.Clear();
 
-            Dictionary<string, int> menuItemCounts = new Dictionary<string, int>();
-
-            foreach (Order order in tableOrders)
+            foreach (OrderItem orderItem in currentBill.FinalOrder.OrderItems)
             {
-                foreach (OrderItem orderItem in order.OrderItems)
-                {
-                    MenuItem menuItem = orderItem.MenuItem;
+                MenuItem menuItem = orderItem.MenuItem;
 
-                    string menuItemName = menuItem.Name;
-                    if (menuItemCounts.ContainsKey(menuItemName))
-                    {
-                        menuItemCounts[menuItemName] += orderItem.Count;
-                    }
-                    else
-                    {
-                        menuItemCounts[menuItemName] = orderItem.Count;
+                string menuItemName = menuItem.Name;
 
-                        ListViewItem item = new ListViewItem(menuItemName);
-                        item.SubItems.Add(orderItem.Count.ToString());
-                        item.SubItems.Add(menuItem.Price.ToString("c2"));
+                ListViewItem item = new ListViewItem(menuItemName);
+                item.SubItems.Add(orderItem.Count.ToString());
+                item.SubItems.Add(menuItem.Price.ToString("c2"));
 
-                        listBill.Items.Add(item);
-                    }
-                }
+                listBill.Items.Add(item);
             }
         }
 
@@ -108,38 +103,39 @@ namespace ChapeauUI
 
         private decimal CalculateTotalPrice() // i tried using the one in Order but that shit fdont work, its apparently 'read only'
         {
+            // USE BILL AUTO PROPERITES LIKE: HighVat, LowVat, TotalPrice
 
-            foreach (Order order in tableOrders)
-            {
-                foreach (OrderItem orderItem in order.OrderItems)
-                {
-                    decimal itemTotal = orderItem.MenuItem.Price;
-                    total += itemTotal;
-                }
-            }
-            foreach (Order order in tableOrders)
-            {
-                foreach (OrderItem orderItem in order.OrderItems)
-                {
-                    MenuItem menuItem = orderItem.MenuItem;
+            //foreach (Order order in tableOrders)
+            //{
+            //    foreach (OrderItem orderItem in order.OrderItems)
+            //    {
+            //        decimal itemTotal = orderItem.MenuItem.Price;
+            //        total += itemTotal;
+            //    }
+            //}
+            //foreach (Order order in tableOrders)
+            //{
+            //    foreach (OrderItem orderItem in order.OrderItems)
+            //    {
+            //        MenuItem menuItem = orderItem.MenuItem;
 
-                    if (menuItem.Type == MenuItemType.Food)
-                    {
-                        totalFoodPrice += menuItem.Price;
-                    }
-                    else if (menuItem.Type == MenuItemType.AlcoholicDrink)
-                    {
-                        totalAlcoholPrice += menuItem.Price;
-                    }
-                    else if (menuItem.Type == MenuItemType.NonAlcoholicDrink)
-                    {
-                        totalNonAlcoholPrice += menuItem.Price;
-                    }
-                }
-            }
+            //        if (menuItem.Type == MenuItemType.Food)
+            //        {
+            //            totalFoodPrice += menuItem.Price;
+            //        }
+            //        else if (menuItem.Type == MenuItemType.AlcoholicDrink)
+            //        {
+            //            totalAlcoholPrice += menuItem.Price;
+            //        }
+            //        else if (menuItem.Type == MenuItemType.NonAlcoholicDrink)
+            //        {
+            //            totalNonAlcoholPrice += menuItem.Price;
+            //        }
+            //    }
+            //}
 
-            totalFoodVAT = totalFoodPrice * (decimal)(foodVAT) + (totalNonAlcoholPrice * (decimal)(foodVAT));
-            totalAlcoholVAT = totalAlcoholPrice * (decimal)(alcoholVAT);
+            //totalFoodVAT = totalFoodPrice * (decimal)(foodVAT) + (totalNonAlcoholPrice * (decimal)(foodVAT));
+            //totalAlcoholVAT = totalAlcoholPrice * (decimal)(alcoholVAT);
 
 
             return total;
