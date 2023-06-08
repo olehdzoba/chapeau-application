@@ -50,7 +50,7 @@ namespace ChapeauUI
         public void HighLightTable(int n)
         {
             RunLbl.Text = $"Run {n} orders";
-            if(n == 0)
+            if (n == 0)
             {
                 RunLbl.Hide();
             }
