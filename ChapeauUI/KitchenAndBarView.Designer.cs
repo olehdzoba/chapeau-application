@@ -30,7 +30,7 @@
         {
             components = new System.ComponentModel.Container();
             pnlKitchen = new Panel();
-            kitchenTableLayout = new TableLayoutPanel();
+            flowLayoutOrders = new FlowLayoutPanel();
             lblKitchenView = new Label();
             lblsystemDate = new Label();
             lblSystemClock = new Label();
@@ -46,31 +46,20 @@
             // pnlKitchen
             // 
             pnlKitchen.AutoSize = true;
-            pnlKitchen.Controls.Add(kitchenTableLayout);
+            pnlKitchen.Controls.Add(flowLayoutOrders);
             pnlKitchen.Location = new Point(4, 87);
             pnlKitchen.Margin = new Padding(6, 4, 6, 4);
             pnlKitchen.Name = "pnlKitchen";
-            pnlKitchen.Size = new Size(1811, 951);
+            pnlKitchen.Size = new Size(1813, 1001);
             pnlKitchen.TabIndex = 0;
             // 
-            // kitchenTableLayout
+            // flowLayoutOrders
             // 
-            kitchenTableLayout.AutoSize = true;
-            kitchenTableLayout.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            kitchenTableLayout.ColumnCount = 5;
-            kitchenTableLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
-            kitchenTableLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
-            kitchenTableLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
-            kitchenTableLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
-            kitchenTableLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
-            kitchenTableLayout.Dock = DockStyle.Fill;
-            kitchenTableLayout.Location = new Point(0, 0);
-            kitchenTableLayout.Margin = new Padding(6);
-            kitchenTableLayout.Name = "kitchenTableLayout";
-            kitchenTableLayout.RowCount = 1;
-            kitchenTableLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            kitchenTableLayout.Size = new Size(1811, 951);
-            kitchenTableLayout.TabIndex = 0;
+            flowLayoutOrders.AutoScroll = true;
+            flowLayoutOrders.Location = new Point(2, 7);
+            flowLayoutOrders.Name = "flowLayoutOrders";
+            flowLayoutOrders.Size = new Size(1808, 988);
+            flowLayoutOrders.TabIndex = 0;
             // 
             // lblKitchenView
             // 
@@ -172,7 +161,6 @@
             Name = "KitchenAndBarView";
             Size = new Size(1822, 1105);
             pnlKitchen.ResumeLayout(false);
-            pnlKitchen.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -180,7 +168,6 @@
         #endregion
 
         private Panel pnlKitchen;
-        private TableLayoutPanel kitchenTableLayout;
         private Label lblsystemDate;
         private Label lblSystemClock;
         private Label lblEmployeeName;
@@ -190,5 +177,6 @@
         private Button btnRunningOrders;
         private Button btnCompletedOrders;
         public Label lblKitchenView;
+        private FlowLayoutPanel flowLayoutOrders;
     }
 }

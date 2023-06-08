@@ -30,18 +30,18 @@ namespace ChapeauUI
             timerClock.Interval = 1000; //means one second
             timerClock.Tick += TimerClock_Tick;
             timerClock.Start();
-            FetchOrders();
+            FetchRunningOrders();
             LoadOrders();
         }
 
         public void LoadOrders()
         {
-            kitchenTableLayout.Controls.Clear();
+            flowLayoutOrders.Controls.Clear();
 
             foreach (Order order in orders)
             {
                 KitchenOrderControl kitchenOrder = new KitchenOrderControl(order, currentViewMode);
-                kitchenTableLayout.Controls.Add(kitchenOrder);
+                flowLayoutOrders.Controls.Add(kitchenOrder);
             }
         }
 
@@ -77,8 +77,5 @@ namespace ChapeauUI
             FetchCompletedOrders();
             LoadOrders();
         }
-
-
     }
-
 }

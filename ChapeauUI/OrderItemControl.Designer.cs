@@ -50,7 +50,7 @@
             // 
             lblItemAmount.AutoSize = true;
             lblItemAmount.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            lblItemAmount.Location = new Point(318, 3);
+            lblItemAmount.Location = new Point(299, 3);
             lblItemAmount.Margin = new Padding(6, 0, 6, 0);
             lblItemAmount.Name = "lblItemAmount";
             lblItemAmount.Size = new Size(25, 32);
@@ -77,7 +77,7 @@
             flowOrderItems.Controls.Add(lblMenuItemComment);
             flowOrderItems.FlowDirection = FlowDirection.TopDown;
             flowOrderItems.Location = new Point(3, 3);
-            flowOrderItems.MaximumSize = new Size(325, 150);
+            flowOrderItems.MaximumSize = new Size(300, 150);
             flowOrderItems.Name = "flowOrderItems";
             flowOrderItems.Size = new Size(139, 67);
             flowOrderItems.TabIndex = 3;
@@ -90,9 +90,9 @@
             Controls.Add(flowOrderItems);
             Controls.Add(lblItemAmount);
             Margin = new Padding(2, 2, 2, 8);
-            MaximumSize = new Size(350, 200);
+            MaximumSize = new Size(340, 200);
             Name = "OrderItemControl";
-            Size = new Size(350, 83);
+            Size = new Size(340, 83);
             flowOrderItems.ResumeLayout(false);
             flowOrderItems.PerformLayout();
             ResumeLayout(false);
