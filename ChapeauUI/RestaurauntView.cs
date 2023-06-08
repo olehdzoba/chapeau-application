@@ -44,10 +44,32 @@ namespace ChapeauUI
             List<Table> tables = tableService.GetTables();
             foreach (Table table in tables)
             {
+                
                 TableUserControl tv = new TableUserControl(table, this);
                 flowLayoutTables.Controls.Add(tv);
                 Tables.Add(tv);
+                CheckRunning(tv);
             }
+        }
+
+        private void CheckRunning(TableUserControl tv)
+        {
+            List<Order> allOrders = OrderService.GetOpenOrdersForTable(tv.table);
+            int runCount = 0;
+            //allOrders.Where(order  => allOrders.OrderItems.Any(order));
+            foreach (Order order in allOrders)
+            {
+                foreach(OrderItem item in order.OrderItems)
+                {
+                    if (item.Status == OrderItemStatus.Ready)
+                    {
+                        runCount++;
+                        //tv.HighLightTable(runCount);
+                    }
+                      
+                }
+            }
+            tv.HighLightTable(runCount);
         }
 
         public void SetSelectedTable(Table table)
@@ -62,12 +84,7 @@ namespace ChapeauUI
             {
                 table.SetDefaultColor();
             }
-            // iteracte over all tables
-            /*
-             * foreach (TableUserControl table in talbes) {
-             *  table.SetDefaultColor();
-             * }
-             * */
+            
         }
 
         private void Freebtn_Click(object sender, EventArgs e)
@@ -92,7 +109,12 @@ namespace ChapeauUI
 
         private void Statusbtn_Click(object sender, EventArgs e)
         {
+            if (selectedTable == null)
+            {
+                return;
+            }
             layout.ShowView(layout.GetTableStaus());
+            
         }
 
         private void Checkoutbtn_Click(object sender, EventArgs e)

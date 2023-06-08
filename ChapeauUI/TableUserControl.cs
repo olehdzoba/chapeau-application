@@ -18,6 +18,7 @@ namespace ChapeauUI
         public Table table;
         RestaurauntView restaurauntView;
 
+
         public TableUserControl(Table table, RestaurauntView restaurauntView)
         {
             InitializeComponent();
@@ -43,6 +44,15 @@ namespace ChapeauUI
             {
                 SetDefaultColor();
                 restaurauntView.SetSelectedTable(null);
+            }
+        }
+
+        public void HighLightTable(int n)
+        {
+            RunLbl.Text = $"Run {n} orders";
+            if(n == 0)
+            {
+                RunLbl.Hide();
             }
         }
 
