@@ -218,14 +218,15 @@ namespace ChapeauUI
         //I have no clue how to save things onto the database so i can only write empty sentences here
         private void btnFeedback_Click(object sender, EventArgs e)
         {
-            string feedback = Microsoft.VisualBasic.Interaction.InputBox("Please provide your feedback:", "Bill Feedback");
+            PromptDialog promptDialog = new PromptDialog("Bill Feedback");
+            promptDialog.ShowDialog();
 
-
-            if (!string.IsNullOrEmpty(feedback))
+            if (promptDialog.Result == DialogResult.OK && !string.IsNullOrEmpty(promptDialog.Value))
             {
                 MessageBox.Show("Thank you for your feedback!", "Feedback Submitted", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
+
 
     }
 }
