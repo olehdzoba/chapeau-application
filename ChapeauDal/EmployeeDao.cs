@@ -14,19 +14,14 @@ namespace ChapeauDAL
     {
         public Employee GetEmployeeByName(string name)
         {
-            string query = @"SELECT EmployeeNumber, FirstName , LastName, Position, PasswordHash, IsAdmin FROM EMPLOYEES WHERE FirstName = @name";
+            string query = @"SELECT EmployeeNumber, FirstName , LastName, Position, PasswordHash, IsAdmin FROM EMPLOYEES WHERE FirstName + ' ' + LastName = @name";
 
             return ReadTables(ExecuteSelectQuery(query, new SqlParameter[]
             {
                 new SqlParameter("@name", name)
-            }))[0];
+            }));
         }
 
-        public List<Employee> GetAllEmployees()
-        {
-            string query = "SELECT EmployeeNumber, FirstName, LastName, Position, PasswordHash, IsAdmin FROM EMPLOYEES";
-            return ReadTables(ExecuteSelectQuery(query, new SqlParameter[0]));
-        }
 
         public void UpdatingThePasswords(string hashedPassword, Employee employee)
         {
@@ -38,26 +33,26 @@ namespace ChapeauDAL
             });
         }
 
-        private List<Employee> ReadTables(DataTable dataTable)
+        private Employee ReadTables(DataTable dataTable)
         {
-            List<Employee> employees = new List<Employee>();
-
-            foreach (DataRow dr in dataTable.Rows)
+            if (dataTable.Rows.Count == 0)
             {
-                Employee employee = new Employee()
-                {
-                    ID = (int)dr["EmployeeNumber"],
-                    FirstName = (string)dr["FirstName"],
-                    LastName = (string)dr["LastName"],
-                    PasswordHash = (string)dr["PasswordHash"],
-                    Position = (EmployeePosition)Enum.Parse(typeof(EmployeePosition), (string)dr["Position"]),
-                    IsAdmin = (bool)dr["IsAdmin"]
-                };
-
-                employees.Add(employee);
+                return null; 
             }
 
-            return employees;
+            DataRow dr = dataTable.Rows[0]; 
+
+            Employee employee = new Employee()
+            {
+                ID = (int)dr["EmployeeNumber"],
+                FirstName = (string)dr["FirstName"],
+                LastName = (string)dr["LastName"],
+                PasswordHash = (string)dr["PasswordHash"],
+                Position = (EmployeePosition)Enum.Parse(typeof(EmployeePosition), (string)dr["Position"]),
+                IsAdmin = (bool)dr["IsAdmin"]
+            };
+
+            return employee;
         }
     }
 }
