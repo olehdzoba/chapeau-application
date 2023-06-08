@@ -35,7 +35,8 @@ namespace ChapeauUI
 
         private Order currentOrder = new Order();
         private ChapeauLayout layout;
-        private List<Order> tableOrders = new List<Order>();
+        private Bill currentBill;
+        //private List<Order> tableOrders = new List<Order>();
 
         public BillingView(ChapeauLayout layout)
         {
@@ -50,7 +51,14 @@ namespace ChapeauUI
         {
             ApplicationState global = ApplicationState.GetInstance();
 
-            tableOrders = OrderService.GetOpenOrdersForTable(global.CurrentTable);
+            var tableOrders = OrderService.GetOpenOrdersForTable(global.CurrentTable);
+            currentBill = new Bill();
+
+            foreach (Order order in tableOrders)
+            {
+                currentBill.AddOrder(order);
+            };
+
 
             // Once all table orders are loaded, display order items
             DisplayOrderItems();
@@ -77,56 +85,57 @@ namespace ChapeauUI
         {
             listBill.Items.Clear();
 
-            foreach (Order order in tableOrders)
+            foreach (OrderItem orderItem in currentBill.FinalOrder.OrderItems)
             {
-                foreach (OrderItem orderItem in order.OrderItems)
-                {
-                    MenuItem menuItem = orderItem.MenuItem;
+                MenuItem menuItem = orderItem.MenuItem;
 
-                    ListViewItem item = new ListViewItem(menuItem.Name);
-                    item.SubItems.Add(orderItem.Count.ToString());
-                    item.SubItems.Add(menuItem.Price.ToString("c2"));
+                string menuItemName = menuItem.Name;
 
-                    listBill.Items.Add(item);
-                }
+                ListViewItem item = new ListViewItem(menuItemName);
+                item.SubItems.Add(orderItem.Count.ToString());
+                item.SubItems.Add(menuItem.Price.ToString("c2"));
+
+                listBill.Items.Add(item);
             }
         }
 
 
+
         private decimal CalculateTotalPrice() // i tried using the one in Order but that shit fdont work, its apparently 'read only'
         {
+            // USE BILL AUTO PROPERITES LIKE: HighVat, LowVat, TotalPrice
 
-            foreach (Order order in tableOrders)
-            {
-                foreach (OrderItem orderItem in order.OrderItems)
-                {
-                    decimal itemTotal = orderItem.MenuItem.Price;
-                    total += itemTotal;
-                }
-            }
-            foreach (Order order in tableOrders)
-            {
-                foreach (OrderItem orderItem in order.OrderItems)
-                {
-                    MenuItem menuItem = orderItem.MenuItem;
+            //foreach (Order order in tableOrders)
+            //{
+            //    foreach (OrderItem orderItem in order.OrderItems)
+            //    {
+            //        decimal itemTotal = orderItem.MenuItem.Price;
+            //        total += itemTotal;
+            //    }
+            //}
+            //foreach (Order order in tableOrders)
+            //{
+            //    foreach (OrderItem orderItem in order.OrderItems)
+            //    {
+            //        MenuItem menuItem = orderItem.MenuItem;
 
-                    if (menuItem.Type == MenuItemType.Food)
-                    {
-                        totalFoodPrice += menuItem.Price;
-                    }
-                    else if (menuItem.Type == MenuItemType.AlcoholicDrink)
-                    {
-                        totalAlcoholPrice += menuItem.Price;
-                    }
-                    else if (menuItem.Type == MenuItemType.NonAlcoholicDrink)
-                    {
-                        totalNonAlcoholPrice += menuItem.Price;
-                    }
-                }
-            }
+            //        if (menuItem.Type == MenuItemType.Food)
+            //        {
+            //            totalFoodPrice += menuItem.Price;
+            //        }
+            //        else if (menuItem.Type == MenuItemType.AlcoholicDrink)
+            //        {
+            //            totalAlcoholPrice += menuItem.Price;
+            //        }
+            //        else if (menuItem.Type == MenuItemType.NonAlcoholicDrink)
+            //        {
+            //            totalNonAlcoholPrice += menuItem.Price;
+            //        }
+            //    }
+            //}
 
-            totalFoodVAT = totalFoodPrice * (decimal)(foodVAT) + (totalNonAlcoholPrice * (decimal)(foodVAT));
-            totalAlcoholVAT = totalAlcoholPrice * (decimal)(alcoholVAT);
+            //totalFoodVAT = totalFoodPrice * (decimal)(foodVAT) + (totalNonAlcoholPrice * (decimal)(foodVAT));
+            //totalAlcoholVAT = totalAlcoholPrice * (decimal)(alcoholVAT);
 
 
             return total;
@@ -193,7 +202,7 @@ namespace ChapeauUI
             {
                 txtBoxTIP.Text = lblChange.Text;
 
-                lblTIP.Text = lblChange.Text;
+                //lblTIP.Text = lblChange.Text;
 
                 lblChange.Text = string.Empty;
 
@@ -205,14 +214,15 @@ namespace ChapeauUI
         //I have no clue how to save things onto the database so i can only write empty sentences here
         private void btnFeedback_Click(object sender, EventArgs e)
         {
-            string feedback = Microsoft.VisualBasic.Interaction.InputBox("Please provide your feedback:", "Bill Feedback");
+            PromptDialog promptDialog = new PromptDialog("Bill Feedback");
+            promptDialog.ShowDialog();
 
-
-            if (!string.IsNullOrEmpty(feedback))
+            if (promptDialog.Result == DialogResult.OK && !string.IsNullOrEmpty(promptDialog.Value))
             {
                 MessageBox.Show("Thank you for your feedback!", "Feedback Submitted", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
+
 
     }
 }
