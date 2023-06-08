@@ -92,7 +92,7 @@
             // 
             columnHeader1.DisplayIndex = 0;
             columnHeader1.Text = "Waiting Time";
-            columnHeader1.Width = 200;
+            columnHeader1.Width = 155;
             // 
             // TableViewMenu
             // 
