@@ -17,5 +17,11 @@ namespace ChapeauService
             Employee employee = employeeDao.GetEmployeeByName(username);
             return employee;
         }
+
+        public Employee GetEmployeeByID (int employeeID)
+        {
+            Employee employee = employeeDao.GetEmployeeByID(employeeID);
+            return employee;
+        }
     }
 }

@@ -83,6 +83,7 @@
             barViewToolStripMenuItem.Name = "barViewToolStripMenuItem";
             barViewToolStripMenuItem.Size = new Size(63, 20);
             barViewToolStripMenuItem.Text = "Bar view";
+            barViewToolStripMenuItem.Click += barViewToolStripMenuItem_Click;
             // 
             // payingTheBillToolStripMenuItem
             // 
@@ -96,7 +97,7 @@
             logOutToolStripMenuItem.Size = new Size(60, 20);
             logOutToolStripMenuItem.Text = "Log out";
             // 
-            // ChapeauForm
+            // ChapeauLayout
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -104,7 +105,7 @@
             Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
             Margin = new Padding(3, 2, 3, 2);
-            Name = "ChapeauForm";
+            Name = "ChapeauLayout";
             Text = "Chapeau Ordering System";
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
