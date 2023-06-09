@@ -57,7 +57,7 @@ namespace ChapeauUI
         {
             List<Order> allOrders = OrderService.GetOpenOrdersForTable(tv.table);
             int runCount = 0;
-            //allOrders.Where(order  => allOrders.OrderItems.Any(order));
+            
             foreach (Order order in allOrders)
             {
                 foreach(OrderItem item in order.OrderItems)
@@ -65,7 +65,7 @@ namespace ChapeauUI
                     if (item.Status == OrderItemStatus.Ready)
                     {
                         runCount++;
-                        //tv.HighLightTable(runCount);
+                        
                     }
                       
                 }
