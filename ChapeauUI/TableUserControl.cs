@@ -25,19 +25,15 @@ namespace ChapeauUI
             this.table = table;
             this.restaurauntView = restaurauntView;
             Table_Number.Text = table.TableNumber.ToString();
-
             SetDefaultColor();
-           
         }
 
         private void TableUserControl_Click(object sender, EventArgs e)
         {
-            
-            
             isSelected = !isSelected;
             if (isSelected)
             {
-                
+
                 restaurauntView.DeselectAllTables();
                 BackColor = Color.Blue;
                 restaurauntView.SetSelectedTable(table);
@@ -50,13 +46,15 @@ namespace ChapeauUI
             }
         }
 
-        public void HighLightTable(int n)
+        public void HighLightTable(int ordersAmount)
         {
-            RunLbl.Text = $"Run {n} orders";
-            if (n == 0)
+            RunLbl.Text = $"Run {ordersAmount} orders";
+            if (ordersAmount == 0)
             {
                 RunLbl.Hide();
             }
+            BorderStyle = BorderStyle.Fixed3D;
+
         }
 
         public void SetDefaultColor()

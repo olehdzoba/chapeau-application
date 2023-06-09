@@ -36,10 +36,10 @@
             // 
             Table_Number.AutoSize = true;
             Table_Number.Font = new Font("Segoe UI", 18F, FontStyle.Regular, GraphicsUnit.Point);
-            Table_Number.Location = new Point(74, 58);
-            Table_Number.Margin = new Padding(4, 0, 4, 0);
+            Table_Number.Location = new Point(40, 27);
+            Table_Number.Margin = new Padding(2, 0, 2, 0);
             Table_Number.Name = "Table_Number";
-            Table_Number.Size = new Size(54, 65);
+            Table_Number.Size = new Size(27, 32);
             Table_Number.TabIndex = 0;
             Table_Number.Text = "1";
             Table_Number.Click += TableUserControl_Click;
@@ -47,22 +47,24 @@
             // RunLbl
             // 
             RunLbl.AutoSize = true;
-            RunLbl.Location = new Point(14, 123);
+            RunLbl.Location = new Point(8, 58);
+            RunLbl.Margin = new Padding(2, 0, 2, 0);
             RunLbl.Name = "RunLbl";
-            RunLbl.Size = new Size(155, 32);
+            RunLbl.Size = new Size(76, 15);
             RunLbl.TabIndex = 1;
             RunLbl.Text = "Run N orders";
+            RunLbl.Click += TableUserControl_Click;
             // 
             // TableUserControl
             // 
-            AutoScaleDimensions = new SizeF(13F, 32F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BorderStyle = BorderStyle.Fixed3D;
             Controls.Add(RunLbl);
             Controls.Add(Table_Number);
-            Margin = new Padding(46, 53, 46, 53);
+            Margin = new Padding(25);
             Name = "TableUserControl";
-            Size = new Size(202, 183);
+            Size = new Size(109, 86);
             Click += TableUserControl_Click;
             ResumeLayout(false);
             PerformLayout();
