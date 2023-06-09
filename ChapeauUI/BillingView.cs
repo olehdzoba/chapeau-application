@@ -63,11 +63,15 @@ namespace ChapeauUI
             // Once all table orders are loaded, display order items
             DisplayOrderItems();
 
-            totalPrice = CalculateTotalPrice();
-            label3.Text = totalPrice.ToString("c2");
+            decimal totalPrice = currentBill.CalculateTotalPrice();
+            decimal totalFoodPrice = currentBill.CalculateTotalByItemType(MenuItemType.Food);
+            decimal totalNonAlcoholPrice = currentBill.CalculateTotalByItemType(MenuItemType.NonAlcoholicDrink);
+            decimal totalAlcoholPrice = currentBill.CalculateTotalByItemType(MenuItemType.AlcoholicDrink);
 
-            label6.Text = totalFoodVAT.ToString("c2");
-            label7.Text = totalAlcoholVAT.ToString("c2");
+            label3.Text = totalPrice.ToString("c2");
+            label6.Text = (totalFoodPrice * 0.09m).ToString("c2");
+            label7.Text = (totalNonAlcoholPrice * 0.09m).ToString("c2");
+            label8.Text = (totalAlcoholPrice * 0.25m).ToString("c2");
         }
 
         private void RedirectBack()
