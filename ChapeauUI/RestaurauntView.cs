@@ -89,12 +89,33 @@ namespace ChapeauUI
             
         }
 
+        public void StatusCheck()
+        {
+            if (selectedTable.Status == TableStatus.Free)
+            {
+                Freebtn.Enabled = false;
+                Occupybtn.Enabled = true;
+                Freebtn.Refresh();
+            }
+            else if (selectedTable.Status == TableStatus.Occupied)
+            {
+                Occupybtn.Enabled = false;
+                Freebtn.Enabled =true;
+                Occupybtn.Refresh();
+            }
+            else
+            {
+                return;
+            }
+        }
+
         private void Freebtn_Click(object sender, EventArgs e)
         {
             if (selectedTable == null)
             {
                 return;
             }
+           
             tableService.ChangeTableStatus(selectedTable, TableStatus.Free);
             RenderTables();
         }
@@ -105,6 +126,7 @@ namespace ChapeauUI
             {
                 return;
             }
+            
             tableService.ChangeTableStatus(selectedTable, TableStatus.Occupied);
             RenderTables();
         }
