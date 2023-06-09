@@ -22,17 +22,6 @@ namespace ChapeauDAL
             }));
         }
 
-
-        public void UpdatingThePasswords(string hashedPassword, Employee employee)
-        {
-            string query = @"UPDATE EMPLOYEES SET PasswordHash = @newPassword WHERE EmployeeNumber = @EmployeeId";
-            ExecuteEditQuery(query, new SqlParameter[]
-            {
-                new SqlParameter("newPassword", hashedPassword),
-                new SqlParameter("EmployeeId", employee.ID)
-            });
-        }
-
         private Employee ReadTables(DataTable dataTable)
         {
             if (dataTable.Rows.Count == 0)

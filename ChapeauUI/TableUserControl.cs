@@ -37,11 +37,11 @@ namespace ChapeauUI
             isSelected = !isSelected;
             if (isSelected)
             {
-                // must become selected
+                
                 restaurauntView.DeselectAllTables();
-
                 BackColor = Color.Blue;
                 restaurauntView.SetSelectedTable(table);
+                restaurauntView.StatusCheck();
             }
             else
             {
