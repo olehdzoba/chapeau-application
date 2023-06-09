@@ -64,14 +64,13 @@ namespace ChapeauUI
             DisplayOrderItems();
 
             decimal totalPrice = currentBill.CalculateTotalPrice();
-            decimal totalFoodPrice = currentBill.CalculateTotalByItemType(MenuItemType.Food);
-            decimal totalNonAlcoholPrice = currentBill.CalculateTotalByItemType(MenuItemType.NonAlcoholicDrink);
+            decimal totalFoodNonAlcoholPrice = currentBill.CalculateTotalByItemType(MenuItemType.Food) +
+                                               currentBill.CalculateTotalByItemType(MenuItemType.NonAlcoholicDrink);
             decimal totalAlcoholPrice = currentBill.CalculateTotalByItemType(MenuItemType.AlcoholicDrink);
 
             label3.Text = totalPrice.ToString("c2");
-            label6.Text = (totalFoodPrice * 0.09m).ToString("c2");
-            label7.Text = (totalNonAlcoholPrice * 0.09m).ToString("c2");
-            label8.Text = (totalAlcoholPrice * 0.25m).ToString("c2");
+            label6.Text = (totalFoodNonAlcoholPrice * 0.09m).ToString("c2");
+            label7.Text = (totalAlcoholPrice * 0.09m).ToString("c2");
         }
 
         private void RedirectBack()
@@ -102,49 +101,6 @@ namespace ChapeauUI
                 listBill.Items.Add(item);
             }
         }
-
-
-
-        private decimal CalculateTotalPrice() // i tried using the one in Order but that shit fdont work, its apparently 'read only'
-        {
-            // USE BILL AUTO PROPERITES LIKE: HighVat, LowVat, TotalPrice
-
-            //foreach (Order order in tableOrders)
-            //{
-            //    foreach (OrderItem orderItem in order.OrderItems)
-            //    {
-            //        decimal itemTotal = orderItem.MenuItem.Price;
-            //        total += itemTotal;
-            //    }
-            //}
-            //foreach (Order order in tableOrders)
-            //{
-            //    foreach (OrderItem orderItem in order.OrderItems)
-            //    {
-            //        MenuItem menuItem = orderItem.MenuItem;
-
-            //        if (menuItem.Type == MenuItemType.Food)
-            //        {
-            //            totalFoodPrice += menuItem.Price;
-            //        }
-            //        else if (menuItem.Type == MenuItemType.AlcoholicDrink)
-            //        {
-            //            totalAlcoholPrice += menuItem.Price;
-            //        }
-            //        else if (menuItem.Type == MenuItemType.NonAlcoholicDrink)
-            //        {
-            //            totalNonAlcoholPrice += menuItem.Price;
-            //        }
-            //    }
-            //}
-
-            //totalFoodVAT = totalFoodPrice * (decimal)(foodVAT) + (totalNonAlcoholPrice * (decimal)(foodVAT));
-            //totalAlcoholVAT = totalAlcoholPrice * (decimal)(alcoholVAT);
-
-
-            return total;
-        }
-
 
 
         private void cmbPaymentMethod_SelectedIndexChanged(object sender, EventArgs e)
