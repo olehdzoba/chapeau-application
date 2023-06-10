@@ -1,6 +1,6 @@
 ﻿namespace ChapeauUI
 {
-    partial class Form1
+    partial class SplitPart
     {
         /// <summary>
         /// Required designer variable.
@@ -28,141 +28,162 @@
         /// </summary>
         private void InitializeComponent()
         {
-            button1 = new Button();
-            button2 = new Button();
-            textBox1 = new TextBox();
-            label1 = new Label();
-            label2 = new Label();
-            label3 = new Label();
-            label4 = new Label();
-            label5 = new Label();
-            label6 = new Label();
-            button3 = new Button();
-            SuspendLayout();
+            this.button1 = new System.Windows.Forms.Button();
+            this.btnNext = new System.Windows.Forms.Button();
+            this.txtEnterAmount = new System.Windows.Forms.TextBox();
+            this.label1 = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.lblLeftToPay = new System.Windows.Forms.Label();
+            this.label4 = new System.Windows.Forms.Label();
+            this.label5 = new System.Windows.Forms.Label();
+            this.lblTotal = new System.Windows.Forms.Label();
+            this.btnPayRest = new System.Windows.Forms.Button();
+            this.lblCount = new System.Windows.Forms.Label();
+            this.SuspendLayout();
             // 
             // button1
             // 
-            button1.Location = new Point(12, 302);
-            button1.Name = "button1";
-            button1.Size = new Size(169, 59);
-            button1.TabIndex = 0;
-            button1.Text = "Previous";
-            button1.UseVisualStyleBackColor = true;
+            this.button1.Location = new System.Drawing.Point(10, 226);
+            this.button1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(148, 44);
+            this.button1.TabIndex = 0;
+            this.button1.Text = "Previous";
+            this.button1.UseVisualStyleBackColor = true;
             // 
-            // button2
+            // btnNext
             // 
-            button2.Location = new Point(495, 302);
-            button2.Name = "button2";
-            button2.Size = new Size(164, 59);
-            button2.TabIndex = 1;
-            button2.Text = "Next";
-            button2.UseVisualStyleBackColor = true;
+            this.btnNext.Location = new System.Drawing.Point(433, 226);
+            this.btnNext.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnNext.Name = "btnNext";
+            this.btnNext.Size = new System.Drawing.Size(144, 44);
+            this.btnNext.TabIndex = 1;
+            this.btnNext.Text = "Next";
+            this.btnNext.UseVisualStyleBackColor = true;
+            this.btnNext.Click += new System.EventHandler(this.btnNext_Click_1);
             // 
-            // textBox1
+            // txtEnterAmount
             // 
-            textBox1.Location = new Point(113, 88);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(125, 27);
-            textBox1.TabIndex = 2;
+            this.txtEnterAmount.Location = new System.Drawing.Point(99, 66);
+            this.txtEnterAmount.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.txtEnterAmount.Name = "txtEnterAmount";
+            this.txtEnterAmount.Size = new System.Drawing.Size(110, 23);
+            this.txtEnterAmount.TabIndex = 2;
+            this.txtEnterAmount.TextChanged += new System.EventHandler(this.txtEnterAmount_TextChanged_1);
             // 
             // label1
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label1.Location = new Point(12, 19);
-            label1.Name = "label1";
-            label1.Size = new Size(197, 38);
-            label1.TabIndex = 3;
-            label1.Text = "Paying split [0]";
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.label1.Location = new System.Drawing.Point(10, 14);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(121, 30);
+            this.label1.TabIndex = 3;
+            this.label1.Text = "Paying split";
             // 
             // label2
             // 
-            label2.AutoSize = true;
-            label2.Location = new Point(15, 187);
-            label2.Name = "label2";
-            label2.Size = new Size(83, 20);
-            label2.TabIndex = 4;
-            label2.Text = "Left to pay:";
-            label2.Click += label2_Click;
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(13, 140);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(66, 15);
+            this.label2.TabIndex = 4;
+            this.label2.Text = "Left to pay:";
             // 
-            // label3
+            // lblLeftToPay
             // 
-            label3.AutoSize = true;
-            label3.Location = new Point(211, 187);
-            label3.Name = "label3";
-            label3.Size = new Size(27, 20);
-            label3.TabIndex = 5;
-            label3.Text = "[0]";
-            label3.Click += label3_Click;
+            this.lblLeftToPay.AutoSize = true;
+            this.lblLeftToPay.Location = new System.Drawing.Point(185, 140);
+            this.lblLeftToPay.Name = "lblLeftToPay";
+            this.lblLeftToPay.Size = new System.Drawing.Size(21, 15);
+            this.lblLeftToPay.TabIndex = 5;
+            this.lblLeftToPay.Text = "[0]";
             // 
             // label4
             // 
-            label4.AutoSize = true;
-            label4.Location = new Point(12, 91);
-            label4.Name = "label4";
-            label4.Size = new Size(56, 20);
-            label4.TabIndex = 6;
-            label4.Text = "To pay:";
+            this.label4.AutoSize = true;
+            this.label4.Location = new System.Drawing.Point(10, 68);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(84, 15);
+            this.label4.TabIndex = 6;
+            this.label4.Text = "Enter Amount:";
             // 
             // label5
             // 
-            label5.AutoSize = true;
-            label5.Location = new Point(12, 145);
-            label5.Name = "label5";
-            label5.Size = new Size(155, 20);
-            label5.TabIndex = 7;
-            label5.Text = "Total to pay (incl. TIP):";
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            this.label5.Location = new System.Drawing.Point(10, 109);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(37, 15);
+            this.label5.TabIndex = 7;
+            this.label5.Text = "Total:";
             // 
-            // label6
+            // lblTotal
             // 
-            label6.AutoSize = true;
-            label6.Location = new Point(211, 145);
-            label6.Name = "label6";
-            label6.Size = new Size(27, 20);
-            label6.TabIndex = 8;
-            label6.Text = "[0]";
+            this.lblTotal.AutoSize = true;
+            this.lblTotal.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            this.lblTotal.Location = new System.Drawing.Point(185, 109);
+            this.lblTotal.Name = "lblTotal";
+            this.lblTotal.Size = new System.Drawing.Size(22, 15);
+            this.lblTotal.TabIndex = 8;
+            this.lblTotal.Text = "[0]";
             // 
-            // button3
+            // btnPayRest
             // 
-            button3.Location = new Point(264, 88);
-            button3.Name = "button3";
-            button3.Size = new Size(94, 29);
-            button3.TabIndex = 9;
-            button3.Text = "Pay rest";
-            button3.UseVisualStyleBackColor = true;
+            this.btnPayRest.Location = new System.Drawing.Point(231, 66);
+            this.btnPayRest.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnPayRest.Name = "btnPayRest";
+            this.btnPayRest.Size = new System.Drawing.Size(82, 22);
+            this.btnPayRest.TabIndex = 9;
+            this.btnPayRest.Text = "Pay rest";
+            this.btnPayRest.UseVisualStyleBackColor = true;
             // 
-            // Form1
+            // lblCount
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(671, 373);
-            Controls.Add(button3);
-            Controls.Add(label6);
-            Controls.Add(label5);
-            Controls.Add(label4);
-            Controls.Add(label3);
-            Controls.Add(label2);
-            Controls.Add(label1);
-            Controls.Add(textBox1);
-            Controls.Add(button2);
-            Controls.Add(button1);
-            Name = "Form1";
-            Text = "Billing splitting";
-            ResumeLayout(false);
-            PerformLayout();
+            this.lblCount.AutoSize = true;
+            this.lblCount.Font = new System.Drawing.Font("Segoe UI", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.lblCount.Location = new System.Drawing.Point(137, 14);
+            this.lblCount.Name = "lblCount";
+            this.lblCount.Size = new System.Drawing.Size(39, 30);
+            this.lblCount.TabIndex = 10;
+            this.lblCount.Text = "[0]";
+            // 
+            // SplitPart
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(587, 280);
+            this.Controls.Add(this.lblCount);
+            this.Controls.Add(this.btnPayRest);
+            this.Controls.Add(this.lblTotal);
+            this.Controls.Add(this.label5);
+            this.Controls.Add(this.label4);
+            this.Controls.Add(this.lblLeftToPay);
+            this.Controls.Add(this.label2);
+            this.Controls.Add(this.label1);
+            this.Controls.Add(this.txtEnterAmount);
+            this.Controls.Add(this.btnNext);
+            this.Controls.Add(this.button1);
+            this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.Name = "SplitPart";
+            this.Text = "Billing splitting";
+            this.ResumeLayout(false);
+            this.PerformLayout();
+
         }
 
         #endregion
 
         private Button button1;
-        private Button button2;
-        private TextBox textBox1;
+        private Button btnNext;
+        private TextBox txtEnterAmount;
         private Label label1;
         private Label label2;
-        private Label label3;
+        private Label lblLeftToPay;
         private Label label4;
         private Label label5;
-        private Label label6;
-        private Button button3;
+        private Label lblTotal;
+        private Button btnPayRest;
+        private Label lblCount;
     }
 }

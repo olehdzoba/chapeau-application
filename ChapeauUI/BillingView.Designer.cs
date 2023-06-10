@@ -27,7 +27,7 @@
             this.panel2 = new System.Windows.Forms.Panel();
             this.label15 = new System.Windows.Forms.Label();
             this.label14 = new System.Windows.Forms.Label();
-            this.button1 = new System.Windows.Forms.Button();
+            this.btnSplit = new System.Windows.Forms.Button();
             this.lblRestWithCard = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
@@ -68,7 +68,7 @@
             // 
             this.panel2.Controls.Add(this.label15);
             this.panel2.Controls.Add(this.label14);
-            this.panel2.Controls.Add(this.button1);
+            this.panel2.Controls.Add(this.btnSplit);
             this.panel2.Controls.Add(this.lblRestWithCard);
             this.panel2.Controls.Add(this.label12);
             this.panel2.Controls.Add(this.label6);
@@ -113,14 +113,16 @@
             this.label14.TabIndex = 22;
             this.label14.Text = "Amount payed:";
             // 
-            // button1
+            // btnSplit
             // 
-            this.button1.Location = new System.Drawing.Point(558, 547);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(211, 82);
-            this.button1.TabIndex = 21;
-            this.button1.Text = "Split";
-            this.button1.UseVisualStyleBackColor = true;
+            this.btnSplit.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.btnSplit.Location = new System.Drawing.Point(558, 547);
+            this.btnSplit.Name = "btnSplit";
+            this.btnSplit.Size = new System.Drawing.Size(249, 82);
+            this.btnSplit.TabIndex = 21;
+            this.btnSplit.Text = "Split";
+            this.btnSplit.UseVisualStyleBackColor = true;
+            this.btnSplit.Click += new System.EventHandler(this.btnSplit_Click);
             // 
             // lblRestWithCard
             // 
@@ -131,7 +133,6 @@
             this.lblRestWithCard.Size = new System.Drawing.Size(22, 15);
             this.lblRestWithCard.TabIndex = 20;
             this.lblRestWithCard.Text = "[0]";
-
             // 
             // label12
             // 
@@ -326,9 +327,9 @@
             // btnPay
             // 
             this.btnPay.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.btnPay.Location = new System.Drawing.Point(775, 547);
+            this.btnPay.Location = new System.Drawing.Point(824, 547);
             this.btnPay.Name = "btnPay";
-            this.btnPay.Size = new System.Drawing.Size(333, 82);
+            this.btnPay.Size = new System.Drawing.Size(276, 82);
             this.btnPay.TabIndex = 6;
             this.btnPay.Text = "PAY";
             this.btnPay.UseVisualStyleBackColor = true;
@@ -342,6 +343,7 @@
             this.btnFeedback.TabIndex = 5;
             this.btnFeedback.Text = "Feedback";
             this.btnFeedback.UseVisualStyleBackColor = true;
+            this.btnFeedback.Click += new System.EventHandler(this.btnFeedback_Click);
             // 
             // lblBling
             // 
@@ -411,7 +413,7 @@
         private Label label11;
         private Label lblRestWithCard;
         private Label label12;
-        private Button button1;
+        private Button btnSplit;
         private Label label14;
         private Label label15;
     }

@@ -188,6 +188,13 @@ namespace ChapeauUI
                 MessageBox.Show("Thank you for your feedback!", "Feedback Submitted", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
-        
+
+        private void btnSplit_Click(object sender, EventArgs e)
+        {
+            decimal totalPrice = currentBill.CalculateTotalPrice();
+
+            SplitPart splitPartForm = new SplitPart(totalPrice);
+            splitPartForm.ShowDialog();
+        }
     }
 }
