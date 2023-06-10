@@ -88,6 +88,13 @@ namespace ChapeauUI
                 btnNext.Text = "Done";
             }
         }
+
+        private void btnPayRest_Click(object sender, EventArgs e)
+        {
+            leftToPay = 0;
+            lblLeftToPay.Text = leftToPay.ToString("c2");
+            btnNext.Text = "Done";
+        }
     }
     
 }

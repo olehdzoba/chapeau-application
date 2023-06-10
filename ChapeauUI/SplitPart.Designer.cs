@@ -137,6 +137,7 @@
             this.btnPayRest.TabIndex = 9;
             this.btnPayRest.Text = "Pay rest";
             this.btnPayRest.UseVisualStyleBackColor = true;
+            this.btnPayRest.Click += new System.EventHandler(this.btnPayRest_Click);
             // 
             // lblCount
             // 
