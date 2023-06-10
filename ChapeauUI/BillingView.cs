@@ -62,6 +62,7 @@ namespace ChapeauUI
 
             // Once all table orders are loaded, display order items
             DisplayOrderItems();
+            
 
             decimal totalPrice = currentBill.CalculateTotalPrice();
             decimal totalFoodNonAlcoholPrice = currentBill.CalculateTotalByItemType(MenuItemType.Food) +
@@ -105,7 +106,6 @@ namespace ChapeauUI
 
         private void cmbPaymentMethod_SelectedIndexChanged(object sender, EventArgs e)
         {
-
             if (cmbPaymentMethod.SelectedItem.ToString() == "Cash")
             {
                 txtBoxCash.Enabled = true;
@@ -115,12 +115,11 @@ namespace ChapeauUI
             {
                 txtBoxCash.Enabled = false;
                 btnChangeAsTIP.Enabled = false;
+                lblRestWithCard.Text = "";
             }
-
-
         }
 
-        private void btnPay_Click(object sender, EventArgs e)
+        private void btnPay_Click(object sender, EventArgs e) //usefull for when i need to save bill (bill close = true)
         {
 
             {
@@ -134,31 +133,39 @@ namespace ChapeauUI
 
         private void txtBoxCash_TextChanged(object sender, EventArgs e)
         {
-            if (cmbPaymentMethod.SelectedItem.ToString() == "Cash")
+            if (cmbPaymentMethod.SelectedItem != null && cmbPaymentMethod.SelectedItem.ToString() == "Cash")
             {
-                // Get the entered cash amount
+                decimal totalPrice = currentBill.CalculateTotalPrice();
                 decimal cashAmount;
+
                 if (decimal.TryParse(txtBoxCash.Text, out cashAmount))
                 {
-                    // Calculate the change
-                    decimal change = cashAmount - totalPrice;
+                    // Calculate the remaining amount to be paid
+                    decimal leftToPay = totalPrice - cashAmount;
 
-                    // Update the lblChange label with the calculated change
-                    if (change > 0)
+                    // Update the lblRestWithCard label with the calculated remaining amount
+                    if (leftToPay > 0)
                     {
-                        lblChange.Text = change.ToString("c2");
+                        lblRestWithCard.Text = leftToPay.ToString("c2");
                     }
                     else
                     {
-                        lblChange.Text = ""; // Clear the label if the change is not positive
+                        lblRestWithCard.Text = ""; // Clear the label if the remaining amount is not positive
                     }
+                }
+                else
+                {
+                    txtBoxCash.Text = ""; // Clear the text box if the entered value is not a valid number
+                    lblRestWithCard.Text = ""; // Clear the label when the text box is empty
                 }
             }
         }
 
-        private void btnChangeAsTIP_Click(object sender, EventArgs e)
-        {
 
+
+
+        private void btnChangeAsTIP_Click_1(object sender, EventArgs e)
+        {
             {
                 txtBoxTIP.Text = lblChange.Text;
 
@@ -166,9 +173,8 @@ namespace ChapeauUI
 
                 lblChange.Text = string.Empty;
 
-                txtBoxCash.Text = string.Empty;
-            }
 
+            }
         }
 
         //I have no clue how to save things onto the database so i can only write empty sentences here
@@ -182,7 +188,6 @@ namespace ChapeauUI
                 MessageBox.Show("Thank you for your feedback!", "Feedback Submitted", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
-
-
+        
     }
 }
