@@ -29,7 +29,36 @@ namespace ChapeauModel
                 {
                     existingItem.Count += orderItem.Count;
                 }
-            }//TODO; add the calculations here, and only call tehm once in BillingView ;D
+
+            }
+            decimal totalPrice = CalculateTotalPrice();
+        }
+        public decimal CalculateTotalPrice()
+            {
+                decimal totalPrice = 0;
+
+                foreach (OrderItem orderItem in FinalOrder.OrderItems)
+                {
+                    decimal itemTotal = orderItem.MenuItem.Price * orderItem.Count;
+                    totalPrice += itemTotal;
+                }
+
+                return totalPrice;
+            }
+        public decimal CalculateTotalByItemType(MenuItemType itemType)
+        {
+            decimal total = 0;
+
+            foreach (OrderItem orderItem in FinalOrder.OrderItems)
+            {
+                if (orderItem.MenuItem.Type == itemType)
+                {
+                    decimal itemTotal = orderItem.MenuItem.Price * orderItem.Count;
+                    total += itemTotal;
+                }
+            }
+
+            return total;
         }
     }
 }
