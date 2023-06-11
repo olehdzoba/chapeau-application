@@ -35,22 +35,34 @@ namespace ChapeauUI
 
         private void TableViewMenu_Load(object sender, EventArgs e)
         {
-            //listView1.Items.Clear();
-            TableNumberLbl.Text = $"Table №{global.CurrentTable.TableNumber.ToString()}";
-            EmployeeNameLbl.Text = global.EmployeeAccount.FullName;
-
+            timer1.Start();
+            timer1.Interval = 1000;
+            timer1.Tick += Refreshing;
             RenderOrderItemsList();
         }
 
-
-        private void RenderOrderItemsList()
+        public void Refreshing(object sender, EventArgs e)
         {
+            Refresh();
+        }
+
+        public void RenderOrderItemsList()
+        {
+
+            if(global.CurrentTable == null)
+            {
+                return;
+                MessageBox.Show("Table isn't selected");
+                
+            }
+            TableNumberLbl.Text = $"Table №{global.CurrentTable.TableNumber.ToString()}";
+            EmployeeNameLbl.Text = global.EmployeeAccount.FullName;
             listView1.Items.Clear();
 
             List<Order> tableOrders = new List<Order>();
-            //List<OrderItem> orderItems = new List<OrderItem>();
-            //List<OrderItem> optimizedItems = new List<OrderItem>();
             tableOrders = OrderService.GetOpenOrdersForTable(global.CurrentTable);
+
+            CheckOrders(tableOrders);
 
             foreach (Order order in tableOrders)
             {
@@ -58,6 +70,7 @@ namespace ChapeauUI
 
                 foreach (OrderItem Item in order.OrderItems)
                 {
+                    
                     ListViewItem li = new ListViewItem(new string[]
                     {
                         Item.MenuItem.Name,
@@ -73,6 +86,24 @@ namespace ChapeauUI
 
         }
 
+        private void CheckOrders(List<Order> tableOrders)
+        {
+            foreach (Order order in tableOrders)
+            {
+                foreach (OrderItem Item in order.OrderItems)
+                {
+                    if (Item.Status != OrderItemStatus.Ready || tableOrders.Count == 0)
+                    {
+                        Markbtn.Enabled = false;
+                    }
+                    else
+                    {
+                        Markbtn.Enabled = true;
+                    }
+                }
+            }
+        }
+
         private void Markbtn_Click(object sender, EventArgs e)
         {
             List<Order> tableOrders = new List<Order>();
@@ -82,15 +113,13 @@ namespace ChapeauUI
             {
                 foreach (OrderItem Item in order.OrderItems)
                 {
-                    if(Item.Status == OrderItemStatus.Ready)
+                    if (Item.Status == OrderItemStatus.Ready)
                     {
                         OrderService.MarkAsServed(Item);
                     }
                 }
             }
-
             RenderOrderItemsList();
-            
         }
     }
 }

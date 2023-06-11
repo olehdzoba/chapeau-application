@@ -17,15 +17,14 @@ namespace ChapeauUI
         private bool isSelected = false;
         public Table table;
         RestaurauntView restaurauntView;
-
-
+        TableViewMenu tableViewMenu;
+        private ChapeauLayout layout;
         public TableUserControl(Table table, RestaurauntView restaurauntView)
         {
             InitializeComponent();
             this.table = table;
             this.restaurauntView = restaurauntView;
             Table_Number.Text = table.TableNumber.ToString();
-
             SetDefaultColor();
         }
 
@@ -34,11 +33,11 @@ namespace ChapeauUI
             isSelected = !isSelected;
             if (isSelected)
             {
-                // must become selected
-                restaurauntView.DeselectAllTables();
 
+                restaurauntView.DeselectAllTables();
                 BackColor = Color.Blue;
                 restaurauntView.SetSelectedTable(table);
+                restaurauntView.StatusCheck();
             }
             else
             {
@@ -47,13 +46,15 @@ namespace ChapeauUI
             }
         }
 
-        public void HighLightTable(int n)
+        public void HighLightTable(int ordersAmount)
         {
-            RunLbl.Text = $"Run {n} orders";
-            if (n == 0)
+            RunLbl.Text = $"Run {ordersAmount} orders";
+            if (ordersAmount == 0)
             {
                 RunLbl.Hide();
             }
+            BorderStyle = BorderStyle.Fixed3D;
+
         }
 
         public void SetDefaultColor()

@@ -19,6 +19,7 @@ namespace ChapeauUI
         public TableService tableService = new TableService();
         private Table selectedTable;
         public List<TableUserControl> Tables = new List<TableUserControl>();
+        private TableViewMenu menu;
         public RestaurauntView(ChapeauLayout layout)
         {
             this.layout = layout;
@@ -56,7 +57,7 @@ namespace ChapeauUI
         {
             List<Order> allOrders = OrderService.GetOpenOrdersForTable(tv.table);
             int runCount = 0;
-            //allOrders.Where(order  => allOrders.OrderItems.Any(order));
+            
             foreach (Order order in allOrders)
             {
                 foreach(OrderItem item in order.OrderItems)
@@ -64,7 +65,7 @@ namespace ChapeauUI
                     if (item.Status == OrderItemStatus.Ready)
                     {
                         runCount++;
-                        //tv.HighLightTable(runCount);
+                        
                     }
                       
                 }
@@ -76,6 +77,7 @@ namespace ChapeauUI
         {
             selectedTable = table;
             global.CurrentTable = selectedTable;
+            
         }
 
         public void DeselectAllTables()
@@ -87,12 +89,33 @@ namespace ChapeauUI
             
         }
 
+        public void StatusCheck()
+        {
+            if (selectedTable.Status == TableStatus.Free)
+            {
+                Freebtn.Enabled = false;
+                Occupybtn.Enabled = true;
+                Freebtn.Refresh();
+            }
+            else if (selectedTable.Status == TableStatus.Occupied)
+            {
+                Occupybtn.Enabled = false;
+                Freebtn.Enabled =true;
+                Occupybtn.Refresh();
+            }
+            else
+            {
+                return;
+            }
+        }
+
         private void Freebtn_Click(object sender, EventArgs e)
         {
             if (selectedTable == null)
             {
                 return;
             }
+           
             tableService.ChangeTableStatus(selectedTable, TableStatus.Free);
             RenderTables();
         }
@@ -103,6 +126,7 @@ namespace ChapeauUI
             {
                 return;
             }
+            
             tableService.ChangeTableStatus(selectedTable, TableStatus.Occupied);
             RenderTables();
         }
@@ -114,7 +138,6 @@ namespace ChapeauUI
                 return;
             }
             layout.ShowView(layout.GetTableStaus());
-            
         }
 
         private void Checkoutbtn_Click(object sender, EventArgs e)
