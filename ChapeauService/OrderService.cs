@@ -2,6 +2,7 @@
 using ChapeauModel;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -43,5 +44,24 @@ namespace ChapeauService
         {
             orderItemDao.MarkAsServed(item);
         }
+
+        public static void ServedButtonCheck(Table table)
+        {
+            List<Order> tableOrders = new List<Order>();
+            tableOrders = OrderService.GetOpenOrdersForTable(table);
+
+            foreach (Order order in tableOrders)
+            {
+                foreach (OrderItem Item in order.OrderItems)
+                {
+                    if (Item.Status == OrderItemStatus.Ready)
+                    {
+                        OrderService.MarkAsServed(Item);
+                    }
+                }
+            }
+        }
+
+       
     }
 }
