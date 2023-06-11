@@ -30,7 +30,7 @@
         {
             components = new System.ComponentModel.Container();
             pnlKitchen = new Panel();
-            kitchenTableLayout = new TableLayoutPanel();
+            flowLayoutOrders = new FlowLayoutPanel();
             lblKitchenView = new Label();
             lblsystemDate = new Label();
             lblSystemClock = new Label();
@@ -40,150 +40,115 @@
             timerClock = new System.Windows.Forms.Timer(components);
             btnRunningOrders = new Button();
             btnCompletedOrders = new Button();
-            btnRight = new Button();
-            btnLeft = new Button();
-            lblPageNumber = new Label();
             pnlKitchen.SuspendLayout();
             SuspendLayout();
             // 
             // pnlKitchen
             // 
             pnlKitchen.AutoSize = true;
-            pnlKitchen.Controls.Add(kitchenTableLayout);
-            pnlKitchen.Location = new Point(2, 41);
-            pnlKitchen.Margin = new Padding(3, 2, 3, 2);
+            pnlKitchen.Controls.Add(flowLayoutOrders);
+            pnlKitchen.Location = new Point(4, 87);
+            pnlKitchen.Margin = new Padding(6, 4, 6, 4);
             pnlKitchen.Name = "pnlKitchen";
-            pnlKitchen.Size = new Size(975, 446);
+            pnlKitchen.Size = new Size(1813, 1014);
             pnlKitchen.TabIndex = 0;
             // 
-            // kitchenTableLayout
+            // flowLayoutOrders
             // 
-            kitchenTableLayout.AutoSize = true;
-            kitchenTableLayout.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            kitchenTableLayout.ColumnCount = 5;
-            kitchenTableLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
-            kitchenTableLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
-            kitchenTableLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
-            kitchenTableLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
-            kitchenTableLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
-            kitchenTableLayout.Dock = DockStyle.Fill;
-            kitchenTableLayout.Location = new Point(0, 0);
-            kitchenTableLayout.Name = "kitchenTableLayout";
-            kitchenTableLayout.RowCount = 1;
-            kitchenTableLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            kitchenTableLayout.Size = new Size(975, 446);
-            kitchenTableLayout.TabIndex = 0;
+            flowLayoutOrders.AutoScroll = true;
+            flowLayoutOrders.Location = new Point(2, 7);
+            flowLayoutOrders.Name = "flowLayoutOrders";
+            flowLayoutOrders.Size = new Size(1808, 999);
+            flowLayoutOrders.TabIndex = 0;
+            flowLayoutOrders.WrapContents = false;
             // 
             // lblKitchenView
             // 
             lblKitchenView.AutoSize = true;
             lblKitchenView.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point);
-            lblKitchenView.Location = new Point(388, 6);
+            lblKitchenView.Location = new Point(721, 13);
+            lblKitchenView.Margin = new Padding(6, 0, 6, 0);
             lblKitchenView.Name = "lblKitchenView";
-            lblKitchenView.Size = new Size(206, 30);
+            lblKitchenView.Size = new Size(412, 57);
             lblKitchenView.TabIndex = 1;
             lblKitchenView.Text = "[KitchenAndBarView]";
             // 
             // lblsystemDate
             // 
             lblsystemDate.AutoSize = true;
-            lblsystemDate.Location = new Point(669, 22);
+            lblsystemDate.Location = new Point(1242, 47);
+            lblsystemDate.Margin = new Padding(6, 0, 6, 0);
             lblsystemDate.Name = "lblsystemDate";
-            lblsystemDate.Size = new Size(77, 15);
+            lblsystemDate.Size = new Size(154, 32);
             lblsystemDate.TabIndex = 2;
             lblsystemDate.Text = "[SystemDate]";
             // 
             // lblSystemClock
             // 
             lblSystemClock.AutoSize = true;
-            lblSystemClock.Location = new Point(669, 6);
+            lblSystemClock.Location = new Point(1242, 13);
+            lblSystemClock.Margin = new Padding(6, 0, 6, 0);
             lblSystemClock.Name = "lblSystemClock";
-            lblSystemClock.Size = new Size(83, 15);
+            lblSystemClock.Size = new Size(162, 32);
             lblSystemClock.TabIndex = 3;
             lblSystemClock.Text = "[SystemClock]";
             // 
             // lblEmployeeName
             // 
             lblEmployeeName.AutoSize = true;
-            lblEmployeeName.Location = new Point(779, 6);
+            lblEmployeeName.Location = new Point(1447, 13);
+            lblEmployeeName.Margin = new Padding(6, 0, 6, 0);
             lblEmployeeName.Name = "lblEmployeeName";
-            lblEmployeeName.Size = new Size(99, 15);
+            lblEmployeeName.Size = new Size(197, 32);
             lblEmployeeName.TabIndex = 4;
             lblEmployeeName.Text = "[EmployeeName]";
             // 
             // lblEmployeeId
             // 
             lblEmployeeId.AutoSize = true;
-            lblEmployeeId.Location = new Point(779, 22);
+            lblEmployeeId.Location = new Point(1447, 47);
+            lblEmployeeId.Margin = new Padding(6, 0, 6, 0);
             lblEmployeeId.Name = "lblEmployeeId";
-            lblEmployeeId.Size = new Size(77, 15);
+            lblEmployeeId.Size = new Size(153, 32);
             lblEmployeeId.TabIndex = 5;
             lblEmployeeId.Text = "[EmployeeId]";
             // 
             // btnLogout
             // 
-            btnLogout.Location = new Point(896, 4);
+            btnLogout.Location = new Point(1664, 9);
+            btnLogout.Margin = new Padding(6);
             btnLogout.Name = "btnLogout";
-            btnLogout.Size = new Size(81, 30);
+            btnLogout.Size = new Size(150, 64);
             btnLogout.TabIndex = 6;
             btnLogout.Text = "Logout";
             btnLogout.UseVisualStyleBackColor = true;
             // 
             // btnRunningOrders
             // 
-            btnRunningOrders.Location = new Point(3, 6);
+            btnRunningOrders.Location = new Point(6, 13);
+            btnRunningOrders.Margin = new Padding(6);
             btnRunningOrders.Name = "btnRunningOrders";
-            btnRunningOrders.Size = new Size(98, 23);
+            btnRunningOrders.Size = new Size(182, 49);
             btnRunningOrders.TabIndex = 7;
             btnRunningOrders.Text = "Running Orders";
             btnRunningOrders.UseVisualStyleBackColor = true;
+            btnRunningOrders.Click += btnRunningOrders_Click;
             // 
             // btnCompletedOrders
             // 
-            btnCompletedOrders.Location = new Point(107, 6);
+            btnCompletedOrders.Location = new Point(199, 13);
+            btnCompletedOrders.Margin = new Padding(6);
             btnCompletedOrders.Name = "btnCompletedOrders";
-            btnCompletedOrders.Size = new Size(113, 23);
+            btnCompletedOrders.Size = new Size(210, 49);
             btnCompletedOrders.TabIndex = 8;
             btnCompletedOrders.Text = "Completed Orders";
             btnCompletedOrders.UseVisualStyleBackColor = true;
-            // 
-            // btnRight
-            // 
-            btnRight.Location = new Point(508, 491);
-            btnRight.Name = "btnRight";
-            btnRight.Size = new Size(36, 23);
-            btnRight.TabIndex = 10;
-            btnRight.Text = ">";
-            btnRight.UseVisualStyleBackColor = true;
-            // 
-            // btnLeft
-            // 
-            btnLeft.Location = new Point(441, 491);
-            btnLeft.Name = "btnLeft";
-            btnLeft.Size = new Size(36, 23);
-            btnLeft.TabIndex = 11;
-            btnLeft.Text = "<";
-            btnLeft.UseVisualStyleBackColor = true;
-            // 
-            // lblPageNumber
-            // 
-            lblPageNumber.AutoSize = true;
-            lblPageNumber.BackColor = Color.White;
-            lblPageNumber.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
-            lblPageNumber.Location = new Point(483, 491);
-            lblPageNumber.Name = "lblPageNumber";
-            lblPageNumber.Size = new Size(19, 21);
-            lblPageNumber.TabIndex = 12;
-            lblPageNumber.Text = "1";
-            lblPageNumber.TextAlign = ContentAlignment.MiddleCenter;
+            btnCompletedOrders.Click += btnCompletedOrders_Click;
             // 
             // KitchenAndBarView
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
-            Controls.Add(lblPageNumber);
-            Controls.Add(btnLeft);
-            Controls.Add(btnRight);
             Controls.Add(btnCompletedOrders);
             Controls.Add(btnRunningOrders);
             Controls.Add(btnLogout);
@@ -193,10 +158,10 @@
             Controls.Add(lblsystemDate);
             Controls.Add(lblKitchenView);
             Controls.Add(pnlKitchen);
+            Margin = new Padding(6);
             Name = "KitchenAndBarView";
-            Size = new Size(981, 518);
+            Size = new Size(1822, 1105);
             pnlKitchen.ResumeLayout(false);
-            pnlKitchen.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -204,8 +169,6 @@
         #endregion
 
         private Panel pnlKitchen;
-        private TableLayoutPanel kitchenTableLayout;
-        private Label lblKitchenView;
         private Label lblsystemDate;
         private Label lblSystemClock;
         private Label lblEmployeeName;
@@ -214,8 +177,7 @@
         private System.Windows.Forms.Timer timerClock;
         private Button btnRunningOrders;
         private Button btnCompletedOrders;
-        private Button btnRight;
-        private Button btnLeft;
-        private Label lblPageNumber;
+        public Label lblKitchenView;
+        private FlowLayoutPanel flowLayoutOrders;
     }
 }

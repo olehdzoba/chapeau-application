@@ -39,16 +39,16 @@ namespace ChapeauDAL
             return orderItems;
         }
 
-        public void SaveOrderItems(int orderId, List<OrderItem> orderItems)
+        public void SaveOrderItems(Order order)
         {
             string query = @"INSERT INTO ORDER_ITEMS (OrderId, ItemId, Status, Count, Comment)
                                 VALUES (@OrderId, @ItemId, @Status, @Count, @Comment)";
 
-            foreach (OrderItem orderItem in orderItems)
+            foreach (OrderItem orderItem in order.OrderItems)
             {
                 ExecuteEditQuery(query, new SqlParameter[]
                 {
-                    new SqlParameter("@OrderId", orderId),
+                    new SqlParameter("@OrderId", order.Id),
                     new SqlParameter("@ItemId", orderItem.MenuItem.ItemId),
                     new SqlParameter("@Status", orderItem.Status.ToString()),
                     new SqlParameter("@Count", orderItem.Count),
@@ -81,6 +81,18 @@ namespace ChapeauDAL
                 });
             }
         }
+
+        public void UpdateOrderItemStatus(OrderItem orderItem)
+        {
+            string query = @"UPDATE Order_Items SET Status = @Status WHERE OrderItemId = @OrderItemId";
+
+            ExecuteEditQuery(query, new SqlParameter[]
+            {
+        new SqlParameter("@Status", orderItem.Status.ToString()),
+        new SqlParameter("@OrderItemId", orderItem.OrderItemId)
+            });
+        }
+
 
         public List<OrderItem> ReadTables(DataTable dataTable)
         {
