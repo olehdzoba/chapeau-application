@@ -1,5 +1,6 @@
 using ChapeauService;
 using ChapeauModel;
+using ChapeauModel.Enumerations;
 
 namespace ChapeauUI
 {
@@ -8,8 +9,7 @@ namespace ChapeauUI
         private OrderView orderView;
         private LoginView loginView;
         private RestaurauntView restaurantView;
-        private KitchenAndBarView kitchenView;
-        private BillingView paymentView;
+        private KitchenAndBarView kitchenAndBarView;
 
         private TableViewMenu tableViewMenu;
         public ChapeauLayout()
@@ -17,8 +17,7 @@ namespace ChapeauUI
             orderView = new OrderView(this);
             loginView = new LoginView(this);
             restaurantView = new RestaurauntView(this);
-            kitchenView = new KitchenAndBarView(this);
-            paymentView = new BillingView(this);
+            kitchenAndBarView = new KitchenAndBarView(this);
             tableViewMenu = new TableViewMenu(this);
 
 
@@ -36,9 +35,9 @@ namespace ChapeauUI
             return loginView;
         }
 
-        public KitchenAndBarView GetKitchenView()
+        public KitchenAndBarView GetKitchenAndBarView()
         {
-            return kitchenView;
+            return kitchenAndBarView;
         }
 
         public RestaurauntView GetRestaurauntView()
@@ -47,7 +46,8 @@ namespace ChapeauUI
         }
         public BillingView GetPaymentView()
         {
-            return paymentView;
+            throw new NotImplementedException();
+            //return paymentView;
         }
 
         public TableViewMenu GetTableStaus()
@@ -62,10 +62,8 @@ namespace ChapeauUI
                 orderView,
                 loginView,
                 restaurantView,
-                kitchenView,
-                paymentView,
                 tableViewMenu,
-                kitchenView
+                kitchenAndBarView
             };
 
             foreach (UserControl view in views)
@@ -118,12 +116,18 @@ namespace ChapeauUI
 
         private void kitchenViewToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            ShowView(kitchenView);
+            kitchenAndBarView.SetViewMode(ViewMode.Kitchen);
+            ShowView(kitchenAndBarView);
         }
 
+        private void barViewToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            kitchenAndBarView.SetViewMode(ViewMode.Bar);
+            ShowView(kitchenAndBarView);
+        }
         private void payingTheBillToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            ShowView(paymentView);
+            //ShowView(paymentView);
         }
         
     }
