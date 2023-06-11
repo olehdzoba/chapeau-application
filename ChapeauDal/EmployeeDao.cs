@@ -6,6 +6,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 
 namespace ChapeauDAL
 {
@@ -13,7 +14,7 @@ namespace ChapeauDAL
     {
         public Employee GetEmployeeByName(string name)
         {
-            string query = @"SELECT EmployeeNumber, FirstName , LastName, Position, PasswordSalt, PasswordHash, IsAdmin FROM EMPLOYEES WHERE FirstName = @name";
+            string query = @"SELECT EmployeeNumber, FirstName , LastName, Position, PasswordHash, IsAdmin FROM EMPLOYEES WHERE FirstName + ' ' + LastName = @name";
 
             return ReadTables(ExecuteSelectQuery(query, new SqlParameter[]
             {
@@ -21,12 +22,11 @@ namespace ChapeauDAL
             }));
         }
 
-
         private Employee ReadTables(DataTable dataTable)
         {
             if (dataTable.Rows.Count == 0)
             {
-                return null;
+                return null; 
             }
 
             DataRow dr = dataTable.Rows[0];
@@ -34,11 +34,10 @@ namespace ChapeauDAL
             Employee employee = new Employee()
             {
                 ID = (int)dr["EmployeeNumber"],
-                FirstName = ((string)dr["FirstName"]).Trim(),
+                FirstName = (string)dr["FirstName"],
                 LastName = (string)dr["LastName"],
-                PasswordHash = ((string)dr["PasswordHash"]).Trim(),
-                PasswordSalt = (string)dr["PasswordSalt"],
-                Position = ((string)dr["Position"]).Trim(),
+                PasswordHash = (string)dr["PasswordHash"],
+                Position = (EmployeePosition)Enum.Parse(typeof(EmployeePosition), (string)dr["Position"]),
                 IsAdmin = (bool)dr["IsAdmin"]
             };
 
@@ -61,9 +60,9 @@ namespace ChapeauDAL
                     ID = Convert.ToInt32(row["EmployeeNumber"]),
                     FirstName = row["FirstName"].ToString(),
                     LastName = row["LastName"].ToString(),
-                    Position = row["Position"].ToString(),
-                    PasswordHash = row["PasswordHash"].ToString(),
-                    IsAdmin = Convert.ToBoolean(row["IsAdmin"])
+                    PasswordHash = (string)row["PasswordHash"],
+                    Position = (EmployeePosition)Enum.Parse(typeof(EmployeePosition), (string)row["Position"]),
+                    IsAdmin = (bool)row["IsAdmin"]
                 };
 
                 return employee;
@@ -71,8 +70,6 @@ namespace ChapeauDAL
 
             return null; // Employee not found
         }
-
-
     }
 }
 

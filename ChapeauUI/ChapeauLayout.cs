@@ -11,12 +11,15 @@ namespace ChapeauUI
         private RestaurauntView restaurantView;
         private KitchenAndBarView kitchenAndBarView;
 
+        private TableViewMenu tableViewMenu;
         public ChapeauLayout()
         {
             orderView = new OrderView(this);
             loginView = new LoginView(this);
             restaurantView = new RestaurauntView(this);
             kitchenAndBarView = new KitchenAndBarView(this);
+            tableViewMenu = new TableViewMenu(this);
+
 
             InitializeComponent();
             InitializeViews();
@@ -41,6 +44,16 @@ namespace ChapeauUI
         {
             return restaurantView;
         }
+        public BillingView GetPaymentView()
+        {
+            throw new NotImplementedException();
+            //return paymentView;
+        }
+
+        public TableViewMenu GetTableStaus()
+        {
+            return tableViewMenu;
+        }
 
         private void InitializeViews()
         {
@@ -49,6 +62,7 @@ namespace ChapeauUI
                 orderView,
                 loginView,
                 restaurantView,
+                tableViewMenu,
                 kitchenAndBarView
             };
 
@@ -72,6 +86,20 @@ namespace ChapeauUI
 
         private void takingOrdersToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            ApplicationState global = ApplicationState.GetInstance();
+            // TODO: mocking; remove later;
+            global.CurrentTable = new Table()
+            {
+                TableId = 1,
+                TableNumber = 1,
+                Status = TableStatus.Occupied,
+            };
+
+            global.EmployeeAccount = new Employee()
+            {
+                ID = 233 // should be employee number
+            };
+
             ShowView(orderView);
             orderView.LoadMenu(MenuCardType.Lunch, MenuCategoryType.Starters);
         }
@@ -97,5 +125,10 @@ namespace ChapeauUI
             kitchenAndBarView.SetViewMode(ViewMode.Bar);
             ShowView(kitchenAndBarView);
         }
+        private void payingTheBillToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            //ShowView(paymentView);
+        }
+        
     }
 }

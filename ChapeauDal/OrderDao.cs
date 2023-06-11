@@ -7,6 +7,9 @@ using ChapeauDAL;
 using ChapeauModel;
 using System.Data;
 using System.Data.SqlClient;
+using System.Xml.Linq;
+using System.Configuration;
+using System.Collections;
 
 namespace ChapeauDAL
 {
@@ -37,6 +40,51 @@ namespace ChapeauDAL
             return orders;
 
         }
+        
+        public List<Order> GetOpenOrdersForTable(Table table)
+        {
+            string query = @"SELECT * FROM ORDERS WHERE TableId = @TableId AND BillId IS NULL";
+
+            DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter[]
+            {
+                new SqlParameter("@TableId", table.TableId)
+            }) ;
+
+            List<Order> orders = ReadTables1(dataTable);
+
+            foreach (Order order in orders)
+            {
+                order.OrderItems = orderItemDao.GetOrderItems(order);
+            }
+
+            return orders;
+        }
+
+        public Order GetOneOrder(int orderId)
+        {
+            string query = @"SELECT OrderId, OrderNumber, PlacementTime, EmployeeNumber, TableId, BillId 
+                                FROM ORDERS
+                                WHERE OrderId = @OrderId";
+
+            DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter("@OrderId", orderId));
+            if (dataTable.Rows.Count == 0) return null;
+
+            DataRow row = dataTable.Rows[0];
+
+            Order order = new Order()
+            {
+                Id = (int)row["OrderId"],
+                Number = (int)row["OrderNumber"],
+                PlacementTime = (DateTime)row["PlacementTime"],
+                EmployeeNumber = (int)row["EmployeeNumber"],
+                TableId = (int)row["TableId"],
+                BillId = DBNull.Value.Equals(row["BillId"]) ? null : (int)row["BillId"]
+            };
+
+            order.OrderItems = orderItemDao.GetOrderItems(order);
+
+            return order;
+        }
 
         public int GetLastOrderNumber()
         {
@@ -58,10 +106,33 @@ namespace ChapeauDAL
             }, true);
 
             // sql server returns id as decimal (no idea why)
-            int orderId = decimal.ToInt32((decimal)scalar);
+            order.Id = decimal.ToInt32((decimal)scalar);
 
-            orderItemDao.SaveOrderItems(orderId, order.OrderItems);
+            orderItemDao.SaveOrderItems(order);
         }
+
+        private List<Order> ReadTables1(DataTable dataTable)
+        {
+            List<Order> orders = new List<Order>();
+
+            foreach (DataRow row in dataTable.Rows)
+            {
+                Order order = new Order()
+                {
+                    Id = (int)row["OrderId"],
+                    Number = (int)row["OrderNumber"],
+                    PlacementTime = (DateTime)row["PlacementTime"],
+                    EmployeeNumber = (int)row["EmployeeNumber"],
+                    TableId = (int)row["TableId"],
+                    BillId = DBNull.Value.Equals(row["BillId"]) ? null : (int)row["BillId"]
+                };
+
+                orders.Add(order);
+            }
+
+            return orders;
+        }
+
 
         private List<Order> ReadTables(DataTable dataTable)
         {
