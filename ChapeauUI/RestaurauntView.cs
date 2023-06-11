@@ -30,6 +30,8 @@ namespace ChapeauUI
 
         private void LogoutBtn_Click(object sender, EventArgs e)
         {
+            global.CurrentTable = null;
+            global.EmployeeAccount = null;
             layout.ShowView(layout.GetLoginView());
         }
 
@@ -57,7 +59,7 @@ namespace ChapeauUI
         {
             List<Order> allOrders = OrderService.GetOpenOrdersForTable(tableUserControl.table);
             int readyOrders = 0;
-            int servedOrders = 0;
+            int preparingOrders = 0;
 
             foreach (Order order in allOrders)
             {
@@ -67,14 +69,14 @@ namespace ChapeauUI
                     {
                         readyOrders++;
                     }
-                    if (item.Status == OrderItemStatus.Served)
+                    if (item.Status == OrderItemStatus.Preparing)
                     {
-                        servedOrders++;
+                        preparingOrders++;
                     }
 
                 }
             }
-            tableUserControl.TableServingDisplay(readyOrders, servedOrders);
+            tableUserControl.TableServingDisplay(readyOrders, preparingOrders);
         }
 
         public void SetSelectedTable(Table table)
