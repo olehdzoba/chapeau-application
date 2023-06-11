@@ -20,7 +20,6 @@ namespace ChapeauUI
     public partial class TableViewMenu : UserControl
     {
         private ChapeauLayout layout;
-        private TableService tableService = new TableService();
         private Table selectedTable;
         private ApplicationState global;
         private TimeSpan waitingTime;
@@ -31,11 +30,13 @@ namespace ChapeauUI
             this.layout = layout;
             ApplicationState global = ApplicationState.GetInstance();
             this.global = global;
-
+            TableNumberLbl.Text = $"Table №{global.CurrentTable.TableNumber}";
+            EmployeeNameLbl.Text = global.EmployeeAccount.FullName;
         }
 
         private void TableViewMenu_Load(object sender, EventArgs e)
         {
+            
             timer.Start();
             timer.Interval = 3000;
             timer.Tick += Refreshing;

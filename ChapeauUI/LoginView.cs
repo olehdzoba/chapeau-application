@@ -18,7 +18,7 @@ namespace ChapeauUI
     {
         private ChapeauLayout layout;
 
-        private EmployeeService employeeService = new EmployeeService();
+        
         private ApplicationState global;
         public LoginView(ChapeauLayout layout)
         {
@@ -31,10 +31,10 @@ namespace ChapeauUI
         private void EnterBtn_Click(object sender, EventArgs e)
         {
 
-            Employee employee = employeeService.GetEmployeeByFullName(UsernameBox.Text);
+            Employee employee = EmployeeService.GetEmployeeByFullName(UsernameBox.Text);
 
 
-            if (employee == null || employeeService.CheckPassword(employee, PinBox.Text) == false)
+            if (employee == null || EmployeeService.CheckPassword(employee, PinBox.Text) == false)
             {
                 MessageBox.Show("Invalid credentials");
                 return;
