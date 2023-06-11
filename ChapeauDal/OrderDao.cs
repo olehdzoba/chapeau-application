@@ -7,7 +7,9 @@ using ChapeauDAL;
 using ChapeauModel;
 using System.Data;
 using System.Data.SqlClient;
+using System.Xml.Linq;
 using System.Configuration;
+using System.Collections;
 
 namespace ChapeauDAL
 {
@@ -92,9 +94,9 @@ namespace ChapeauDAL
             }, true);
 
             // sql server returns id as decimal (no idea why)
-            int orderId = decimal.ToInt32((decimal)scalar);
+            order.Id = decimal.ToInt32((decimal)scalar);
 
-            orderItemDao.SaveOrderItems(orderId, order.OrderItems);
+            orderItemDao.SaveOrderItems(order);
         }
 
         private List<Order> ReadTables(DataTable dataTable)
@@ -118,6 +120,8 @@ namespace ChapeauDAL
 
             return orders;
         }
+        
+        
 
     }
 }

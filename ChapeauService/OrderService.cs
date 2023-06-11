@@ -81,5 +81,10 @@ namespace ChapeauService
             existingItem.Count = newCount;
             if (existingItem.Count == 0) order.OrderItems.Remove(existingItem);
         }
+
+        public static void MarkAsServed(OrderItem item)
+        {
+            orderItemDao.MarkAsServed(item);
+        }
     }
 }

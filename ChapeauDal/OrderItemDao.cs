@@ -57,6 +57,16 @@ namespace ChapeauDAL
             }
         }
 
+        public void MarkAsServed(OrderItem item)
+        {
+            string query = @"UPDATE ORDER_ITEMS SET Status = @newStatus WHERE OrderItemId = @ItemId";
+            ExecuteEditQuery(query, new SqlParameter[]
+            {
+                new SqlParameter("newStatus", OrderItemStatus.Served.ToString()),
+                new SqlParameter("ItemId", item.OrderItemId)
+            });
+        }
+
         public void DecreaseItemsFromStock(List<OrderItem> orderItems)
         {
             string query = @"UPDATE MENU_ITEMS SET StockQuantity = @StockQuantity
