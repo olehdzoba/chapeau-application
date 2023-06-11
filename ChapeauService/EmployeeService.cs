@@ -9,16 +9,16 @@ using BCryptTools = BCrypt.Net.BCrypt;
 
 namespace ChapeauService
 {
-    public class EmployeeService
+    public static class EmployeeService
     {
-        private EmployeeDao employeeDao = new EmployeeDao();
+        private static EmployeeDao employeeDao = new EmployeeDao();
 
-        public Employee GetEmployeeByFullName(string fullname)
+        public static Employee GetEmployeeByFullName(string fullname)
         {
             return employeeDao.GetEmployeeByFullName(fullname);
         }
 
-        public bool CheckPassword(Employee employee, string password)
+        public static bool CheckPassword(Employee employee, string password)
         {
             return BCryptTools.Verify(password, employee.PasswordHash);
         }

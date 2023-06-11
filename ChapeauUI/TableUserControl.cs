@@ -46,9 +46,9 @@ namespace ChapeauUI
             }
         }
 
-        public void TableServingDisplay(int readyOrders, int servedOrders)
+        public void TableServingDisplay(int readyOrders, int preparingOrders)
         {
-            RunLbl.Text = $"Bring {readyOrders} orders.\n{servedOrders} orders served";
+            RunLbl.Text = $"Bring {readyOrders} orders.\n{preparingOrders} orders preparing";
             if (readyOrders == 0)
             {
                 RunLbl.Hide();
@@ -63,7 +63,7 @@ namespace ChapeauUI
             {
                 BackColor = Color.Green;
             }
-            if (table.Status == TableStatus.Occupied)
+           else
             {
                 BackColor = Color.Red;
             }
