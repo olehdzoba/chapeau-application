@@ -20,7 +20,7 @@ namespace ChapeauService
 
         public void ChangeTableStatus(Table table, TableStatus status)
         {
-            tableDao.ChangeStatusOfTheTable(table, status);
+            tableDao.ChangeTableStatus(table, status);
         }
     }
 }

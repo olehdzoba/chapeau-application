@@ -28,51 +28,114 @@
         /// </summary>
         private void InitializeComponent()
         {
-            label1 = new Label();
-            TableOrderView = new ListView();
-            OrderPreparationTime = new ColumnHeader();
-            OrderItemName = new ColumnHeader();
-            OrderItemStatus = new ColumnHeader();
-            OrderItemAmount = new ColumnHeader();
+            components = new System.ComponentModel.Container();
+            TableNumberLbl = new Label();
+            EmployeeNameLbl = new Label();
+            listView1 = new ListView();
+            columnHeader2 = new ColumnHeader();
+            columnHeader3 = new ColumnHeader();
+            columnHeader4 = new ColumnHeader();
+            columnHeader1 = new ColumnHeader();
+            Markbtn = new Button();
+            timer1 = new System.Windows.Forms.Timer(components);
             SuspendLayout();
             // 
-            // label1
+            // TableNumberLbl
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(411, 27);
-            label1.Name = "label1";
-            label1.Size = new Size(83, 15);
-            label1.TabIndex = 0;
-            label1.Text = "Table_Number";
+            TableNumberLbl.AutoSize = true;
+            TableNumberLbl.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point);
+            TableNumberLbl.Location = new Point(361, 29);
+            TableNumberLbl.Name = "TableNumberLbl";
+            TableNumberLbl.Size = new Size(146, 30);
+            TableNumberLbl.TabIndex = 0;
+            TableNumberLbl.Text = "Table_Number";
             // 
-            // TableOrderView
+            // EmployeeNameLbl
             // 
-            TableOrderView.Columns.AddRange(new ColumnHeader[] { OrderPreparationTime, OrderItemName, OrderItemStatus, OrderItemAmount });
-            TableOrderView.Location = new Point(61, 100);
-            TableOrderView.Name = "TableOrderView";
-            TableOrderView.Size = new Size(796, 356);
-            TableOrderView.TabIndex = 1;
-            TableOrderView.UseCompatibleStateImageBehavior = false;
+            EmployeeNameLbl.AutoSize = true;
+            EmployeeNameLbl.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point);
+            EmployeeNameLbl.Location = new Point(740, 16);
+            EmployeeNameLbl.Name = "EmployeeNameLbl";
+            EmployeeNameLbl.Size = new Size(144, 25);
+            EmployeeNameLbl.TabIndex = 2;
+            EmployeeNameLbl.Text = "EmployeeName";
+            // 
+            // listView1
+            // 
+            listView1.Columns.AddRange(new ColumnHeader[] { columnHeader2, columnHeader3, columnHeader4, columnHeader1 });
+            listView1.Location = new Point(53, 72);
+            listView1.Name = "listView1";
+            listView1.Size = new Size(842, 381);
+            listView1.TabIndex = 3;
+            listView1.UseCompatibleStateImageBehavior = false;
+            listView1.View = View.Details;
+            // 
+            // columnHeader2
+            // 
+            columnHeader2.DisplayIndex = 1;
+            columnHeader2.Text = "Name";
+            columnHeader2.Width = 500;
+            // 
+            // columnHeader3
+            // 
+            columnHeader3.DisplayIndex = 2;
+            columnHeader3.Text = "Status";
+            columnHeader3.Width = 150;
+            // 
+            // columnHeader4
+            // 
+            columnHeader4.DisplayIndex = 3;
+            columnHeader4.Text = "Amount";
+            columnHeader4.Width = 130;
+            // 
+            // columnHeader1
+            // 
+            columnHeader1.DisplayIndex = 0;
+            columnHeader1.Text = "Waiting Time";
+            columnHeader1.Width = 155;
+            // 
+            // Markbtn
+            // 
+            Markbtn.BackColor = Color.Lime;
+            Markbtn.Font = new Font("Segoe UI", 13.875F, FontStyle.Regular, GraphicsUnit.Point);
+            Markbtn.Location = new Point(376, 465);
+            Markbtn.Margin = new Padding(2, 1, 2, 1);
+            Markbtn.Name = "Markbtn";
+            Markbtn.Size = new Size(246, 56);
+            Markbtn.TabIndex = 4;
+            Markbtn.Text = "Mark as served";
+            Markbtn.UseVisualStyleBackColor = false;
+            Markbtn.Click += Markbtn_Click;
+            // 
+            // timer1
+            // 
+            timer1.Tick += TableViewMenu_Load;
             // 
             // TableViewMenu
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            Controls.Add(TableOrderView);
-            Controls.Add(label1);
+            Controls.Add(Markbtn);
+            Controls.Add(listView1);
+            Controls.Add(EmployeeNameLbl);
+            Controls.Add(TableNumberLbl);
             Name = "TableViewMenu";
             Size = new Size(954, 590);
+            Load += TableViewMenu_Load;
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private Label label1;
-        private ListView TableOrderView;
-        private ColumnHeader OrderPreparationTime;
-        private ColumnHeader OrderItemName;
-        private ColumnHeader OrderItemStatus;
-        private ColumnHeader OrderItemAmount;
+        private Label TableNumberLbl;
+        private Label EmployeeNameLbl;
+        private ListView listView1;
+        private ColumnHeader columnHeader2;
+        private ColumnHeader columnHeader3;
+        private ColumnHeader columnHeader4;
+        private ColumnHeader columnHeader1;
+        private Button Markbtn;
+        private System.Windows.Forms.Timer timer1;
     }
 }
