@@ -16,10 +16,9 @@ namespace ChapeauUI
     {
         private ApplicationState global;
         private ChapeauLayout layout;
-        private TableService tableService = new TableService();
         private Table selectedTable;
         private List<TableUserControl> tableControls = new List<TableUserControl>();
-    
+
         public RestaurauntView(ChapeauLayout layout)
         {
             this.layout = layout;
@@ -44,10 +43,10 @@ namespace ChapeauUI
         private void RenderTables()
         {
             flowLayoutTables.Controls.Clear();
-            List<Table> tables = tableService.GetTables();
+            List<Table> tables = TableService.GetTables();
             foreach (Table table in tables)
             {
-                
+
                 TableUserControl tableUserControl = new TableUserControl(this, table);
                 flowLayoutTables.Controls.Add(tableUserControl);
                 tableControls.Add(tableUserControl);
@@ -63,7 +62,7 @@ namespace ChapeauUI
 
             foreach (Order order in allOrders)
             {
-                foreach(OrderItem item in order.OrderItems)
+                foreach (OrderItem item in order.OrderItems)
                 {
                     if (item.Status == OrderItemStatus.Ready)
                     {
@@ -81,10 +80,10 @@ namespace ChapeauUI
 
         public void SetSelectedTable(Table table)
         {
-            
+
             selectedTable = table;
             global.CurrentTable = selectedTable;
-            
+
         }
 
         public void DeselectAllTables()
@@ -93,7 +92,7 @@ namespace ChapeauUI
             {
                 table.SetBackColor();
             }
-            
+
         }
 
         public void StatusCheck()
@@ -107,34 +106,35 @@ namespace ChapeauUI
             if (selectedTable.Status == TableStatus.Occupied)
             {
                 Occupybtn.Enabled = false;
-                Freebtn.Enabled =true;
+                Freebtn.Enabled = true;
                 Occupybtn.Refresh();
             }
-           
+
         }
 
         private void Freebtn_Click(object sender, EventArgs e)
         {
-            if (selectedTable == null) return;
-            tableService.ChangeTableStatus(selectedTable, TableStatus.Free);
+            if (selectedTable == null) MessageBox.Show("No table selected");
+            TableService.ChangeTableStatus(selectedTable, TableStatus.Free);
             RenderTables();
         }
 
         private void Occupybtn_Click(object sender, EventArgs e)
         {
-            if (selectedTable == null) return;
-            tableService.ChangeTableStatus(selectedTable, TableStatus.Occupied);
+            if (selectedTable == null) MessageBox.Show("No table selected"); 
+            TableService.ChangeTableStatus(selectedTable, TableStatus.Occupied);
             RenderTables();
         }
 
         private void Statusbtn_Click(object sender, EventArgs e)
         {
-            if (selectedTable == null) return;
+            if (selectedTable == null) MessageBox.Show("No table selected");
             layout.ShowView(layout.GetTableStaus());
         }
 
         private void Checkoutbtn_Click(object sender, EventArgs e)
         {
+            if (selectedTable == null || selectedTable.Status == TableStatus.Free) MessageBox.Show("Cannot make a checkout"); return;
             layout.ShowView(layout.GetPaymentView());
         }
     }
