@@ -88,6 +88,20 @@ namespace ChapeauUI
 
         private void takingOrdersToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            ApplicationState global = ApplicationState.GetInstance();
+            // TODO: mocking; remove later;
+            global.CurrentTable = new Table()
+            {
+                TableId = 1,
+                TableNumber = 1,
+                Status = TableStatus.Occupied,
+            };
+
+            global.EmployeeAccount = new Employee()
+            {
+                ID = 233 // should be employee number
+            };
+
             ShowView(orderView);
             orderView.LoadMenu(MenuCardType.Lunch, MenuCategoryType.Starters);
         }

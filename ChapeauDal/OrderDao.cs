@@ -94,9 +94,9 @@ namespace ChapeauDAL
             }, true);
 
             // sql server returns id as decimal (no idea why)
-            int orderId = decimal.ToInt32((decimal)scalar);
+            order.Id = decimal.ToInt32((decimal)scalar);
 
-            orderItemDao.SaveOrderItems(orderId, order.OrderItems);
+            orderItemDao.SaveOrderItems(order);
         }
 
         private List<Order> ReadTables(DataTable dataTable)
