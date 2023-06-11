@@ -31,8 +31,8 @@ namespace ChapeauUI
         private void EnterBtn_Click(object sender, EventArgs e)
         {
 
-            Employee employee = employeeService.GetEmployeeByUsername(UsernameBox.Text);
-            
+            Employee employee = employeeService.GetEmployeeByFullName(UsernameBox.Text);
+
 
             if (employee == null || employeeService.CheckPassword(employee, PinBox.Text) == false)
             {
@@ -51,7 +51,11 @@ namespace ChapeauUI
                 global.EmployeeAccount = employee;
                 layout.ShowView(layout.GetKitchenView());
             }
-
+            if (employee.Position == EmployeePosition.Barman)
+            {
+                global.EmployeeAccount = employee;
+                layout.ShowView(layout.GetKitchenView());
+            }
         }
 
 

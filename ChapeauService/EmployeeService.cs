@@ -13,10 +13,9 @@ namespace ChapeauService
     {
         private EmployeeDao employeeDao = new EmployeeDao();
 
-        public Employee GetEmployeeByUsername(string username)
+        public Employee GetEmployeeByFullName(string fullname)
         {
-            Employee employee = employeeDao.GetEmployeeByName(username);
-            return employee;
+            return employeeDao.GetEmployeeByFullName(fullname);
         }
 
         public bool CheckPassword(Employee employee, string password)

@@ -35,11 +35,11 @@
             // Table_Number
             // 
             Table_Number.AutoSize = true;
-            Table_Number.Font = new Font("Segoe UI", 18F, FontStyle.Regular, GraphicsUnit.Point);
-            Table_Number.Location = new Point(40, 27);
+            Table_Number.Font = new Font("Segoe UI", 21.75F, FontStyle.Regular, GraphicsUnit.Point);
+            Table_Number.Location = new Point(39, 9);
             Table_Number.Margin = new Padding(2, 0, 2, 0);
             Table_Number.Name = "Table_Number";
-            Table_Number.Size = new Size(27, 32);
+            Table_Number.Size = new Size(33, 40);
             Table_Number.TabIndex = 0;
             Table_Number.Text = "1";
             Table_Number.Click += TableUserControl_Click;
@@ -47,7 +47,7 @@
             // RunLbl
             // 
             RunLbl.AutoSize = true;
-            RunLbl.Location = new Point(8, 58);
+            RunLbl.Location = new Point(2, 50);
             RunLbl.Margin = new Padding(2, 0, 2, 0);
             RunLbl.Name = "RunLbl";
             RunLbl.Size = new Size(76, 15);

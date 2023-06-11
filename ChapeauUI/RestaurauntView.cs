@@ -16,10 +16,10 @@ namespace ChapeauUI
     {
         private ApplicationState global;
         private ChapeauLayout layout;
-        public TableService tableService = new TableService();
+        private TableService tableService = new TableService();
         private Table selectedTable;
-        public List<TableUserControl> Tables = new List<TableUserControl>();
-        private TableViewMenu menu;
+        private List<TableUserControl> tableControls = new List<TableUserControl>();
+    
         public RestaurauntView(ChapeauLayout layout)
         {
             this.layout = layout;
@@ -46,35 +46,40 @@ namespace ChapeauUI
             foreach (Table table in tables)
             {
                 
-                TableUserControl tv = new TableUserControl(table, this);
-                flowLayoutTables.Controls.Add(tv);
-                Tables.Add(tv);
-                CheckRunning(tv);
+                TableUserControl tableUserControl = new TableUserControl(this, table);
+                flowLayoutTables.Controls.Add(tableUserControl);
+                tableControls.Add(tableUserControl);
+                CheckReadyOrders(tableUserControl);
             }
         }
 
-        private void CheckRunning(TableUserControl tv)
+        private void CheckReadyOrders(TableUserControl tableUserControl)
         {
-            List<Order> allOrders = OrderService.GetOpenOrdersForTable(tv.table);
-            int runCount = 0;
-            
+            List<Order> allOrders = OrderService.GetOpenOrdersForTable(tableUserControl.table);
+            int readyOrders = 0;
+            int servedOrders = 0;
+
             foreach (Order order in allOrders)
             {
                 foreach(OrderItem item in order.OrderItems)
                 {
                     if (item.Status == OrderItemStatus.Ready)
                     {
-                        runCount++;
-                        
+                        readyOrders++;
                     }
-                      
+                    if (item.Status == OrderItemStatus.Served)
+                    {
+                        servedOrders++;
+                    }
+
                 }
             }
-            tv.HighLightTable(runCount);
+            tableUserControl.TableServingDisplay(readyOrders, servedOrders);
         }
 
         public void SetSelectedTable(Table table)
         {
+            
             selectedTable = table;
             global.CurrentTable = selectedTable;
             
@@ -82,9 +87,9 @@ namespace ChapeauUI
 
         public void DeselectAllTables()
         {
-            foreach (TableUserControl table in Tables)
+            foreach (TableUserControl table in tableControls)
             {
-                table.SetDefaultColor();
+                table.SetBackColor();
             }
             
         }
@@ -97,46 +102,32 @@ namespace ChapeauUI
                 Occupybtn.Enabled = true;
                 Freebtn.Refresh();
             }
-            else if (selectedTable.Status == TableStatus.Occupied)
+            if (selectedTable.Status == TableStatus.Occupied)
             {
                 Occupybtn.Enabled = false;
                 Freebtn.Enabled =true;
                 Occupybtn.Refresh();
             }
-            else
-            {
-                return;
-            }
+           
         }
 
         private void Freebtn_Click(object sender, EventArgs e)
         {
-            if (selectedTable == null)
-            {
-                return;
-            }
-           
+            if (selectedTable == null) return;
             tableService.ChangeTableStatus(selectedTable, TableStatus.Free);
             RenderTables();
         }
 
         private void Occupybtn_Click(object sender, EventArgs e)
         {
-            if (selectedTable == null)
-            {
-                return;
-            }
-            
+            if (selectedTable == null) return;
             tableService.ChangeTableStatus(selectedTable, TableStatus.Occupied);
             RenderTables();
         }
 
         private void Statusbtn_Click(object sender, EventArgs e)
         {
-            if (selectedTable == null)
-            {
-                return;
-            }
+            if (selectedTable == null) return;
             layout.ShowView(layout.GetTableStaus());
         }
 

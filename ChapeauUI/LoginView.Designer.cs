@@ -56,7 +56,7 @@
             ForgotLbl.Cursor = Cursors.Hand;
             ForgotLbl.Font = new Font("Segoe UI", 12F, FontStyle.Underline, GraphicsUnit.Point);
             ForgotLbl.ForeColor = SystemColors.ActiveCaptionText;
-            ForgotLbl.Location = new Point(425, 390);
+            ForgotLbl.Location = new Point(416, 391);
             ForgotLbl.Name = "ForgotLbl";
             ForgotLbl.Size = new Size(138, 21);
             ForgotLbl.TabIndex = 1;
@@ -68,7 +68,7 @@
             PinLbl.AutoSize = true;
             PinLbl.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point);
             PinLbl.ForeColor = SystemColors.ActiveCaptionText;
-            PinLbl.Location = new Point(447, 206);
+            PinLbl.Location = new Point(457, 206);
             PinLbl.Name = "PinLbl";
             PinLbl.Size = new Size(80, 25);
             PinLbl.TabIndex = 2;
@@ -109,7 +109,7 @@
             ContactLbl.Cursor = Cursors.Hand;
             ContactLbl.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point);
             ContactLbl.ForeColor = Color.Red;
-            ContactLbl.Location = new Point(389, 356);
+            ContactLbl.Location = new Point(385, 356);
             ContactLbl.Name = "ContactLbl";
             ContactLbl.Size = new Size(205, 25);
             ContactLbl.TabIndex = 6;
