@@ -15,101 +15,59 @@ namespace ChapeauUI
 {
     public partial class OrderView : UserControl
     {
-        private ApplicationState global;
         private ChapeauLayout layout;
+        private ApplicationState global = ApplicationState.GetInstance();
 
         private Order currentOrder = new Order();
         private OrderItem? selectedOrderItem;
 
-        private MenuCardType currentMenuCard;
-        private MenuCategoryType currentMenuCategory;
-
         public OrderView(ChapeauLayout layout)
         {
-            InitializeComponent();
             this.layout = layout;
-
-            ApplicationState global = ApplicationState.GetInstance();
-            this.global = global;
-
-            // TODO: mocking; remove later;
-            global.CurrentTable = new Table()
-            {
-                TableId = 1,
-                TableNumber = 1,
-                Status = TableStatus.Occupied,
-            };
-
-            global.EmployeeAccount = new Employee()
-            {
-                ID = 233 // should be employee number
-            };
-
-            lblTable.Text = $"Table {global.CurrentTable.TableNumber}";
+            InitializeComponent();
         }
+
+        
 
         public void LoadMenu(MenuCardType menuCard, MenuCategoryType menuCategory)
         {
-            currentMenuCard = menuCard;
-            currentMenuCategory = menuCategory;
-
             RenderCategoryButtons(menuCard);
             RenderMenuItems(menuCard, menuCategory);
         }
 
-
         public void UpdateOrderedItem(MenuItem menuItem, bool isAddingItem)
         {
-            OrderItem? existingItem = currentOrder.OrderItems.Find(ordered => ordered.MenuItem.ItemId == menuItem.ItemId);
-            int newCount;
-
-            if (existingItem == null)
+            if (isAddingItem)
             {
-                if (!isAddingItem) return;
-                AddNewOrderItem(currentOrder, menuItem);
-                newCount = 1;
-
-                RenderOrderedItems();
+                int newCount = OrderService.IncreaseOrderItem(currentOrder, menuItem);
+                if (newCount == 1)
+                {
+                    RenderOrderedItems();
+                    RenderUpdatedCount(flowMenu, menuItem, newCount);
+                }
+                else
+                {
+                    RenderUpdatedCount(flowMenu, menuItem, newCount);
+                    RenderUpdatedCount(flowOrder, menuItem, newCount);
+                }
             }
             else
             {
-                UpdateExistingItem(existingItem, isAddingItem, currentOrder);
-                newCount = existingItem.Count;
-
-                if (newCount == 0) RenderOrderedItems();
+                int newCount = OrderService.DescreaseOrderItem(currentOrder, menuItem);
+                if (newCount == 0)
+                {
+                    RenderOrderedItems();
+                    RenderUpdatedCount(flowMenu, menuItem, newCount);
+                }
+                else
+                {
+                    RenderUpdatedCount(flowMenu, menuItem, newCount);
+                    RenderUpdatedCount(flowOrder, menuItem, newCount);
+                }
             }
 
-            if (existingItem != null && newCount != 0)
-            {
-                RenderUpdatedCount(flowOrder, menuItem, newCount);
-            }
-
-            RenderUpdatedCount(flowMenu, menuItem, newCount);
-
+            //RenderUpdatedCount(flowMenu, menuItem, newCount);
             UpdateTotalPrice();
-        }
-
-        private void AddNewOrderItem(Order currentOrder, MenuItem menuItem)
-        {
-            OrderItem ordered = new OrderItem()
-            {
-                MenuItem = menuItem,
-                Status = OrderItemStatus.Opened,
-                Count = 1,
-                Comment = ""
-            };
-
-            currentOrder.OrderItems.Add(ordered);
-        }
-
-        private void UpdateExistingItem(OrderItem existingItem, bool isAddingItem, Order currentOrder)
-        {
-            if (isAddingItem) existingItem.Count++;
-            else
-            {
-                existingItem.Count--;
-                if (existingItem.Count == 0) currentOrder.OrderItems.Remove(existingItem);
-            }
         }
 
         public void TriggerSelectItem(MenuItem menuItem)
@@ -204,6 +162,10 @@ namespace ChapeauUI
             }
         }
 
+        private void SetTableNumber(int tableNumber)
+        {
+            lblTable.Text = $"Table {tableNumber}";
+        }
         private void UpdateTotalPrice()
         {
             lblTotal.Text = currentOrder.TotalPrice.ToString("c2");
@@ -214,6 +176,7 @@ namespace ChapeauUI
             currentOrder.OrderItems.Clear();
             flowOrder.Controls.Clear();
         }
+
 
         private void RedirectBack()
         {
@@ -231,21 +194,9 @@ namespace ChapeauUI
         // == Event Handlers
         // ====================================================
 
-        private void btnComment_Click(object sender, EventArgs e)
+        private void OrderView_VisibleChanged(object sender, EventArgs e)
         {
-            if (selectedOrderItem == null) return;
-
-            PromptDialog prompt = new PromptDialog($"Adding comment to: {selectedOrderItem.MenuItem.ShortName}", selectedOrderItem.Comment);
-            prompt.ShowDialog(this);
-
-            if (prompt.Result == DialogResult.Cancel) return;
-
-            selectedOrderItem.Comment = prompt.Value;
-
-            selectedOrderItem = null;
-            btnComment.Enabled = false;
-
-            RenderOrderedItems();
+            if (global.CurrentTable != null) SetTableNumber(global.CurrentTable.TableNumber);
         }
 
         private void btnLunch_Click(object sender, EventArgs e)
@@ -266,6 +217,23 @@ namespace ChapeauUI
         private void btnBack_Click(object sender, EventArgs e)
         {
             RedirectBack();
+        }
+
+        private void btnComment_Click(object sender, EventArgs e)
+        {
+            if (selectedOrderItem == null) return;
+
+            PromptDialog prompt = new PromptDialog($"Adding comment to: {selectedOrderItem.MenuItem.ShortName}", selectedOrderItem.Comment);
+            prompt.ShowDialog(this);
+
+            if (prompt.Result == DialogResult.Cancel) return;
+
+            selectedOrderItem.Comment = prompt.Value;
+
+            selectedOrderItem = null;
+            btnComment.Enabled = false;
+
+            RenderOrderedItems();
         }
 
         private void btnDiscard_Click(object sender, EventArgs e)
@@ -301,5 +269,7 @@ namespace ChapeauUI
             ClearOrder();
             RedirectBack();
         }
+
+        
     }
 }

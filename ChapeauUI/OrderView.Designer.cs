@@ -263,6 +263,7 @@
             Controls.Add(pnlContainer);
             Name = "OrderView";
             Size = new Size(1120, 691);
+            VisibleChanged += OrderView_VisibleChanged;
             pnlContainer.ResumeLayout(false);
             pnlContainer.PerformLayout();
             pnlOrdered.ResumeLayout(false);
