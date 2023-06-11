@@ -8,50 +8,62 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using ChapeauModel;
+using ChapeauService;
 
 namespace ChapeauUI
 {
     public partial class TableUserControl : UserControl
     {
         private bool isSelected = false;
-        private Table Table;
+        public Table table;
         RestaurauntView restaurauntView;
-
-        
+        TableViewMenu tableViewMenu;
+        private ChapeauLayout layout;
         public TableUserControl(Table table, RestaurauntView restaurauntView)
         {
             InitializeComponent();
-            this.Table = table;
-            Table_Number.Text = table.TableNumber.ToString();
+            this.table = table;
             this.restaurauntView = restaurauntView;
+            Table_Number.Text = table.TableNumber.ToString();
             SetDefaultColor();
         }
 
         private void TableUserControl_Click(object sender, EventArgs e)
         {
-
-            
             isSelected = !isSelected;
-            if (isSelected == true)
+            if (isSelected)
             {
+
+                restaurauntView.DeselectAllTables();
                 BackColor = Color.Blue;
-                restaurauntView.SetSelectedTable(Table);
+                restaurauntView.SetSelectedTable(table);
+                restaurauntView.StatusCheck();
             }
-            if (isSelected == false)
+            else
             {
                 SetDefaultColor();
                 restaurauntView.SetSelectedTable(null);
             }
-            
         }
 
-        private void SetDefaultColor()
+        public void HighLightTable(int ordersAmount)
         {
-            if (Table.Status == TableStatus.Free)
+            RunLbl.Text = $"Run {ordersAmount} orders";
+            if (ordersAmount == 0)
+            {
+                RunLbl.Hide();
+            }
+            BorderStyle = BorderStyle.Fixed3D;
+
+        }
+
+        public void SetDefaultColor()
+        {
+            if (table.Status == TableStatus.Free)
             {
                 BackColor = Color.Green;
             }
-            if (Table.Status == TableStatus.Occupied)
+            if (table.Status == TableStatus.Occupied)
             {
                 BackColor = Color.Red;
             }

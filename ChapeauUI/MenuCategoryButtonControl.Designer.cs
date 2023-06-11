@@ -38,6 +38,7 @@
             btnCategory.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point);
             btnCategory.ForeColor = Color.White;
             btnCategory.Location = new Point(0, 0);
+            btnCategory.Margin = new Padding(0);
             btnCategory.Name = "btnCategory";
             btnCategory.Size = new Size(94, 29);
             btnCategory.TabIndex = 0;
@@ -53,7 +54,7 @@
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
             Controls.Add(btnCategory);
             Name = "MenuCategoryButtonControl";
-            Size = new Size(97, 32);
+            Size = new Size(94, 29);
             ResumeLayout(false);
         }
 

@@ -9,6 +9,7 @@ namespace ChapeauModel
     public enum TableStatus
     {
         Free,
-        Occupied
+        Occupied, 
+        Open
     }
 }
