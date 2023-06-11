@@ -40,7 +40,6 @@ namespace ChapeauUI
                 return;
             }
 
-
             if (employee.Position == EmployeePosition.Waiter)
             {
                 global.EmployeeAccount = employee;
@@ -49,11 +48,9 @@ namespace ChapeauUI
             if (employee.Position == EmployeePosition.Chef)
             {
                 global.EmployeeAccount = employee;
-                layout.ShowView(layout.GetKitchenView());
+                layout.ShowView(layout.GetKitchenAndBarView());
             }
-
         }
-
 
         private void ForgotLbl_Click(object sender, EventArgs e)
         {

@@ -39,6 +39,21 @@ namespace ChapeauService
             orderItemDao.DecreaseItemsFromStock(order.OrderItems);
         }
 
+        public static void UpdateOrderItemsStatus (OrderItem orderItem)
+        {
+            orderItemDao.UpdateOrderItemStatus(orderItem);
+        }
+
+        public static List<Order> GetRunningOrders()
+        {
+            return orderDao.GetRunningOrders();
+        }
+
+        public static List<Order> GetCompletedOrders()
+        {
+            return orderDao.GetCompletedOrders();
+        }
+
         public static int IncreaseOrderItem(Order order, MenuItem menuItem)
         {
             OrderItem? existingItem = order.OrderItems.Find(ordered => ordered.MenuItem.ItemId == menuItem.ItemId);
