@@ -7,7 +7,9 @@ using ChapeauDAL;
 using ChapeauModel;
 using System.Data;
 using System.Data.SqlClient;
+using System.Xml.Linq;
 using System.Configuration;
+using System.Collections;
 
 namespace ChapeauDAL
 {
@@ -141,6 +143,8 @@ namespace ChapeauDAL
 
             return orders;
         }
+        
+        
 
     }
 }

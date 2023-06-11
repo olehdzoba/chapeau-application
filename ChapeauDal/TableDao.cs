@@ -17,7 +17,7 @@ namespace ChapeauDAL
             return ReadTables(ExecuteSelectQuery(query, new SqlParameter[0]));
         }
 
-        public void ChangeStatusOfTheTable(Table table, TableStatus status)
+        public void ChangeTableStatus(Table table, TableStatus status)
         {
             string query = @"UPDATE TABLES SET Status = @newStatus WHERE TableNumber = @SelectedTableNumber";
             ExecuteEditQuery(query, new SqlParameter[]
