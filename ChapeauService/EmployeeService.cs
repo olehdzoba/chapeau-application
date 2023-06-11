@@ -18,6 +18,13 @@ namespace ChapeauService
             return employeeDao.GetEmployeeByFullName(fullname);
         }
 
+        public static Employee GetEmployeeByID (int employeeID)
+        {
+            return employeeDao.GetEmployeeByID(employeeID);
+          
+        }
+
+       
         public static bool CheckPassword(Employee employee, string password)
         {
             return BCryptTools.Verify(password, employee.PasswordHash);

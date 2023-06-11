@@ -35,7 +35,8 @@ namespace ChapeauUI
 
         private Order currentOrder = new Order();
         private ChapeauLayout layout;
-        private List<Order> tableOrders = new List<Order>();
+        private Bill currentBill;
+        //private List<Order> tableOrders = new List<Order>();
 
         public BillingView(ChapeauLayout layout)
         {
@@ -50,16 +51,27 @@ namespace ChapeauUI
         {
             ApplicationState global = ApplicationState.GetInstance();
 
-            tableOrders = OrderService.GetOpenOrdersForTable(global.CurrentTable);
+            var tableOrders = OrderService.GetOpenOrdersForTable(global.CurrentTable);
+            currentBill = new Bill();
+
+            foreach (Order order in tableOrders)
+            {
+                currentBill.AddOrder(order);
+            };
+
 
             // Once all table orders are loaded, display order items
             DisplayOrderItems();
+            
 
-            totalPrice = CalculateTotalPrice();
+            decimal totalPrice = currentBill.CalculateTotalPrice();
+            decimal totalFoodNonAlcoholPrice = currentBill.CalculateTotalByItemType(MenuItemType.Food) +
+                                               currentBill.CalculateTotalByItemType(MenuItemType.NonAlcoholicDrink);
+            decimal totalAlcoholPrice = currentBill.CalculateTotalByItemType(MenuItemType.AlcoholicDrink);
+
             label3.Text = totalPrice.ToString("c2");
-
-            label6.Text = totalFoodVAT.ToString("c2");
-            label7.Text = totalAlcoholVAT.ToString("c2");
+            label6.Text = (totalFoodNonAlcoholPrice * 0.09m).ToString("c2");
+            label7.Text = (totalAlcoholPrice * 0.09m).ToString("c2");
         }
 
         private void RedirectBack()
@@ -77,66 +89,23 @@ namespace ChapeauUI
         {
             listBill.Items.Clear();
 
-            foreach (Order order in tableOrders)
+            foreach (OrderItem orderItem in currentBill.FinalOrder.OrderItems)
             {
-                foreach (OrderItem orderItem in order.OrderItems)
-                {
-                    MenuItem menuItem = orderItem.MenuItem;
+                MenuItem menuItem = orderItem.MenuItem;
 
-                    ListViewItem item = new ListViewItem(menuItem.Name);
-                    item.SubItems.Add(orderItem.Count.ToString());
-                    item.SubItems.Add(menuItem.Price.ToString("c2"));
+                string menuItemName = menuItem.Name;
 
-                    listBill.Items.Add(item);
-                }
+                ListViewItem item = new ListViewItem(menuItemName);
+                item.SubItems.Add(orderItem.Count.ToString());
+                item.SubItems.Add(menuItem.Price.ToString("c2"));
+
+                listBill.Items.Add(item);
             }
         }
-
-
-        private decimal CalculateTotalPrice() // i tried using the one in Order but that shit fdont work, its apparently 'read only'
-        {
-
-            foreach (Order order in tableOrders)
-            {
-                foreach (OrderItem orderItem in order.OrderItems)
-                {
-                    decimal itemTotal = orderItem.MenuItem.Price;
-                    total += itemTotal;
-                }
-            }
-            foreach (Order order in tableOrders)
-            {
-                foreach (OrderItem orderItem in order.OrderItems)
-                {
-                    MenuItem menuItem = orderItem.MenuItem;
-
-                    if (menuItem.Type == MenuItemType.Food)
-                    {
-                        totalFoodPrice += menuItem.Price;
-                    }
-                    else if (menuItem.Type == MenuItemType.AlcoholicDrink)
-                    {
-                        totalAlcoholPrice += menuItem.Price;
-                    }
-                    else if (menuItem.Type == MenuItemType.NonAlcoholicDrink)
-                    {
-                        totalNonAlcoholPrice += menuItem.Price;
-                    }
-                }
-            }
-
-            totalFoodVAT = totalFoodPrice * (decimal)(foodVAT) + (totalNonAlcoholPrice * (decimal)(foodVAT));
-            totalAlcoholVAT = totalAlcoholPrice * (decimal)(alcoholVAT);
-
-
-            return total;
-        }
-
 
 
         private void cmbPaymentMethod_SelectedIndexChanged(object sender, EventArgs e)
         {
-
             if (cmbPaymentMethod.SelectedItem.ToString() == "Cash")
             {
                 txtBoxCash.Enabled = true;
@@ -146,12 +115,11 @@ namespace ChapeauUI
             {
                 txtBoxCash.Enabled = false;
                 btnChangeAsTIP.Enabled = false;
+                lblRestWithCard.Text = "";
             }
-
-
         }
 
-        private void btnPay_Click(object sender, EventArgs e)
+        private void btnPay_Click(object sender, EventArgs e) //usefull for when i need to save bill (bill close = true)
         {
 
             {
@@ -165,44 +133,68 @@ namespace ChapeauUI
 
         private void txtBoxCash_TextChanged(object sender, EventArgs e)
         {
-            if (cmbPaymentMethod.SelectedItem.ToString() == "Cash")
+            if (cmbPaymentMethod.SelectedItem != null && cmbPaymentMethod.SelectedItem.ToString() == "Cash")
             {
-                // Get the entered cash amount
+                decimal totalPrice = currentBill.CalculateTotalPrice();
                 decimal cashAmount;
+
                 if (decimal.TryParse(txtBoxCash.Text, out cashAmount))
                 {
-                    // Calculate the change
-                    decimal change = totalPrice - cashAmount * -1;
+                    // Calculate the remaining amount to be paid
+                    decimal leftToPay = totalPrice - cashAmount;
 
-                    // Update the lblChange label with the calculated change
-                    lblChange.Text = change.ToString("c2");
+                    // Update the lblRestWithCard label with the calculated remaining amount
+                    if (leftToPay > 0)
+                    {
+                        lblRestWithCard.Text = leftToPay.ToString("c2");
+                    }
+                    else
+                    {
+                        lblRestWithCard.Text = ""; // Clear the label if the remaining amount is not positive
+                    }
+                }
+                else
+                {
+                    txtBoxCash.Text = ""; // Clear the text box if the entered value is not a valid number
+                    lblRestWithCard.Text = ""; // Clear the label when the text box is empty
                 }
             }
         }
 
-        private void btnChangeAsTIP_Click(object sender, EventArgs e)
-        {
 
+
+
+        private void btnChangeAsTIP_Click_1(object sender, EventArgs e)
+        {
             {
                 txtBoxTIP.Text = lblChange.Text;
 
+                //lblTIP.Text = lblChange.Text;
+
                 lblChange.Text = string.Empty;
 
-                txtBoxCash.Text = string.Empty;
-            }
 
+            }
         }
 
         //I have no clue how to save things onto the database so i can only write empty sentences here
         private void btnFeedback_Click(object sender, EventArgs e)
         {
-            string feedback = Microsoft.VisualBasic.Interaction.InputBox("Please provide your feedback:", "Bill Feedback");
+            PromptDialog promptDialog = new PromptDialog("Bill Feedback");
+            promptDialog.ShowDialog();
 
-
-            if (!string.IsNullOrEmpty(feedback))
+            if (promptDialog.Result == DialogResult.OK && !string.IsNullOrEmpty(promptDialog.Value))
             {
                 MessageBox.Show("Thank you for your feedback!", "Feedback Submitted", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
+        }
+
+        private void btnSplit_Click(object sender, EventArgs e)
+        {
+            decimal totalPrice = currentBill.CalculateTotalPrice();
+
+            SplitPart splitPartForm = new SplitPart(totalPrice);
+            splitPartForm.ShowDialog();
         }
     }
 }

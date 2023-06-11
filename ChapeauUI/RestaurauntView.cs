@@ -135,7 +135,7 @@ namespace ChapeauUI
         private void Checkoutbtn_Click(object sender, EventArgs e)
         {
             if (selectedTable == null || selectedTable.Status == TableStatus.Free) MessageBox.Show("Cannot make a checkout"); return;
-            layout.ShowView(layout.GetPaymentView());
+            layout.ShowView(layout.GetBillingView());
         }
     }
 }

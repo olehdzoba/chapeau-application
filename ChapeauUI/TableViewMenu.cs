@@ -30,8 +30,7 @@ namespace ChapeauUI
             this.layout = layout;
             ApplicationState global = ApplicationState.GetInstance();
             this.global = global;
-            TableNumberLbl.Text = $"Table №{global.CurrentTable.TableNumber}";
-            EmployeeNameLbl.Text = global.EmployeeAccount.FullName;
+           
         }
 
         private void TableViewMenu_Load(object sender, EventArgs e)

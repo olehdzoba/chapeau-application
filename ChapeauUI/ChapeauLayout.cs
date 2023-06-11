@@ -1,5 +1,6 @@
 using ChapeauService;
 using ChapeauModel;
+using ChapeauModel.Enumerations;
 
 namespace ChapeauUI
 {
@@ -8,8 +9,8 @@ namespace ChapeauUI
         private OrderView orderView;
         private LoginView loginView;
         private RestaurauntView restaurantView;
-        private KitchenAndBarView kitchenView;
-        private BillingView paymentView;
+        private KitchenAndBarView kitchenAndBarView;
+        private BillingView billingView;
 
         private TableViewMenu tableViewMenu;
         public ChapeauLayout()
@@ -17,10 +18,9 @@ namespace ChapeauUI
             orderView = new OrderView(this);
             loginView = new LoginView(this);
             restaurantView = new RestaurauntView(this);
-            kitchenView = new KitchenAndBarView(this);
-            paymentView = new BillingView(this);
+            kitchenAndBarView = new KitchenAndBarView(this);
             tableViewMenu = new TableViewMenu(this);
-
+            billingView = new BillingView(this);
 
             InitializeComponent();
             InitializeViews();
@@ -36,18 +36,18 @@ namespace ChapeauUI
             return loginView;
         }
 
-        public KitchenAndBarView GetKitchenView()
+        public KitchenAndBarView GetKitchenAndBarView()
         {
-            return kitchenView;
+            return kitchenAndBarView;
         }
 
         public RestaurauntView GetRestaurauntView()
         {
             return restaurantView;
         }
-        public BillingView GetPaymentView()
+        public BillingView GetBillingView()
         {
-            return paymentView;
+            return billingView;
         }
 
         public TableViewMenu GetTableStaus()
@@ -62,10 +62,9 @@ namespace ChapeauUI
                 orderView,
                 loginView,
                 restaurantView,
-                kitchenView,
-                paymentView,
                 tableViewMenu,
-                kitchenView
+                kitchenAndBarView,
+                billingView,
             };
 
             foreach (UserControl view in views)
@@ -88,6 +87,20 @@ namespace ChapeauUI
 
         private void takingOrdersToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            ApplicationState global = ApplicationState.GetInstance();
+            // TODO: mocking; remove later;
+            global.CurrentTable = new Table()
+            {
+                TableId = 1,
+                TableNumber = 1,
+                Status = TableStatus.Occupied,
+            };
+
+            global.EmployeeAccount = new Employee()
+            {
+                ID = 233 // should be employee number
+            };
+
             ShowView(orderView);
             orderView.LoadMenu(MenuCardType.Lunch, MenuCategoryType.Starters);
         }
@@ -104,12 +117,18 @@ namespace ChapeauUI
 
         private void kitchenViewToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            ShowView(kitchenView);
+            kitchenAndBarView.SetViewMode(ViewMode.Kitchen);
+            ShowView(kitchenAndBarView);
         }
 
+        private void barViewToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            kitchenAndBarView.SetViewMode(ViewMode.Bar);
+            ShowView(kitchenAndBarView);
+        }
         private void payingTheBillToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            ShowView(paymentView);
+            ShowView(billingView);
         }
         
     }
