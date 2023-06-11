@@ -11,14 +11,16 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using static ChapeauUI.KitchenAndBarView;
+using Timer = System.Windows.Forms.Timer;
 
 namespace ChapeauUI
 {
     public partial class KitchenOrderControl : UserControl
     {
-        private Order order;
+        public Order order;
         private ViewMode currentViewMode;
         private bool isPreparingOrder; // Store the status information
+        private Timer timer;
 
         public KitchenOrderControl(Order order, ViewMode currentViewMode)
         {
@@ -26,6 +28,13 @@ namespace ChapeauUI
             this.order = order;
             this.currentViewMode = currentViewMode;
             LoadOrder();
+
+            timer = new Timer();
+            timer.Interval = 1000; // 1 second
+            timer.Tick += Timer_Tick;
+            timer.Start();
+
+            DisplayWaitingTime(); // Show initial waiting time
 
             //Add event handlers for button clicks
             btnStart.Click += BtnStart_Click;
@@ -126,6 +135,17 @@ namespace ChapeauUI
                 flowOrder.BackColor = SystemColors.Control;
                 lblOrderNumber.Text = lblOrderNumber.Text.Replace(" (Preparing)", "");
             }
+        }
+
+        private void DisplayWaitingTime()
+        {
+            TimeSpan waitingTime = DateTime.Now - order.PlacementTime;
+            lblWaitingTime.Text = string.Format(" : {0} minutes", (int)waitingTime.TotalMinutes);
+        }
+
+        private void Timer_Tick(object sender, EventArgs e)
+        {
+            DisplayWaitingTime();
         }
     }
 

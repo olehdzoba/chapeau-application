@@ -12,11 +12,13 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+using Timer = System.Windows.Forms.Timer;
 
 namespace ChapeauUI
 {
     public partial class KitchenAndBarView : UserControl
     {
+        private Timer timer;
         private ApplicationState global;
         private ChapeauLayout layout;
         private List<Order> orders; // Store all fetched orders here
@@ -45,18 +47,28 @@ namespace ChapeauUI
             lblEmployeeName.Text = global.EmployeeAccount.FullName;
             lblEmployeeId.Text = "Employee ID:" + global.EmployeeAccount.ID.ToString();
 
+            timer = new Timer();
+            timer.Interval = 5000; // 5 seconds
+            timer.Tick += Timer_Tick;
+            timer.Start();
+
             FetchRunningOrders();
-            LoadOrders();
+            RenderOrders();
+
+
+            FetchRunningOrders();
+            RenderOrders();
         }
 
         public void SetViewMode(ViewMode viewMode) // Setter method
         {
             currentViewMode = viewMode;
             lblKitchenView.Text = viewMode == ViewMode.Kitchen ? "Kitchen View" : "Bar View";
-            LoadOrders();
+            FetchRunningOrders();
+            RenderOrders();
         }
 
-        public void LoadOrders()
+        public void RenderOrders()
         {
             flowLayoutOrders.Controls.Clear();
 
@@ -86,13 +98,19 @@ namespace ChapeauUI
         private void btnRunningOrders_Click(object sender, EventArgs e)
         {
             FetchRunningOrders();
-            LoadOrders();
+            RenderOrders();
         }
 
         private void btnCompletedOrders_Click(object sender, EventArgs e)
         {
             FetchCompletedOrders();
-            LoadOrders();
+            RenderOrders();
+        }
+
+        private void Timer_Tick(object sender, EventArgs e)
+        {
+            FetchRunningOrders(); // problem here, must fetch completed orders when btn completed clicked, couldn't find a way yet.
+            RenderOrders();
         }
     }
 }
