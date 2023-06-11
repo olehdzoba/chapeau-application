@@ -10,6 +10,7 @@ namespace ChapeauUI
         private LoginView loginView;
         private RestaurauntView restaurantView;
         private KitchenAndBarView kitchenAndBarView;
+        private BillingView billingView;
 
         private TableViewMenu tableViewMenu;
         public ChapeauLayout()
@@ -19,7 +20,7 @@ namespace ChapeauUI
             restaurantView = new RestaurauntView(this);
             kitchenAndBarView = new KitchenAndBarView(this);
             tableViewMenu = new TableViewMenu(this);
-
+            billingView = new BillingView(this);
 
             InitializeComponent();
             InitializeViews();
@@ -44,10 +45,9 @@ namespace ChapeauUI
         {
             return restaurantView;
         }
-        public BillingView GetPaymentView()
+        public BillingView GetBillingView()
         {
-            throw new NotImplementedException();
-            //return paymentView;
+            return billingView;
         }
 
         public TableViewMenu GetTableStaus()
@@ -63,7 +63,8 @@ namespace ChapeauUI
                 loginView,
                 restaurantView,
                 tableViewMenu,
-                kitchenAndBarView
+                kitchenAndBarView,
+                billingView,
             };
 
             foreach (UserControl view in views)
@@ -127,7 +128,7 @@ namespace ChapeauUI
         }
         private void payingTheBillToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            //ShowView(paymentView);
+            ShowView(billingView);
         }
         
     }
