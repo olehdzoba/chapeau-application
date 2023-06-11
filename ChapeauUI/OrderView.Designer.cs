@@ -186,6 +186,7 @@
             flowCategoryButtons.Name = "flowCategoryButtons";
             flowCategoryButtons.Size = new Size(534, 33);
             flowCategoryButtons.TabIndex = 5;
+            flowCategoryButtons.WrapContents = false;
             // 
             // flowMenu
             // 
@@ -262,6 +263,7 @@
             Controls.Add(pnlContainer);
             Name = "OrderView";
             Size = new Size(1120, 691);
+            VisibleChanged += OrderView_VisibleChanged;
             pnlContainer.ResumeLayout(false);
             pnlContainer.PerformLayout();
             pnlOrdered.ResumeLayout(false);

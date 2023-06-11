@@ -39,22 +39,32 @@ namespace ChapeauDAL
             return orderItems;
         }
 
-        public void SaveOrderItems(int orderId, List<OrderItem> orderItems)
+        public void SaveOrderItems(Order order)
         {
             string query = @"INSERT INTO ORDER_ITEMS (OrderId, ItemId, Status, Count, Comment)
                                 VALUES (@OrderId, @ItemId, @Status, @Count, @Comment)";
 
-            foreach (OrderItem orderItem in orderItems)
+            foreach (OrderItem orderItem in order.OrderItems)
             {
                 ExecuteEditQuery(query, new SqlParameter[]
                 {
-                    new SqlParameter("@OrderId", orderId),
+                    new SqlParameter("@OrderId", order.Id),
                     new SqlParameter("@ItemId", orderItem.MenuItem.ItemId),
                     new SqlParameter("@Status", orderItem.Status.ToString()),
                     new SqlParameter("@Count", orderItem.Count),
                     new SqlParameter("@Comment", orderItem.Comment)
                 });
             }
+        }
+
+        public void MarkAsServed(OrderItem item)
+        {
+            string query = @"UPDATE ORDER_ITEMS SET Status = @newStatus WHERE OrderItemId = @ItemId";
+            ExecuteEditQuery(query, new SqlParameter[]
+            {
+                new SqlParameter("newStatus", OrderItemStatus.Served.ToString()),
+                new SqlParameter("ItemId", item.OrderItemId)
+            });
         }
 
         public void DecreaseItemsFromStock(List<OrderItem> orderItems)

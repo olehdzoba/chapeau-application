@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using BCryptTools = BCrypt.Net.BCrypt;
 
 namespace ChapeauService
 {
@@ -23,5 +24,12 @@ namespace ChapeauService
             Employee employee = employeeDao.GetEmployeeByID(employeeID);
             return employee;
         }
+
+        public bool CheckPassword(Employee employee, string password)
+        {
+            return BCryptTools.Verify(password, employee.PasswordHash);
+        }
+
+        
     }
 }
