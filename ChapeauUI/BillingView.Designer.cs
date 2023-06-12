@@ -88,13 +88,13 @@
             this.panel2.Controls.Add(this.btnFeedback);
             this.panel2.Location = new System.Drawing.Point(0, 47);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(1121, 644);
+            this.panel2.Size = new System.Drawing.Size(973, 590);
             this.panel2.TabIndex = 0;
             // 
             // btnSplit
             // 
             this.btnSplit.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.btnSplit.Location = new System.Drawing.Point(492, 496);
+            this.btnSplit.Location = new System.Drawing.Point(490, 397);
             this.btnSplit.Name = "btnSplit";
             this.btnSplit.Size = new System.Drawing.Size(226, 82);
             this.btnSplit.TabIndex = 21;
@@ -124,7 +124,7 @@
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(656, 441);
+            this.label6.Location = new System.Drawing.Point(610, 349);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(21, 15);
             this.label6.TabIndex = 10;
@@ -133,7 +133,7 @@
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(17, 471);
+            this.label5.Location = new System.Drawing.Point(18, 379);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(73, 15);
             this.label5.TabIndex = 9;
@@ -142,7 +142,7 @@
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(656, 471);
+            this.label7.Location = new System.Drawing.Point(610, 379);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(21, 15);
             this.label7.TabIndex = 11;
@@ -151,7 +151,7 @@
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(17, 441);
+            this.label4.Location = new System.Drawing.Point(18, 349);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(59, 15);
             this.label4.TabIndex = 8;
@@ -160,7 +160,7 @@
             // btnChangeAsTIP
             // 
             this.btnChangeAsTIP.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.btnChangeAsTIP.Location = new System.Drawing.Point(253, 496);
+            this.btnChangeAsTIP.Location = new System.Drawing.Point(251, 397);
             this.btnChangeAsTIP.Name = "btnChangeAsTIP";
             this.btnChangeAsTIP.Size = new System.Drawing.Size(238, 82);
             this.btnChangeAsTIP.TabIndex = 18;
@@ -234,7 +234,7 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label3.Location = new System.Drawing.Point(656, 409);
+            this.label3.Location = new System.Drawing.Point(610, 317);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(22, 15);
             this.label3.TabIndex = 9;
@@ -249,7 +249,7 @@
             this.listBill.Location = new System.Drawing.Point(12, 10);
             this.listBill.MultiSelect = false;
             this.listBill.Name = "listBill";
-            this.listBill.Size = new System.Drawing.Size(671, 381);
+            this.listBill.Size = new System.Drawing.Size(671, 300);
             this.listBill.TabIndex = 0;
             this.listBill.UseCompatibleStateImageBehavior = false;
             this.listBill.View = System.Windows.Forms.View.Details;
@@ -273,7 +273,7 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label1.Location = new System.Drawing.Point(17, 409);
+            this.label1.Location = new System.Drawing.Point(18, 317);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(83, 15);
             this.label1.TabIndex = 3;
@@ -305,7 +305,7 @@
             // btnPay
             // 
             this.btnPay.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.btnPay.Location = new System.Drawing.Point(724, 496);
+            this.btnPay.Location = new System.Drawing.Point(722, 397);
             this.btnPay.Name = "btnPay";
             this.btnPay.Size = new System.Drawing.Size(246, 82);
             this.btnPay.TabIndex = 6;
@@ -315,7 +315,7 @@
             // btnFeedback
             // 
             this.btnFeedback.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.btnFeedback.Location = new System.Drawing.Point(6, 496);
+            this.btnFeedback.Location = new System.Drawing.Point(4, 397);
             this.btnFeedback.Name = "btnFeedback";
             this.btnFeedback.Size = new System.Drawing.Size(241, 82);
             this.btnFeedback.TabIndex = 5;
