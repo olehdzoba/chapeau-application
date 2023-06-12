@@ -112,12 +112,6 @@ namespace ChapeauUI
             }
         }
 
-        private void btnPay_Click(object sender, EventArgs e)
-        {
-            decimal tipAmount = decimal.Parse(txtBoxTIP.Text);
-            decimal totalPricePayed = totalPrice + tipAmount;
-            // Perform further processing with the totalPricePayed value
-        }
 
         private void txtBoxCash_TextChanged(object sender, EventArgs e)
         {

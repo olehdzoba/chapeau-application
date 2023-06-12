@@ -8,6 +8,14 @@ namespace ChapeauModel
 {
     public class Bill
     {
+
+        public int BillId { get; set; }
+        public DateTime PaymentTime { get; set; }
+        public decimal PaymentType { get; set; }
+        public decimal TipAmount { get; set; }
+
+
+
         public Order FinalOrder { get; set; }
 
         public void AddOrder(Order order)
