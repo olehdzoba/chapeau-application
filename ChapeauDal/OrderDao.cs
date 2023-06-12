@@ -17,30 +17,6 @@ namespace ChapeauDAL
     {
         private OrderItemDao orderItemDao = new OrderItemDao();
 
-        public List<Order> GetTodayOrders() // add boolean parameter, if you want running orders or completed orders, and return me list depending on that.
-        {
-            string query = @"
-        SELECT 
-            o.OrderId, o.OrderNumber, o.PlacementTime, o.EmployeeNumber, o.TableId, o.BillId,
-            oi.OrderItemId, oi.Status, oi.Count, oi.Comment, oi.ItemId,
-            mi.ItemId, mi.Name, mi.ShortName, mi.StockQuantity, mi.Type, mi.Price, mi.Vat, mi.CategoryCode
-        FROM
-            Orders o
-            JOIN Order_Items oi ON o.OrderId = oi.OrderId
-            JOIN Menu_Items mi ON oi.ItemId = mi.ItemId
-        WHERE
-            CONVERT(DATE, o.PlacementTime AT TIME ZONE 'Central European Standard Time') = CONVERT(DATE, SYSDATETIMEOFFSET() AT TIME ZONE 'Central European Standard Time')
-        ORDER BY
-            o.OrderId, oi.OrderItemId";
-
-            DataTable dataTable = ExecuteSelectQuery(query);
-
-            List<Order> orders = ReadTables(dataTable);
-
-            return orders;
-
-        }
-        
         public List<Order> GetOpenOrdersForTable(Table table)
         {
             string query = @"SELECT * FROM ORDERS WHERE TableId = @TableId AND BillId IS NULL";
@@ -58,32 +34,6 @@ namespace ChapeauDAL
             }
 
             return orders;
-        }
-
-        public Order GetOneOrder(int orderId)
-        {
-            string query = @"SELECT OrderId, OrderNumber, PlacementTime, EmployeeNumber, TableId, BillId 
-                                FROM ORDERS
-                                WHERE OrderId = @OrderId";
-
-            DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter("@OrderId", orderId));
-            if (dataTable.Rows.Count == 0) return null;
-
-            DataRow row = dataTable.Rows[0];
-
-            Order order = new Order()
-            {
-                Id = (int)row["OrderId"],
-                Number = (int)row["OrderNumber"],
-                PlacementTime = (DateTime)row["PlacementTime"],
-                EmployeeNumber = (int)row["EmployeeNumber"],
-                TableId = (int)row["TableId"],
-                BillId = DBNull.Value.Equals(row["BillId"]) ? null : (int)row["BillId"]
-            };
-
-            order.OrderItems = orderItemDao.GetOrderItems(order);
-
-            return order;
         }
 
         public int GetLastOrderNumber()

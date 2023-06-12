@@ -15,21 +15,17 @@ namespace ChapeauService
 
         public Employee GetEmployeeByUsername(string username)
         {
-            Employee employee = employeeDao.GetEmployeeByName(username);
-            return employee;
+            return employeeDao.GetEmployeeByName(username);
         }
 
         public Employee GetEmployeeByID (int employeeID)
         {
-            Employee employee = employeeDao.GetEmployeeByID(employeeID);
-            return employee;
+            return employeeDao.GetEmployeeByID(employeeID);
         }
 
         public bool CheckPassword(Employee employee, string password)
         {
             return BCryptTools.Verify(password, employee.PasswordHash);
         }
-
-        
     }
 }

@@ -52,23 +52,8 @@ namespace ChapeauDAL
             SqlParameter parameter = new SqlParameter("@employeeId", employeeId);
             DataTable dataTable = ExecuteSelectQuery(query, parameter);
 
-            if (dataTable.Rows.Count > 0)
-            {
-                DataRow row = dataTable.Rows[0];
-                Employee employee = new Employee
-                {
-                    ID = Convert.ToInt32(row["EmployeeNumber"]),
-                    FirstName = row["FirstName"].ToString(),
-                    LastName = row["LastName"].ToString(),
-                    PasswordHash = (string)row["PasswordHash"],
-                    Position = (EmployeePosition)Enum.Parse(typeof(EmployeePosition), (string)row["Position"]),
-                    IsAdmin = (bool)row["IsAdmin"]
-                };
+            return ReadTables(dataTable);
 
-                return employee;
-            }
-
-            return null; // Employee not found
         }
     }
 }

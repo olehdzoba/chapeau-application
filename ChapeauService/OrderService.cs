@@ -13,17 +13,6 @@ namespace ChapeauService
         private static OrderDao orderDao = new OrderDao();
         private static OrderItemDao orderItemDao = new OrderItemDao();
 
-        public static List<Order> GetTodayOrders()
-        {
-            return orderDao.GetTodayOrders();
-        }
-
-        public static Order GetOneOrder(int orderId)
-        {
-            return orderDao.GetOneOrder(orderId);
-        }
-
-
         public static List<Order> GetOpenOrdersForTable(Table table)
         {
             return orderDao.GetOpenOrdersForTable(table);

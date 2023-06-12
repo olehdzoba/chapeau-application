@@ -15,14 +15,14 @@ using Timer = System.Windows.Forms.Timer;
 
 namespace ChapeauUI
 {
-    public partial class KitchenOrderControl : UserControl
+    public partial class KitchenAndBarOrderControl : UserControl
     {
         public Order order;
         private ViewMode currentViewMode;
         private bool isPreparingOrder; // Store the status information
         private Timer timer;
 
-        public KitchenOrderControl(Order order, ViewMode currentViewMode)
+        public KitchenAndBarOrderControl(Order order, ViewMode currentViewMode)
         {
             InitializeComponent();
             this.order = order;

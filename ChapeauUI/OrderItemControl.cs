@@ -38,10 +38,5 @@ namespace ChapeauUI
             lblItemAmount.Text = OrderItem.Count.ToString();
             lblMenuItemComment.Text = OrderItem.Comment;
         }
-
-        private void lblItemAmount_Click(object sender, EventArgs e)
-        {
-
-        }
     }
 }
