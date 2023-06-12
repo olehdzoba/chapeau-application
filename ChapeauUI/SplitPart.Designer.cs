@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.button1 = new System.Windows.Forms.Button();
             this.btnNext = new System.Windows.Forms.Button();
             this.txtEnterAmount = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
@@ -37,23 +36,12 @@
             this.label4 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.lblTotal = new System.Windows.Forms.Label();
-            this.btnPayRest = new System.Windows.Forms.Button();
             this.lblCount = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
-            // button1
-            // 
-            this.button1.Location = new System.Drawing.Point(10, 226);
-            this.button1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(148, 44);
-            this.button1.TabIndex = 0;
-            this.button1.Text = "Previous";
-            this.button1.UseVisualStyleBackColor = true;
-            // 
             // btnNext
             // 
-            this.btnNext.Location = new System.Drawing.Point(433, 226);
+            this.btnNext.Location = new System.Drawing.Point(32, 185);
             this.btnNext.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnNext.Name = "btnNext";
             this.btnNext.Size = new System.Drawing.Size(144, 44);
@@ -128,17 +116,6 @@
             this.lblTotal.TabIndex = 8;
             this.lblTotal.Text = "[0]";
             // 
-            // btnPayRest
-            // 
-            this.btnPayRest.Location = new System.Drawing.Point(231, 66);
-            this.btnPayRest.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.btnPayRest.Name = "btnPayRest";
-            this.btnPayRest.Size = new System.Drawing.Size(82, 22);
-            this.btnPayRest.TabIndex = 9;
-            this.btnPayRest.Text = "Pay rest";
-            this.btnPayRest.UseVisualStyleBackColor = true;
-            this.btnPayRest.Click += new System.EventHandler(this.btnPayRest_Click);
-            // 
             // lblCount
             // 
             this.lblCount.AutoSize = true;
@@ -153,9 +130,8 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(587, 280);
+            this.ClientSize = new System.Drawing.Size(257, 280);
             this.Controls.Add(this.lblCount);
-            this.Controls.Add(this.btnPayRest);
             this.Controls.Add(this.lblTotal);
             this.Controls.Add(this.label5);
             this.Controls.Add(this.label4);
@@ -164,7 +140,6 @@
             this.Controls.Add(this.label1);
             this.Controls.Add(this.txtEnterAmount);
             this.Controls.Add(this.btnNext);
-            this.Controls.Add(this.button1);
             this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Name = "SplitPart";
             this.Text = "Billing splitting";
@@ -174,8 +149,6 @@
         }
 
         #endregion
-
-        private Button button1;
         private Button btnNext;
         private TextBox txtEnterAmount;
         private Label label1;
@@ -184,7 +157,6 @@
         private Label label4;
         private Label label5;
         private Label lblTotal;
-        private Button btnPayRest;
         private Label lblCount;
     }
 }

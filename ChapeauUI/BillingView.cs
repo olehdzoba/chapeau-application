@@ -58,6 +58,10 @@ namespace ChapeauUI
             lblFoodNonVat.Text = (totalFoodNonAlcoholPrice * 0.09m).ToString("c2");
             lblAlcoholVat.Text = (totalAlcoholPrice * 0.25m).ToString("c2");
 
+            lblBiling.Text = "Table: " + CurrentTable.TableNumber.ToString();
+
+            listBill.Invalidate();
+
             listBill.Invalidate();
         }
 
@@ -90,15 +94,17 @@ namespace ChapeauUI
 
         private void cmbPaymentMethod_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (cmbPaymentMethod.SelectedItem.ToString() == "Cash")
+            if (cmbPaymentMethod.SelectedItem.ToString() == "Cash" || cmbPaymentMethod.SelectedItem.ToString() == "Card")
             {
-                txtBoxCash.Enabled = true;
-                btnChangeAsTIP.Enabled = true;
-                lblRestWithCard.Visible = false;
-                lblPRWCtext.Visible = false;
+                btnSplit.Enabled = false; // Disable the button
+                txtBoxCash.Enabled = cmbPaymentMethod.SelectedItem.ToString() == "Cash";
+                btnChangeAsTIP.Enabled = cmbPaymentMethod.SelectedItem.ToString() == "Cash";
+                lblRestWithCard.Visible = cmbPaymentMethod.SelectedItem.ToString() != "Cash";
+                lblPRWCtext.Visible = cmbPaymentMethod.SelectedItem.ToString() != "Cash";
             }
             else
             {
+                btnSplit.Enabled = true; // Enable the button
                 txtBoxCash.Enabled = false;
                 btnChangeAsTIP.Enabled = false;
                 lblRestWithCard.Visible = true;

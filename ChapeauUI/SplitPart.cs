@@ -23,9 +23,9 @@ namespace ChapeauUI
             InitializeComponent();
             this.totalPrice = totalPrice;
             amountEntered = 0;
-            leftToPay = totalPrice;
             countSplit = 1;
 
+            leftToPay = totalPrice - amountEntered;
             lblTotal.Text = totalPrice.ToString("c2");
             lblLeftToPay.Text = leftToPay.ToString("c2");
             lblCount.Text = countSplit.ToString();
@@ -40,34 +40,41 @@ namespace ChapeauUI
             }
             else
             {
-                
-                countSplit++;
-                lblCount.Text = countSplit.ToString();
-
-                
-                txtEnterAmount.Text = "";
-
-                
-                leftToPay = totalPrice - amountEntered;
-                lblLeftToPay.Text = leftToPay.ToString("c2");
-
-                
-                if (leftToPay == 0)
+                if (decimal.TryParse(txtEnterAmount.Text, out decimal enteredAmount))
                 {
-                    btnNext.Text = "Done";
+                    if (enteredAmount > leftToPay)
+                    {
+                        // Adjust the entered amount to be equal to leftToPay
+                        enteredAmount = leftToPay;
+                    }
+
+                    amountEntered = enteredAmount;
+                    leftToPay -= amountEntered;
+
+                    countSplit++;
+                    lblCount.Text = countSplit.ToString();
+
+                    txtEnterAmount.Text = "";
+
+                    lblLeftToPay.Text = leftToPay.ToString("c2");
+
+                    if (leftToPay == 0)
+                    {
+                        btnNext.Text = "Done";
+                    }
                 }
             }
         }
 
         private void txtEnterAmount_TextChanged_1(object sender, EventArgs e)
         {
-            // Update the amountEntered variable
+            // No need to update the leftToPay here
             if (decimal.TryParse(txtEnterAmount.Text, out decimal enteredAmount))
             {
-                if (enteredAmount > totalPrice)
+                if (enteredAmount > leftToPay)
                 {
-                    // Adjust the entered amount to be equal to totalPrice
-                    txtEnterAmount.Text = totalPrice.ToString();
+                    // Adjust the entered amount to be equal to leftToPay
+                    txtEnterAmount.Text = leftToPay.ToString();
                     return;
                 }
 
@@ -77,24 +84,6 @@ namespace ChapeauUI
             {
                 amountEntered = 0;
             }
-
-            // Calculate the new leftToPay
-            leftToPay = totalPrice - amountEntered;
-            lblLeftToPay.Text = leftToPay.ToString("c2");
-
-            // Update the button text if leftToPay is 0
-            if (leftToPay == 0)
-            {
-                btnNext.Text = "Done";
-            }
-        }
-
-        private void btnPayRest_Click(object sender, EventArgs e)
-        {
-            leftToPay = 0;
-            lblLeftToPay.Text = leftToPay.ToString("c2");
-            btnNext.Text = "Done";
         }
     }
-    
 }
