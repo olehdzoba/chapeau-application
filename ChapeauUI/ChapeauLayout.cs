@@ -11,8 +11,11 @@ namespace ChapeauUI
         private RestaurauntView restaurantView;
         private KitchenAndBarView kitchenAndBarView;
         private BillingView billingView;
-
         private TableViewMenu tableViewMenu;
+
+        public UserControl ActiveView { get; set; }
+
+
         public ChapeauLayout()
         {
             orderView = new OrderView(this);
@@ -77,11 +80,15 @@ namespace ChapeauUI
 
         public void ShowView(UserControl view)
         {
+            ActiveView?.Hide(); // Hide the currently active view, if any
+
+            view.Dock = DockStyle.Fill;
             view.Show();
             view.BringToFront();
 
-            // to render ui smoothly we need to refresh the form
-            // before fetching any data from the database 
+            ActiveView = view;
+
+            // to render UI smoothly, refresh the form before fetching any data from the database 
             Refresh();
         }
 
