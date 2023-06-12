@@ -111,24 +111,19 @@ namespace ChapeauDAL
             orderItemDao.SaveOrderItems(order);
         }
 
-        public class Bill // added this hope it works
-        {
-            public string Name { get; set; }
-            public int Quantity { get; set; }
-            public decimal Price { get; set; }
-            // Add more properties as needed
-        }
+        
 
-        public void SaveBill(Bill bill)
+        public void SaveBill(Bill bill) ///YESSS I MADE MY OWN THING IM SO PROUD
         {
-            string query = @"INSERT INTO BILLS (Name, Quantity, Price) 
-                    VALUES (@Name, @Quantity, @Price)";
+            string query = @"INSERT INTO BILLS (BillId, PaymentTime, PaymentType, TipAmount) 
+                    VALUES (@BillId, @PaymentTime, @PaymentType, @TipAmount)";
 
             object scalar = ExecuteEditQuery(query, new SqlParameter[]
             {
-            new SqlParameter("@Name", bill.Name),
-            new SqlParameter("@Quantity", bill.Quantity),
-            new SqlParameter("@Price", bill.Price),
+            new SqlParameter("@BillId", bill.BillId),
+            new SqlParameter("@PaymentTime", bill.PaymentTime),
+            new SqlParameter("@PaymentType", bill.PaymentType),
+            new SqlParameter("@TipAmount", bill.TipAmount),
             }, true);
 
             
