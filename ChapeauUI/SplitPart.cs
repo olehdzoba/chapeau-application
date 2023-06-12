@@ -40,18 +40,18 @@ namespace ChapeauUI
             }
             else
             {
-                // Increment the countSplit
+                
                 countSplit++;
                 lblCount.Text = countSplit.ToString();
 
-                // Reset the entered amount textbox
+                
                 txtEnterAmount.Text = "";
 
-                // Calculate the new leftToPay
+                
                 leftToPay = totalPrice - amountEntered;
                 lblLeftToPay.Text = leftToPay.ToString("c2");
 
-                // Update the button text if leftToPay is 0
+                
                 if (leftToPay == 0)
                 {
                     btnNext.Text = "Done";

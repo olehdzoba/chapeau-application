@@ -38,7 +38,7 @@ namespace ChapeauUI
         public void LoadOrdersForTable()
         {
             ApplicationState global = ApplicationState.GetInstance();
-            var tableOrders = OrderService.GetOpenOrdersForTable(CurrentTable); // Use CurrentTable property
+            var tableOrders = OrderService.GetOpenOrdersForTable(CurrentTable);
             currentBill = new Bill();
 
             foreach (Order order in tableOrders)
@@ -48,16 +48,17 @@ namespace ChapeauUI
 
             DisplayOrderItems();
 
-            decimal totalPrice = currentBill.CalculateTotalPrice();
+            totalPrice = currentBill.CalculateTotalPrice(); 
+
             decimal totalFoodNonAlcoholPrice = currentBill.CalculateTotalByItemType(MenuItemType.Food) +
                                                currentBill.CalculateTotalByItemType(MenuItemType.NonAlcoholicDrink);
             decimal totalAlcoholPrice = currentBill.CalculateTotalByItemType(MenuItemType.AlcoholicDrink);
 
-            label3.Text = totalPrice.ToString("c2");
-            label6.Text = (totalFoodNonAlcoholPrice * 0.09m).ToString("c2");
-            label7.Text = (totalAlcoholPrice * 0.09m).ToString("c2");
+            lblTotal.Text = totalPrice.ToString("c2");
+            lblFoodNonVat.Text = (totalFoodNonAlcoholPrice * 0.09m).ToString("c2");
+            lblAlcoholVat.Text = (totalAlcoholPrice * 0.25m).ToString("c2");
 
-            listBill.Invalidate(); // Force the control to redraw itself
+            listBill.Invalidate();
         }
 
 
@@ -116,7 +117,7 @@ namespace ChapeauUI
         {
             if (cmbPaymentMethod.SelectedItem != null && cmbPaymentMethod.SelectedItem.ToString() == "Cash")
             {
-                decimal totalPrice = currentBill.CalculateTotalPrice();
+                
                 decimal cashAmount;
 
                 if (decimal.TryParse(txtBoxCash.Text, out cashAmount))
