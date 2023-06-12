@@ -17,26 +17,10 @@ namespace ChapeauUI
 {
     public partial class BillingView : UserControl
     {
-        double foodVAT = 0.09;
-        double alcoholVAT = 0.25;
-        decimal total = 0;
         decimal totalPrice = 0;
-        decimal totalFoodPrice = 0;
-        decimal totalAlcoholPrice = 0;
-        decimal totalNonAlcoholPrice = 0;
-        decimal totalFoodVAT = 0;
-        decimal totalAlcoholVAT = 0;
-        decimal totalNonAlcoholVAT = 0;
-        decimal totalPricePayed = 0;
-        decimal tipAmount = 0;
-        decimal cashAmount = 0;
-        decimal change = 0;
-
-
         private Order currentOrder = new Order();
         private ChapeauLayout layout;
         private Bill currentBill;
-        //private List<Order> tableOrders = new List<Order>();
 
         public BillingView(ChapeauLayout layout)
         {
@@ -44,13 +28,11 @@ namespace ChapeauUI
             InitializeComponent();
             txtBoxCash.Enabled = false;
             btnChangeAsTIP.Enabled = false;
-
         }
 
         private void BillingView_Load(object sender, EventArgs e)
         {
             ApplicationState global = ApplicationState.GetInstance();
-
             var tableOrders = OrderService.GetOpenOrdersForTable(global.CurrentTable);
             currentBill = new Bill();
 
@@ -59,10 +41,7 @@ namespace ChapeauUI
                 currentBill.AddOrder(order);
             };
 
-
-            // Once all table orders are loaded, display order items
             DisplayOrderItems();
-            
 
             decimal totalPrice = currentBill.CalculateTotalPrice();
             decimal totalFoodNonAlcoholPrice = currentBill.CalculateTotalByItemType(MenuItemType.Food) +
@@ -77,12 +56,6 @@ namespace ChapeauUI
         private void RedirectBack()
         {
             layout.ShowView(layout.GetRestaurauntView());
-            // Redirect to restaurant view
-        }
-
-        private void btnBack2_Click(object sender, EventArgs e)
-        {
-            RedirectBack();
         }
 
         private void DisplayOrderItems()
@@ -103,32 +76,29 @@ namespace ChapeauUI
             }
         }
 
-
         private void cmbPaymentMethod_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (cmbPaymentMethod.SelectedItem.ToString() == "Cash")
             {
                 txtBoxCash.Enabled = true;
                 btnChangeAsTIP.Enabled = true;
+                lblRestWithCard.Visible = false;
+                lblPRWCtext.Visible = false;
             }
-            else if (cmbPaymentMethod.SelectedItem.ToString() == "Card")
+            else
             {
                 txtBoxCash.Enabled = false;
                 btnChangeAsTIP.Enabled = false;
-                lblRestWithCard.Text = "";
+                lblRestWithCard.Visible = true;
+                lblPRWCtext.Visible = true;
             }
         }
 
-        private void btnPay_Click(object sender, EventArgs e) //usefull for when i need to save bill (bill close = true)
+        private void btnPay_Click(object sender, EventArgs e)
         {
-
-            {
-                decimal tipAmount = decimal.Parse(txtBoxTIP.Text);
-
-                // Calculate the total price paid with TIp
-                decimal totalPricePayed = totalPrice + tipAmount;
-            }
-
+            decimal tipAmount = decimal.Parse(txtBoxTIP.Text);
+            decimal totalPricePayed = totalPrice + tipAmount;
+            // Perform further processing with the totalPricePayed value
         }
 
         private void txtBoxCash_TextChanged(object sender, EventArgs e)
@@ -140,50 +110,37 @@ namespace ChapeauUI
 
                 if (decimal.TryParse(txtBoxCash.Text, out cashAmount))
                 {
-                    // Calculate the remaining amount to be paid
                     decimal leftToPay = totalPrice - cashAmount;
 
-                    // Update the lblRestWithCard label with the calculated remaining amount
                     if (leftToPay > 0)
                     {
                         lblRestWithCard.Text = leftToPay.ToString("c2");
                     }
                     else
                     {
-                        lblRestWithCard.Text = ""; // Clear the label if the remaining amount is not positive
+                        lblRestWithCard.Text = "";
                     }
                 }
                 else
                 {
-                    txtBoxCash.Text = ""; // Clear the text box if the entered value is not a valid number
-                    lblRestWithCard.Text = ""; // Clear the label when the text box is empty
+                    txtBoxCash.Text = "";
+                    lblRestWithCard.Text = "";
                 }
             }
         }
 
-
-
-
         private void btnChangeAsTIP_Click_1(object sender, EventArgs e)
         {
-            {
-                txtBoxTIP.Text = lblChange.Text;
-
-                //lblTIP.Text = lblChange.Text;
-
-                lblChange.Text = string.Empty;
-
-
-            }
+            txtBoxTIP.Text = lblChange.Text;
+            lblChange.Text = string.Empty;
         }
 
-        //I have no clue how to save things onto the database so i can only write empty sentences here
         private void btnFeedback_Click(object sender, EventArgs e)
         {
             PromptDialog promptDialog = new PromptDialog("Bill Feedback");
-            promptDialog.ShowDialog();
+            DialogResult result = promptDialog.ShowDialog();
 
-            if (promptDialog.Result == DialogResult.OK && !string.IsNullOrEmpty(promptDialog.Value))
+            if (result == DialogResult.OK && !string.IsNullOrEmpty(promptDialog.Value))
             {
                 MessageBox.Show("Thank you for your feedback!", "Feedback Submitted", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
@@ -196,5 +153,11 @@ namespace ChapeauUI
             SplitPart splitPartForm = new SplitPart(totalPrice);
             splitPartForm.ShowDialog();
         }
+
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+            RedirectBack();
+        }
     }
 }
+

@@ -45,7 +45,7 @@ namespace ChapeauDAL
         {
             string query = @"SELECT * FROM ORDERS WHERE TableId = @TableId AND BillId IS NULL";
 
-            DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter[]
+            DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter[] // System.NullReferenceException: 'Object reference not set to an instance of an object.' WTF
             {
                 new SqlParameter("@TableId", table.TableId)
             }) ;
