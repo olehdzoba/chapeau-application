@@ -117,7 +117,6 @@ namespace ChapeauUI
         {
             if (cmbPaymentMethod.SelectedItem != null && cmbPaymentMethod.SelectedItem.ToString() == "Cash")
             {
-                
                 decimal cashAmount;
 
                 if (decimal.TryParse(txtBoxCash.Text, out cashAmount))
@@ -127,24 +126,34 @@ namespace ChapeauUI
                     if (leftToPay > 0)
                     {
                         lblRestWithCard.Text = leftToPay.ToString("c2");
+                        lblChange.Text = "-";
+                        lblRestWithCard.Visible = true;
+                        lblPRWCtext.Visible = true;
                     }
                     else
                     {
-                        lblRestWithCard.Text = "";
+                        lblRestWithCard.Text = "-";
+                        decimal changeAmount = Math.Abs(leftToPay);
+                        lblChange.Text = changeAmount.ToString("c2");
+                        lblRestWithCard.Visible = false;
+                        lblPRWCtext.Visible = false;
                     }
                 }
                 else
                 {
-                    txtBoxCash.Text = "";
-                    lblRestWithCard.Text = "";
+                    lblRestWithCard.Text = "-";
+                    lblChange.Text = "-";
+                    lblRestWithCard.Visible = false;
+                    lblPRWCtext.Visible = false;
                 }
             }
         }
 
+
         private void btnChangeAsTIP_Click_1(object sender, EventArgs e)
         {
             txtBoxTIP.Text = lblChange.Text;
-            lblChange.Text = string.Empty;
+            lblChange.Text = "-";
         }
 
         private void btnFeedback_Click(object sender, EventArgs e)
