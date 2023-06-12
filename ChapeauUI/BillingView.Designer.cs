@@ -25,8 +25,6 @@
         {
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.label15 = new System.Windows.Forms.Label();
-            this.label14 = new System.Windows.Forms.Label();
             this.btnSplit = new System.Windows.Forms.Button();
             this.lblRestWithCard = new System.Windows.Forms.Label();
             this.lblPRWCtext = new System.Windows.Forms.Label();
@@ -66,8 +64,6 @@
             // 
             // panel2
             // 
-            this.panel2.Controls.Add(this.label15);
-            this.panel2.Controls.Add(this.label14);
             this.panel2.Controls.Add(this.btnSplit);
             this.panel2.Controls.Add(this.lblRestWithCard);
             this.panel2.Controls.Add(this.lblPRWCtext);
@@ -95,30 +91,12 @@
             this.panel2.Size = new System.Drawing.Size(1121, 644);
             this.panel2.TabIndex = 0;
             // 
-            // label15
-            // 
-            this.label15.AutoSize = true;
-            this.label15.Location = new System.Drawing.Point(656, 513);
-            this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(21, 15);
-            this.label15.TabIndex = 23;
-            this.label15.Text = "[0]";
-            // 
-            // label14
-            // 
-            this.label14.AutoSize = true;
-            this.label14.Location = new System.Drawing.Point(17, 513);
-            this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(89, 15);
-            this.label14.TabIndex = 22;
-            this.label14.Text = "Amount payed:";
-            // 
             // btnSplit
             // 
             this.btnSplit.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.btnSplit.Location = new System.Drawing.Point(558, 547);
+            this.btnSplit.Location = new System.Drawing.Point(492, 496);
             this.btnSplit.Name = "btnSplit";
-            this.btnSplit.Size = new System.Drawing.Size(249, 82);
+            this.btnSplit.Size = new System.Drawing.Size(226, 82);
             this.btnSplit.TabIndex = 21;
             this.btnSplit.Text = "Split";
             this.btnSplit.UseVisualStyleBackColor = true;
@@ -146,7 +124,7 @@
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(656, 448);
+            this.label6.Location = new System.Drawing.Point(656, 441);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(21, 15);
             this.label6.TabIndex = 10;
@@ -155,7 +133,7 @@
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(17, 478);
+            this.label5.Location = new System.Drawing.Point(17, 471);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(73, 15);
             this.label5.TabIndex = 9;
@@ -164,7 +142,7 @@
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(656, 478);
+            this.label7.Location = new System.Drawing.Point(656, 471);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(21, 15);
             this.label7.TabIndex = 11;
@@ -173,7 +151,7 @@
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(17, 448);
+            this.label4.Location = new System.Drawing.Point(17, 441);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(59, 15);
             this.label4.TabIndex = 8;
@@ -182,9 +160,9 @@
             // btnChangeAsTIP
             // 
             this.btnChangeAsTIP.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.btnChangeAsTIP.Location = new System.Drawing.Point(282, 547);
+            this.btnChangeAsTIP.Location = new System.Drawing.Point(253, 496);
             this.btnChangeAsTIP.Name = "btnChangeAsTIP";
-            this.btnChangeAsTIP.Size = new System.Drawing.Size(261, 82);
+            this.btnChangeAsTIP.Size = new System.Drawing.Size(238, 82);
             this.btnChangeAsTIP.TabIndex = 18;
             this.btnChangeAsTIP.Text = "Change as TIP";
             this.btnChangeAsTIP.UseVisualStyleBackColor = true;
@@ -327,9 +305,9 @@
             // btnPay
             // 
             this.btnPay.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.btnPay.Location = new System.Drawing.Point(824, 547);
+            this.btnPay.Location = new System.Drawing.Point(724, 496);
             this.btnPay.Name = "btnPay";
-            this.btnPay.Size = new System.Drawing.Size(276, 82);
+            this.btnPay.Size = new System.Drawing.Size(246, 82);
             this.btnPay.TabIndex = 6;
             this.btnPay.Text = "PAY";
             this.btnPay.UseVisualStyleBackColor = true;
@@ -337,9 +315,9 @@
             // btnFeedback
             // 
             this.btnFeedback.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.btnFeedback.Location = new System.Drawing.Point(6, 547);
+            this.btnFeedback.Location = new System.Drawing.Point(6, 496);
             this.btnFeedback.Name = "btnFeedback";
-            this.btnFeedback.Size = new System.Drawing.Size(261, 82);
+            this.btnFeedback.Size = new System.Drawing.Size(241, 82);
             this.btnFeedback.TabIndex = 5;
             this.btnFeedback.Text = "Feedback";
             this.btnFeedback.UseVisualStyleBackColor = true;
@@ -371,7 +349,7 @@
             this.Controls.Add(this.lblBling);
             this.Controls.Add(this.panel2);
             this.Name = "BillingView";
-            this.Size = new System.Drawing.Size(1121, 691);
+            this.Size = new System.Drawing.Size(973, 637);
             this.Load += new System.EventHandler(this.BillingView_Load);
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
@@ -415,8 +393,6 @@
         private Label lblRestWithCard;
         private Label lblPRWCtext;
         private Button btnSplit;
-        private Label label14;
-        private Label label15;
     }
 }
 
