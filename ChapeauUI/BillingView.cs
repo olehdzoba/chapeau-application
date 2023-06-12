@@ -20,7 +20,7 @@ namespace ChapeauUI
         decimal totalPrice = 0;
         private ChapeauLayout layout;
         private Bill currentBill;
-
+        private SplitPart splitPartForm;
         public Table CurrentTable { get; set; }
         public BillingView(ChapeauLayout layout)
         {
@@ -162,14 +162,18 @@ namespace ChapeauUI
             lblChange.Text = "-";
         }
 
+        
+        
+
         private void btnFeedback_Click(object sender, EventArgs e)
         {
-            PromptDialog promptDialog = new PromptDialog("Bill Feedback");
+            PromptDialog promptDialog = new PromptDialog("Feedback");
             DialogResult result = promptDialog.ShowDialog();
 
             if (result == DialogResult.OK && !string.IsNullOrEmpty(promptDialog.Value))
             {
                 MessageBox.Show("Thank you for your feedback!", "Feedback Submitted", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                // You can access the entered feedback using promptDialog.Value
             }
         }
 
@@ -177,8 +181,18 @@ namespace ChapeauUI
         {
             decimal totalPrice = currentBill.CalculateTotalPrice();
 
-            SplitPart splitPartForm = new SplitPart(totalPrice);
+            if (splitPartForm == null || splitPartForm.IsDisposed)
+            {
+                splitPartForm = new SplitPart(totalPrice);
+                splitPartForm.FormClosed += SplitPartForm_FormClosed;
+            }
+
             splitPartForm.ShowDialog();
+        }
+
+        private void SplitPartForm_FormClosed(object sender, FormClosedEventArgs e)
+        {
+           //i ChatGPT'd this part im not sure but it odes not work without it 
         }
 
         private void btnBack_Click(object sender, EventArgs e)
