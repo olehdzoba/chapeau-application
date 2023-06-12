@@ -29,8 +29,7 @@ namespace ChapeauUI
 
         private void LogoutBtn_Click(object sender, EventArgs e)
         {
-            global.CurrentTable = null;
-            global.EmployeeAccount = null;
+           
             layout.ShowView(layout.GetLoginView());
         }
 

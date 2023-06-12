@@ -30,27 +30,42 @@ namespace ChapeauUI
             this.layout = layout;
             ApplicationState global = ApplicationState.GetInstance();
             this.global = global;
-           
+
         }
 
         private void TableViewMenu_Load(object sender, EventArgs e)
         {
-            
+            if (global.CurrentTable == null || global.EmployeeAccount == null)
+            {
+                timer.Stop();
+                timer.Dispose();
+                TableNumberLbl.Text = $"";
+                EmployeeNameLbl.Text = "";
+            }
+            TableNumberLbl.Text = $"Table №";
+            EmployeeNameLbl.Text = "Employee name";
+
+           
             timer.Start();
             timer.Interval = 3000;
             timer.Tick += Refreshing;
             RenderOrderItemsList();
+
+           
         }
 
         public void Refreshing(object sender, EventArgs e)
         {
+           
+            tableOrders = OrderService.GetOpenOrdersForTable(global.CurrentTable);
             TableNumberLbl.Text = $"Table №{global.CurrentTable.TableNumber}";
             EmployeeNameLbl.Text = global.EmployeeAccount.FullName;
-            tableOrders = OrderService.GetOpenOrdersForTable(global.CurrentTable);
         }
 
+       
         public void RenderOrderItemsList()
         {
+            
             OrderItemsView.Items.Clear();
 
             tableOrders = OrderService.GetOpenOrdersForTable(global.CurrentTable);
@@ -103,5 +118,6 @@ namespace ChapeauUI
             RenderOrderItemsList();
         }
 
+        
     }
 }

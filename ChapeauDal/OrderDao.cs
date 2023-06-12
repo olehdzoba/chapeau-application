@@ -52,9 +52,13 @@ namespace ChapeauDAL
               WHERE
               TableId = @TableId AND BillId IS NULL";
 
+           
+
             DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter[]
             {
+                
                 new SqlParameter("@TableId", table.TableId)
+
             }) ;
 
             List<Order> orders = ReadTables1(dataTable);
