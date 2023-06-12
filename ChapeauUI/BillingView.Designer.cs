@@ -29,7 +29,7 @@
             this.label14 = new System.Windows.Forms.Label();
             this.btnSplit = new System.Windows.Forms.Button();
             this.lblRestWithCard = new System.Windows.Forms.Label();
-            this.label12 = new System.Windows.Forms.Label();
+            this.lblPRWCtext = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
@@ -53,7 +53,7 @@
             this.btnPay = new System.Windows.Forms.Button();
             this.btnFeedback = new System.Windows.Forms.Button();
             this.lblBling = new System.Windows.Forms.Label();
-            this.btnBack2 = new System.Windows.Forms.Button();
+            this.btnBack = new System.Windows.Forms.Button();
             this.panel2.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -70,7 +70,7 @@
             this.panel2.Controls.Add(this.label14);
             this.panel2.Controls.Add(this.btnSplit);
             this.panel2.Controls.Add(this.lblRestWithCard);
-            this.panel2.Controls.Add(this.label12);
+            this.panel2.Controls.Add(this.lblPRWCtext);
             this.panel2.Controls.Add(this.label6);
             this.panel2.Controls.Add(this.label5);
             this.panel2.Controls.Add(this.label7);
@@ -134,14 +134,14 @@
             this.lblRestWithCard.TabIndex = 20;
             this.lblRestWithCard.Text = "[0]";
             // 
-            // label12
+            // lblPRWCtext
             // 
-            this.label12.AutoSize = true;
-            this.label12.Location = new System.Drawing.Point(704, 255);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(103, 15);
-            this.label12.TabIndex = 19;
-            this.label12.Text = "Pay rest with card:";
+            this.lblPRWCtext.AutoSize = true;
+            this.lblPRWCtext.Location = new System.Drawing.Point(704, 255);
+            this.lblPRWCtext.Name = "lblPRWCtext";
+            this.lblPRWCtext.Size = new System.Drawing.Size(103, 15);
+            this.lblPRWCtext.TabIndex = 19;
+            this.lblPRWCtext.Text = "Pay rest with card:";
             // 
             // label6
             // 
@@ -355,18 +355,19 @@
             this.lblBling.TabIndex = 9;
             this.lblBling.Text = "Billing";
             // 
-            // btnBack2
+            // btnBack
             // 
-            this.btnBack2.Location = new System.Drawing.Point(6, 9);
-            this.btnBack2.Name = "btnBack2";
-            this.btnBack2.Size = new System.Drawing.Size(86, 32);
-            this.btnBack2.TabIndex = 10;
-            this.btnBack2.Text = "Back";
-            this.btnBack2.UseVisualStyleBackColor = true;
+            this.btnBack.Location = new System.Drawing.Point(6, 9);
+            this.btnBack.Name = "btnBack";
+            this.btnBack.Size = new System.Drawing.Size(86, 32);
+            this.btnBack.TabIndex = 10;
+            this.btnBack.Text = "Back";
+            this.btnBack.UseVisualStyleBackColor = true;
+            this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
             // 
             // BillingView
             // 
-            this.Controls.Add(this.btnBack2);
+            this.Controls.Add(this.btnBack);
             this.Controls.Add(this.lblBling);
             this.Controls.Add(this.panel2);
             this.Name = "BillingView";
@@ -391,7 +392,7 @@
         private Label lblBling;
         private Button btnPay;
         private Label label1;
-        private Button btnBack2;
+        private Button btnBack;
         private ListView listBill;
         private ColumnHeader clmnDish;
         private ColumnHeader clmnQuantity;
@@ -412,7 +413,7 @@
         private Label lblChange;
         private Label label11;
         private Label lblRestWithCard;
-        private Label label12;
+        private Label lblPRWCtext;
         private Button btnSplit;
         private Label label14;
         private Label label15;
