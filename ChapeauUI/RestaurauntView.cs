@@ -142,7 +142,16 @@ namespace ChapeauUI
 
         private void Checkoutbtn_Click(object sender, EventArgs e)
         {
-            layout.ShowView(layout.GetBillingView());
+            if (selectedTable == null)
+            {
+                return;
+            }
+
+            BillingView billingView = layout.GetBillingView();
+            billingView.CurrentTable = selectedTable; // Assign the selectedTable to the CurrentTable property
+            billingView.LoadOrdersForTable(); // Call LoadOrdersForTable without passing the table parameter
+            layout.ShowView(billingView);
         }
+
     }
 }

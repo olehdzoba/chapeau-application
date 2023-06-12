@@ -18,10 +18,10 @@ namespace ChapeauUI
     public partial class BillingView : UserControl
     {
         decimal totalPrice = 0;
-        private Order currentOrder = new Order();
         private ChapeauLayout layout;
         private Bill currentBill;
 
+        public Table CurrentTable { get; set; }
         public BillingView(ChapeauLayout layout)
         {
             this.layout = layout;
@@ -32,14 +32,19 @@ namespace ChapeauUI
 
         private void BillingView_Load(object sender, EventArgs e)
         {
+            LoadOrdersForTable(); 
+        }
+
+        public void LoadOrdersForTable()
+        {
             ApplicationState global = ApplicationState.GetInstance();
-            var tableOrders = OrderService.GetOpenOrdersForTable(global.CurrentTable);
+            var tableOrders = OrderService.GetOpenOrdersForTable(CurrentTable); // Use CurrentTable property
             currentBill = new Bill();
 
             foreach (Order order in tableOrders)
             {
                 currentBill.AddOrder(order);
-            };
+            }
 
             DisplayOrderItems();
 
@@ -51,12 +56,18 @@ namespace ChapeauUI
             label3.Text = totalPrice.ToString("c2");
             label6.Text = (totalFoodNonAlcoholPrice * 0.09m).ToString("c2");
             label7.Text = (totalAlcoholPrice * 0.09m).ToString("c2");
+
+            listBill.Invalidate(); // Force the control to redraw itself
         }
+
+
 
         private void RedirectBack()
         {
             layout.ShowView(layout.GetRestaurauntView());
         }
+
+
 
         private void DisplayOrderItems()
         {

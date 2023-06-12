@@ -129,6 +129,7 @@ namespace ChapeauUI
         private void payingTheBillToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ShowView(billingView);
+            
         }
         
     }
