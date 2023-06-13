@@ -106,7 +106,7 @@
             Controls.Add(menuStrip1);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MainMenuStrip = menuStrip1;
-            MaximizeBox = false;
+            MaximizeBox = true;
             MinimizeBox = false;
             Name = "ChapeauLayout";
             Text = "Chapeau Ordering System";

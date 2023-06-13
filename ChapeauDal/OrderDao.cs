@@ -40,15 +40,15 @@ namespace ChapeauDAL
             return orders;
 
         }
-        
-        public List<Order> GetOpenOrdersForTable(Table table)
+
+        public List<Order> GetOpenOrdersForTable(Table table) //using
         {
             string query = @"SELECT * FROM ORDERS WHERE TableId = @TableId AND BillId IS NULL";
 
-            DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter[] 
+            DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter[]
             {
                 new SqlParameter("@TableId", table.TableId)
-            }) ;
+            });
 
             List<Order> orders = ReadTables1(dataTable);
 
@@ -92,7 +92,7 @@ namespace ChapeauDAL
             return (int)ExecuteSelectQuery(query).Rows[0][0];
         }
 
-        public void SaveOrder(Order order)
+        public void SaveOrder(Order order) //part im using
         {
             string query = @"INSERT INTO ORDERS (OrderNumber, PlacementTime, EmployeeNumber, TableId) 
 	                            VALUES (@OrderNumber, @PlacementTime, @EmployeeNumber, @TableId)";
@@ -112,27 +112,38 @@ namespace ChapeauDAL
         }
 
 
-
-        public int SaveBill(Bill bill)
+        private bool CloseOrder(Bill bill)
         {
+
+            string query2 = @"UPDATE ORDERS SET BillId = @BillId WHERE TableId = @TableId";
+            object scalar2 = ExecuteEditQuery(query2, new SqlParameter[]
+                {
+                    new SqlParameter("@BillId",bill.BillId),
+                    new SqlParameter("@TableId",bill.FinalOrder.TableId)
+                });
+
+            return true;
+        }
+        public bool SaveBill(Bill bill)
+        {
+
+
             string query = @"INSERT INTO BILLS (PaymentTime, PaymentType, TipAmount) 
-                    VALUES (@PaymentTime, @PaymentType, @TipAmount);
-                    SELECT SCOPE_IDENTITY();";
+                    VALUES (@PaymentTime, @PaymentType, @TipAmount)";
 
             object scalar = ExecuteEditQuery(query, new SqlParameter[]
             {
-        new SqlParameter("@PaymentTime", bill.PaymentTime),
-        new SqlParameter("@PaymentType", bill.Type),
-        new SqlParameter("@TipAmount", bill.TipAmount),
-            });
+                new SqlParameter("@PaymentTime", bill.PaymentTime),
+                new SqlParameter("@PaymentType", bill.Type),
+                new SqlParameter("@TipAmount", bill.TipAmount),
+            }, true);
 
-            if (scalar != null && decimal.TryParse(scalar.ToString(), out decimal generatedBillId))
+            if (scalar == null)
             {
-                return (int)generatedBillId;
+                return false;
             }
-
-            // Return a default value or handle the case when the BillId couldn't be generated
-            return 0;
+            bill.BillId = int.Parse(scalar.ToString());
+            return CloseOrder(bill);
         }
 
         private List<Order> ReadTables1(DataTable dataTable)
