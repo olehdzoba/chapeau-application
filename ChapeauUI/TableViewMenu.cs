@@ -89,6 +89,16 @@ namespace ChapeauUI
 
                     li.Tag = order;
                     OrderItemsView.Items.Add(li);
+
+                    if(Item.Status == OrderItemStatus.Served)
+                    {
+                        li = new ListViewItem(new string[]
+                    {
+                        Item.MenuItem.Name,
+                        Item.Status.ToString(),
+                        Item.Count.ToString()
+                    });
+                    }
                 }
             }
 
@@ -96,26 +106,19 @@ namespace ChapeauUI
 
         private void CheckIfOrdersReady(List<Order> tableOrders)
         {
-            bool hasReadyOrders = false;
+            Markbtn.Enabled = false;
             foreach (Order order in tableOrders)
             {
                 foreach (OrderItem orderItem in order.OrderItems)
                 {
                     if (orderItem.Status == OrderItemStatus.Ready)
                     {
-                        hasReadyOrders = true;
+                        Markbtn.Enabled = true;
                     }
-                    else
-                    {
-                        Markbtn.Enabled = false;
-                    }
+                    
                 }
             }
 
-            if(hasReadyOrders == true)
-            {
-                Markbtn.Enabled = true;
-            }
         }
 
         private void Markbtn_Click(object sender, EventArgs e)
