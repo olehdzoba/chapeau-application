@@ -48,13 +48,16 @@ namespace ChapeauUI
 
         public void TableServingDisplay(int readyOrders, int preparingOrders)
         {
-            RunLbl.Text = $"Bring {readyOrders} orders.\n{preparingOrders} orders preparing";
+            if (preparingOrders == 0 && readyOrders >= 1)
+            {
+                RunLbl.Text = $"Bring {readyOrders} orders";
+            }
             if (readyOrders == 0)
             {
                 RunLbl.Hide();
             }
             BorderStyle = BorderStyle.Fixed3D;
-
+            RunLbl.Text = $"Bring {readyOrders} orders.\n{preparingOrders} orders preparing";
         }
 
         public void SetBackColor()

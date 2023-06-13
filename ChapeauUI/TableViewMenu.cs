@@ -96,19 +96,25 @@ namespace ChapeauUI
 
         private void CheckIfOrdersReady(List<Order> tableOrders)
         {
+            bool hasReadyOrders = false;
             foreach (Order order in tableOrders)
             {
                 foreach (OrderItem orderItem in order.OrderItems)
                 {
-                    if (orderItem.Status != OrderItemStatus.Ready || tableOrders.Count == 0)
+                    if (orderItem.Status == OrderItemStatus.Ready)
                     {
-                        Markbtn.Enabled = false;
+                        hasReadyOrders = true;
                     }
                     else
                     {
-                        Markbtn.Enabled = true;
+                        Markbtn.Enabled = false;
                     }
                 }
+            }
+
+            if(hasReadyOrders == true)
+            {
+                Markbtn.Enabled = true;
             }
         }
 
