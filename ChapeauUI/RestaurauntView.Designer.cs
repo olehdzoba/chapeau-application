@@ -39,16 +39,16 @@
             Occupybtn = new Button();
             Checkoutbtn = new Button();
             Statusbtn = new Button();
+            TakeOrderBtn = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             SuspendLayout();
             // 
             // LogoutBtn
             // 
-            LogoutBtn.Location = new Point(943, 5);
-            LogoutBtn.Margin = new Padding(3, 4, 3, 4);
+            LogoutBtn.Location = new Point(825, 4);
             LogoutBtn.Name = "LogoutBtn";
-            LogoutBtn.Size = new Size(89, 40);
+            LogoutBtn.Size = new Size(78, 30);
             LogoutBtn.TabIndex = 10;
             LogoutBtn.Text = "Log out";
             LogoutBtn.UseVisualStyleBackColor = true;
@@ -58,64 +58,60 @@
             // 
             NameLbl.AutoSize = true;
             NameLbl.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point);
-            NameLbl.Location = new Point(741, 5);
+            NameLbl.Location = new Point(648, 4);
             NameLbl.Name = "NameLbl";
-            NameLbl.Size = new Size(221, 37);
+            NameLbl.Size = new Size(171, 30);
             NameLbl.TabIndex = 11;
             NameLbl.Text = "[EmployeeName]";
             // 
             // pictureBox1
             // 
             pictureBox1.BackColor = Color.Green;
-            pictureBox1.Location = new Point(458, 480);
-            pictureBox1.Margin = new Padding(3, 4, 3, 4);
+            pictureBox1.Location = new Point(401, 360);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(38, 36);
+            pictureBox1.Size = new Size(33, 27);
             pictureBox1.TabIndex = 12;
             pictureBox1.TabStop = false;
             // 
             // pictureBox2
             // 
             pictureBox2.BackColor = Color.Red;
-            pictureBox2.Location = new Point(576, 480);
-            pictureBox2.Margin = new Padding(3, 4, 3, 4);
+            pictureBox2.Location = new Point(504, 360);
             pictureBox2.Name = "pictureBox2";
-            pictureBox2.Size = new Size(38, 36);
+            pictureBox2.Size = new Size(33, 27);
             pictureBox2.TabIndex = 13;
             pictureBox2.TabStop = false;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(463, 520);
+            label1.Location = new Point(405, 390);
             label1.Name = "label1";
-            label1.Size = new Size(37, 20);
+            label1.Size = new Size(29, 15);
             label1.TabIndex = 15;
             label1.Text = "Free";
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(560, 520);
+            label2.Location = new Point(490, 390);
             label2.Name = "label2";
-            label2.Size = new Size(72, 20);
+            label2.Size = new Size(58, 15);
             label2.TabIndex = 16;
             label2.Text = "Occupied";
             // 
             // flowLayoutTables
             // 
-            flowLayoutTables.Location = new Point(85, 128);
-            flowLayoutTables.Margin = new Padding(3, 4, 3, 4);
+            flowLayoutTables.Location = new Point(74, 96);
             flowLayoutTables.Name = "flowLayoutTables";
-            flowLayoutTables.Size = new Size(965, 344);
+            flowLayoutTables.Size = new Size(844, 258);
             flowLayoutTables.TabIndex = 18;
             // 
             // Freebtn
             // 
-            Freebtn.Location = new Point(458, 589);
-            Freebtn.Margin = new Padding(3, 4, 3, 4);
+            Freebtn.Location = new Point(401, 442);
             Freebtn.Name = "Freebtn";
-            Freebtn.Size = new Size(95, 60);
+            Freebtn.Size = new Size(83, 45);
             Freebtn.TabIndex = 19;
             Freebtn.Text = "Free";
             Freebtn.UseVisualStyleBackColor = true;
@@ -123,10 +119,9 @@
             // 
             // Occupybtn
             // 
-            Occupybtn.Location = new Point(560, 589);
-            Occupybtn.Margin = new Padding(3, 4, 3, 4);
+            Occupybtn.Location = new Point(490, 442);
             Occupybtn.Name = "Occupybtn";
-            Occupybtn.Size = new Size(95, 60);
+            Occupybtn.Size = new Size(83, 45);
             Occupybtn.TabIndex = 20;
             Occupybtn.Text = "Occupy";
             Occupybtn.UseVisualStyleBackColor = true;
@@ -134,10 +129,9 @@
             // 
             // Checkoutbtn
             // 
-            Checkoutbtn.Location = new Point(357, 589);
-            Checkoutbtn.Margin = new Padding(3, 4, 3, 4);
+            Checkoutbtn.Location = new Point(312, 442);
             Checkoutbtn.Name = "Checkoutbtn";
-            Checkoutbtn.Size = new Size(95, 60);
+            Checkoutbtn.Size = new Size(83, 45);
             Checkoutbtn.TabIndex = 21;
             Checkoutbtn.Text = "Checkout";
             Checkoutbtn.UseVisualStyleBackColor = true;
@@ -145,19 +139,29 @@
             // 
             // Statusbtn
             // 
-            Statusbtn.Location = new Point(662, 589);
-            Statusbtn.Margin = new Padding(3, 4, 3, 4);
+            Statusbtn.Location = new Point(579, 442);
             Statusbtn.Name = "Statusbtn";
-            Statusbtn.Size = new Size(95, 60);
+            Statusbtn.Size = new Size(83, 45);
             Statusbtn.TabIndex = 22;
             Statusbtn.Text = "Table status";
             Statusbtn.UseVisualStyleBackColor = true;
             Statusbtn.Click += Statusbtn_Click;
             // 
+            // TakeOrderBtn
+            // 
+            TakeOrderBtn.Location = new Point(223, 442);
+            TakeOrderBtn.Name = "TakeOrderBtn";
+            TakeOrderBtn.Size = new Size(83, 45);
+            TakeOrderBtn.TabIndex = 23;
+            TakeOrderBtn.Text = "Take order";
+            TakeOrderBtn.UseVisualStyleBackColor = true;
+            TakeOrderBtn.Click += TakeOrderBtn_Click;
+            // 
             // RestaurauntView
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(TakeOrderBtn);
             Controls.Add(Statusbtn);
             Controls.Add(Checkoutbtn);
             Controls.Add(Occupybtn);
@@ -169,9 +173,8 @@
             Controls.Add(pictureBox1);
             Controls.Add(NameLbl);
             Controls.Add(LogoutBtn);
-            Margin = new Padding(3, 4, 3, 4);
             Name = "RestaurauntView";
-            Size = new Size(1112, 849);
+            Size = new Size(973, 637);
             Load += RestaurauntView_Load;
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
@@ -191,5 +194,6 @@
         private Button Occupybtn;
         private Button Checkoutbtn;
         private Button Statusbtn;
+        private Button TakeOrderBtn;
     }
 }

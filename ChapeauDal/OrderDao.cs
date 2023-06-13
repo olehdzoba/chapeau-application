@@ -10,6 +10,7 @@ using System.Data.SqlClient;
 using System.Xml.Linq;
 using System.Configuration;
 using System.Collections;
+using System.Runtime.InteropServices;
 
 namespace ChapeauDAL
 {
@@ -43,6 +44,10 @@ namespace ChapeauDAL
 
         public List<Order> GetOpenOrdersForTable(Table table)
         {
+            if(table == null)
+            {
+                return GetTodayOrders();
+            }
             
             string query = @"SELECT o.OrderId, o.OrderNumber, o.PlacementTime, o.EmployeeNumber, o.TableId, o.BillId, oi.OrderItemId, oi.Status,
                   oi.Count, oi.Comment, oi.ItemId, mi.ItemId, mi.Name, mi.ShortName, mi.StockQuantity, mi.Type, mi.Price, mi.Vat, mi.CategoryCode
