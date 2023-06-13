@@ -37,7 +37,7 @@ namespace ChapeauUI
                 restaurauntView.DeselectAllTables();
                 BackColor = Color.Blue;
                 restaurauntView.SetSelectedTable(table);
-                restaurauntView.StatusCheck();
+                restaurauntView.TableStatusCheck();
             }
             else
             {

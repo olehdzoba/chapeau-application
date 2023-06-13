@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics.Eventing.Reader;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -29,8 +30,9 @@ namespace ChapeauUI
 
         private void LogoutBtn_Click(object sender, EventArgs e)
         {
-           
             layout.ShowView(layout.GetLoginView());
+            global.CurrentTable = null;
+            global.EmployeeAccount = null;
         }
 
         private void RestaurauntView_Load(object sender, EventArgs e)
@@ -94,18 +96,24 @@ namespace ChapeauUI
 
         }
 
-        public void StatusCheck()
+        public void TableStatusCheck()
         {
             if (selectedTable.Status == TableStatus.Free)
             {
                 Freebtn.Enabled = false;
                 Occupybtn.Enabled = true;
+                Checkoutbtn.Enabled = false;
+                Statusbtn.Enabled = false;
+                TakeOrderBtn.Enabled = false;
                 Freebtn.Refresh();
             }
             if (selectedTable.Status == TableStatus.Occupied)
             {
                 Occupybtn.Enabled = false;
                 Freebtn.Enabled = true;
+                Checkoutbtn.Enabled = true;
+                Statusbtn.Enabled = true;
+                TakeOrderBtn.Enabled = true;
                 Occupybtn.Refresh();
             }
 
@@ -113,28 +121,31 @@ namespace ChapeauUI
 
         private void Freebtn_Click(object sender, EventArgs e)
         {
-            if (selectedTable == null) MessageBox.Show("No table selected");
+
             TableService.ChangeTableStatus(selectedTable, TableStatus.Free);
             RenderTables();
         }
 
         private void Occupybtn_Click(object sender, EventArgs e)
         {
-            if (selectedTable == null) MessageBox.Show("No table selected"); 
+
             TableService.ChangeTableStatus(selectedTable, TableStatus.Occupied);
             RenderTables();
         }
 
         private void Statusbtn_Click(object sender, EventArgs e)
         {
-            if (selectedTable == null) MessageBox.Show("No table selected");
             layout.ShowView(layout.GetTableStaus());
         }
 
         private void Checkoutbtn_Click(object sender, EventArgs e)
         {
-            if (selectedTable == null || selectedTable.Status == TableStatus.Free) MessageBox.Show("Cannot make a checkout"); return;
             layout.ShowView(layout.GetBillingView());
+        }
+
+        private void TakeOrderBtn_Click(object sender, EventArgs e)
+        {
+            layout.ShowView(layout.GetOrderView());
         }
     }
 }

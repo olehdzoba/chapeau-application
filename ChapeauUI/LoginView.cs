@@ -17,8 +17,6 @@ namespace ChapeauUI
     public partial class LoginView : UserControl
     {
         private ChapeauLayout layout;
-
-
         private ApplicationState global;
         public LoginView(ChapeauLayout layout)
         {
@@ -67,9 +65,6 @@ namespace ChapeauUI
             ContactLbl.Hide();
         }
 
-        private void UsernameLbl_Click(object sender, EventArgs e)
-        {
 
-        }
     }
 }

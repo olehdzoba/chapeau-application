@@ -39,29 +39,38 @@ namespace ChapeauUI
             {
                 timer.Stop();
                 timer.Dispose();
-                TableNumberLbl.Text = $"";
-                EmployeeNameLbl.Text = "";
+                TableNumberLbl.Visible = false ;
+                EmployeeNameLbl.Visible = false;
             }
-            TableNumberLbl.Text = $"Table №";
-            EmployeeNameLbl.Text = "Employee name";
-
-           
+            
             timer.Start();
             timer.Interval = 3000;
             timer.Tick += Refreshing;
             RenderOrderItemsList();
-
+            TableAndEmployeeNaming();
            
         }
 
         public void Refreshing(object sender, EventArgs e)
         {
-           
             tableOrders = OrderService.GetOpenOrdersForTable(global.CurrentTable);
-            TableNumberLbl.Text = $"Table №{global.CurrentTable.TableNumber}";
-            EmployeeNameLbl.Text = global.EmployeeAccount.FullName;
+           
         }
 
+        public void TableAndEmployeeNaming()
+        {
+            if (global.CurrentTable != null || global.EmployeeAccount != null)
+            {
+                TableNumberLbl.Visible = true;
+                EmployeeNameLbl.Visible = true;
+            }
+               
+            if (TableNumberLbl.Visible && EmployeeNameLbl.Visible)
+            {
+                TableNumberLbl.Text = $"Table №{global.CurrentTable.TableNumber}";
+                EmployeeNameLbl.Text = global.EmployeeAccount.FullName;
+            }
+        }
        
         public void RenderOrderItemsList()
         {
@@ -78,28 +87,23 @@ namespace ChapeauUI
 
                 foreach (OrderItem Item in order.OrderItems)
                 {
+                    if (Item.Status == OrderItemStatus.Served)
+                    {
+                        waitingTime = TimeSpan.Zero;
+                    }
 
                     ListViewItem li = new ListViewItem(new string[]
                     {
-                        Item.MenuItem.Name,
-                        Item.Status.ToString(),
-                        Item.Count.ToString(),
-                        waitingTime.ToString("hh\\:mm\\:ss")
+                     Item.MenuItem.Name,
+                     Item.Status.ToString(),
+                     Item.Count.ToString(),
+                     waitingTime.ToString("hh\\:mm\\:ss")
                     });
 
                     li.Tag = order;
                     OrderItemsView.Items.Add(li);
-
-                    if(Item.Status == OrderItemStatus.Served)
-                    {
-                        li = new ListViewItem(new string[]
-                    {
-                        Item.MenuItem.Name,
-                        Item.Status.ToString(),
-                        Item.Count.ToString()
-                    });
-                    }
                 }
+               
             }
 
         }
