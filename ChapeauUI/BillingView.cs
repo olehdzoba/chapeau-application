@@ -133,8 +133,10 @@ namespace ChapeauUI
                     {
                         lblRestWithCard.Text = leftToPay.ToString("c2");
                         lblChange.Text = "-";
+                        btnChangeAsTIP.Enabled = false;
                         lblRestWithCard.Visible = true;
                         lblPRWCtext.Visible = true;
+                        btnSplit.Enabled = false;
                     }
                     else
                     {
@@ -143,6 +145,8 @@ namespace ChapeauUI
                         lblChange.Text = changeAmount.ToString("c2");
                         lblRestWithCard.Visible = false;
                         lblPRWCtext.Visible = false;
+                        btnChangeAsTIP.Enabled = true;
+                        btnSplit.Enabled = false;
                     }
                 }
                 else
@@ -151,9 +155,12 @@ namespace ChapeauUI
                     lblChange.Text = "-";
                     lblRestWithCard.Visible = false;
                     lblPRWCtext.Visible = false;
+                    btnChangeAsTIP.Enabled = true;
+                    btnSplit.Enabled = false;
                 }
             }
         }
+
 
 
         private void btnChangeAsTIP_Click_1(object sender, EventArgs e)
@@ -162,7 +169,18 @@ namespace ChapeauUI
 
             if (decimal.TryParse(lblChange.Text, out changeAmount))
             {
-                txtBoxTIP.Text = changeAmount.ToString();
+                decimal currentTipAmount;
+
+                if (decimal.TryParse(txtBoxTIP.Text, out currentTipAmount))
+                {
+                    decimal updatedTipAmount = currentTipAmount + changeAmount;
+                    txtBoxTIP.Text = updatedTipAmount.ToString("0.00");
+                }
+                else
+                {
+                    txtBoxTIP.Text = lblChange.Text;
+                }
+
                 lblChange.Text = "-";
             }
         }
@@ -246,13 +264,12 @@ namespace ChapeauUI
                 }
                 else
                 {
-                    // Failed to parse the selected payment type
-                    // Display an error message or handle the case when the selected payment type is invalid
+                    MessageBox.Show("Payment unsuccessful...", "Error", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
             else
             {
-                // Display an error message or handle the case when no payment method is selected
+                MessageBox.Show("Payment unsuccessful...", "Error", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
     }
