@@ -15,6 +15,6 @@ namespace ChapeauModel
         public int Count { get; set; }
         public string Comment { get; set; }
         public MenuItem MenuItem { get; set; }
-
+        public int? BillId { get; set; }
     }
 }

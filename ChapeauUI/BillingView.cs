@@ -1,4 +1,5 @@
-﻿using ChapeauModel;
+﻿using ChapeauDAL;
+using ChapeauModel;
 using ChapeauService;
 using System;
 using System.Collections.Generic;
@@ -21,6 +22,7 @@ namespace ChapeauUI
         private ChapeauLayout layout;
         private Bill currentBill;
         private SplitPart splitPartForm;
+        private int billIdCounter = 1;
         public Table CurrentTable { get; set; }
         public BillingView(ChapeauLayout layout)
         {
@@ -94,6 +96,9 @@ namespace ChapeauUI
 
         private void cmbPaymentMethod_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (cmbPaymentMethod.SelectedItem == null)
+                return;
+
             if (cmbPaymentMethod.SelectedItem.ToString() == "Cash" || cmbPaymentMethod.SelectedItem.ToString() == "Card")
             {
                 btnSplit.Enabled = false; // Disable the button
@@ -152,12 +157,17 @@ namespace ChapeauUI
 
         private void btnChangeAsTIP_Click_1(object sender, EventArgs e)
         {
-            txtBoxTIP.Text = lblChange.Text;
-            lblChange.Text = "-";
+            decimal changeAmount;
+
+            if (decimal.TryParse(lblChange.Text, out changeAmount))
+            {
+                txtBoxTIP.Text = changeAmount.ToString();
+                lblChange.Text = "-";
+            }
         }
 
-        
-        
+
+
 
         private void btnFeedback_Click(object sender, EventArgs e)
         {
@@ -192,6 +202,57 @@ namespace ChapeauUI
         private void btnBack_Click(object sender, EventArgs e)
         {
             RedirectBack();
+        }
+
+
+
+        private void btnPay_Click(object sender, EventArgs e)
+        {
+            if (cmbPaymentMethod.SelectedItem != null)
+            {
+                if (Enum.TryParse(cmbPaymentMethod.SelectedItem.ToString(), out PaymentType paymentType))
+                {
+                    currentBill.Type = paymentType;
+
+                    if (!decimal.TryParse(txtBoxTIP.Text, out decimal tipAmount))
+                    {
+                        tipAmount = 0;
+                    }
+                    currentBill.TipAmount = tipAmount;
+
+                    OrderDao orderDao = new OrderDao();
+                    orderDao.SaveBill(currentBill);
+
+                    // Set the BillId for the items in the FinalOrder
+                    foreach (OrderItem orderItem in currentBill.FinalOrder.OrderItems)
+                    {
+                        orderItem.BillId = currentBill.BillId;
+                    }
+
+                    // Reset the currentBill object and other related data
+                    currentBill = new Bill();
+                    listBill.Items.Clear();
+                    lblTotal.Text = "$0.00";
+                    lblFoodNonVat.Text = "$0.00";
+                    lblAlcoholVat.Text = "$0.00";
+                    txtBoxCash.Text = "";
+                    lblRestWithCard.Text = "-";
+                    lblChange.Text = "-";
+                    cmbPaymentMethod.SelectedIndex = -1;
+
+                    // Display a success message
+                    MessageBox.Show("Payment successful!", "Payment", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                else
+                {
+                    // Failed to parse the selected payment type
+                    // Display an error message or handle the case when the selected payment type is invalid
+                }
+            }
+            else
+            {
+                // Display an error message or handle the case when no payment method is selected
+            }
         }
     }
 }

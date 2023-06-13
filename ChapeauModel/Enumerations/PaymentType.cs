@@ -9,7 +9,6 @@ namespace ChapeauModel
     public enum PaymentType
     {
         Cash,
-        Debit,
-        Credit,
+        Card,
     }
 }

@@ -10,8 +10,8 @@ namespace ChapeauModel
     {
 
         public int BillId { get; set; }
-        public DateTime PaymentTime { get; set; }
-        public decimal PaymentType { get; set; }
+        public DateTime PaymentTime { get; set; } = DateTime.Now;
+        public PaymentType Type { get; set; }
         public decimal TipAmount { get; set; }
 
 
