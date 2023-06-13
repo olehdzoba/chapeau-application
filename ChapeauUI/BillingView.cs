@@ -1,6 +1,9 @@
 ﻿using ChapeauDAL;
+
 using ChapeauModel;
+
 using ChapeauService;
+
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -12,6 +15,7 @@ using System.Runtime.Intrinsics.X86;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace ChapeauUI
@@ -35,7 +39,7 @@ namespace ChapeauUI
 
         private void BillingView_Load(object sender, EventArgs e)
         {
-            LoadOrdersForTable(); 
+            LoadOrdersForTable();
         }
 
         public void LoadOrdersForTable()
@@ -51,7 +55,7 @@ namespace ChapeauUI
 
             DisplayOrderItems();
 
-            totalPrice = currentBill.CalculateTotalPrice(); 
+            totalPrice = currentBill.CalculateTotalPrice();
 
             decimal totalFoodNonAlcoholPrice = currentBill.CalculateTotalByItemType(MenuItemType.Food) +
                                                currentBill.CalculateTotalByItemType(MenuItemType.NonAlcoholicDrink);
@@ -80,7 +84,14 @@ namespace ChapeauUI
         private void DisplayOrderItems()
         {
             listBill.Items.Clear();
-
+            if (currentBill.FinalOrder == null)
+            {
+                return;
+            }
+            if (currentBill.FinalOrder.OrderItems.Count == 0)
+            {
+                return;
+            }
             foreach (OrderItem orderItem in currentBill.FinalOrder.OrderItems)
             {
                 MenuItem menuItem = orderItem.MenuItem;
@@ -215,7 +226,7 @@ namespace ChapeauUI
 
         private void SplitPartForm_FormClosed(object sender, FormClosedEventArgs e)
         {
-           //i ChatGPT'd this part im not sure but it odes not work without it 
+            //i ChatGPT'd this part im not sure but it odes not work without it 
         }
 
         private void btnBack_Click(object sender, EventArgs e)
@@ -227,45 +238,46 @@ namespace ChapeauUI
 
         private void btnPay_Click(object sender, EventArgs e)
         {
+
             if (cmbPaymentMethod.SelectedItem != null)
             {
-                if (Enum.TryParse(cmbPaymentMethod.SelectedItem.ToString(), out PaymentType paymentType))
+                currentBill.Type = cmbPaymentMethod.SelectedIndex switch
+
                 {
-                    currentBill.Type = paymentType;
+                    0 => PaymentType.Card,
+                    1 => PaymentType.Cash,
+                    _ => PaymentType.Cash
+                };
+                if (currentBill.Type == PaymentType.Cash && txtBoxCash.Text == String.Empty)
+                { 
+                    return;
+                }
+                decimal tipAmount = 0;
+                decimal.TryParse(txtBoxTIP.Text, out tipAmount);
 
-                    if (!decimal.TryParse(txtBoxTIP.Text, out decimal tipAmount))
-                    {
-                        tipAmount = 0;
-                    }
-                    currentBill.TipAmount = tipAmount;
+                currentBill.TipAmount = tipAmount;
 
-                    OrderDao orderDao = new OrderDao();
-                    orderDao.SaveBill(currentBill);
-
-                    // Set the BillId for the items in the FinalOrder
-                    foreach (OrderItem orderItem in currentBill.FinalOrder.OrderItems)
-                    {
-                        orderItem.BillId = currentBill.BillId;
-                    }
-
-                    // Reset the currentBill object and other related data
-                    currentBill = new Bill();
-                    listBill.Items.Clear();
-                    lblTotal.Text = "$0.00";
-                    lblFoodNonVat.Text = "$0.00";
-                    lblAlcoholVat.Text = "$0.00";
-                    txtBoxCash.Text = "";
-                    lblRestWithCard.Text = "-";
-                    lblChange.Text = "-";
-                    cmbPaymentMethod.SelectedIndex = -1;
-
-                    // Display a success message
+                OrderDao orderDao = new OrderDao();
+                bool resCheckout = orderDao.SaveBill(currentBill);
+                if (resCheckout)
+                {
                     MessageBox.Show("Payment successful!", "Payment", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 else
                 {
                     MessageBox.Show("Payment unsuccessful...", "Error", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
+                // Reset the currentBill object and other related data
+                currentBill = new Bill();
+                listBill.Items.Clear();
+                lblTotal.Text = "$0.00";
+                lblFoodNonVat.Text = "$0.00";
+                lblAlcoholVat.Text = "$0.00";
+                txtBoxCash.Text = "";
+                lblRestWithCard.Text = "-";
+                lblChange.Text = "-";
+                cmbPaymentMethod.SelectedIndex = -1;
+
             }
             else
             {

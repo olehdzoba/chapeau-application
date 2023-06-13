@@ -44,7 +44,10 @@ namespace ChapeauModel
         public decimal CalculateTotalPrice()
             {
                 decimal totalPrice = 0;
-
+            if (FinalOrder == null || FinalOrder.OrderItems.Count == 0)
+            {
+                return 0;
+            }
                 foreach (OrderItem orderItem in FinalOrder.OrderItems)
                 {
                     decimal itemTotal = orderItem.MenuItem.Price * orderItem.Count;
@@ -56,7 +59,10 @@ namespace ChapeauModel
         public decimal CalculateTotalByItemType(MenuItemType itemType)
         {
             decimal total = 0;
-
+            if (FinalOrder == null || FinalOrder.OrderItems.Count == 0)
+            {
+                return 0;
+            }
             foreach (OrderItem orderItem in FinalOrder.OrderItems)
             {
                 if (orderItem.MenuItem.Type == itemType)
