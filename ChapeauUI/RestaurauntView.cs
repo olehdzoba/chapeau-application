@@ -35,10 +35,23 @@ namespace ChapeauUI
             global.EmployeeAccount = null;
         }
 
+        private void DisableAllButtons()
+        {
+            if(selectedTable == null)
+            {
+                Occupybtn.Enabled = false;
+                Freebtn.Enabled = false;
+                Statusbtn.Enabled = false;
+                Checkoutbtn.Enabled = false;
+                TakeOrderBtn.Enabled = false;
+            }
+        }
+
         private void RestaurauntView_Load(object sender, EventArgs e)
         {
             NameLbl.Text = global.EmployeeAccount.FullName;
             RenderTables();
+            DisableAllButtons();
         }
 
         private void RenderTables()
@@ -81,10 +94,8 @@ namespace ChapeauUI
 
         public void SetSelectedTable(Table table)
         {
-
             selectedTable = table;
             global.CurrentTable = selectedTable;
-
         }
 
         public void DeselectAllTables()
@@ -135,6 +146,7 @@ namespace ChapeauUI
 
         private void Statusbtn_Click(object sender, EventArgs e)
         {
+            
             layout.ShowView(layout.GetTableStaus());
         }
 
