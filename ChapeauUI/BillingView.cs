@@ -30,6 +30,7 @@ namespace ChapeauUI
             InitializeComponent();
             txtBoxCash.Enabled = false;
             btnChangeAsTIP.Enabled = false;
+            btnSplit.Enabled = false;
         }
 
         private void BillingView_Load(object sender, EventArgs e)
@@ -99,21 +100,21 @@ namespace ChapeauUI
             if (cmbPaymentMethod.SelectedItem == null)
                 return;
 
-            if (cmbPaymentMethod.SelectedItem.ToString() == "Cash" || cmbPaymentMethod.SelectedItem.ToString() == "Card")
-            {
-                btnSplit.Enabled = false; // Disable the button
-                txtBoxCash.Enabled = cmbPaymentMethod.SelectedItem.ToString() == "Cash";
-                btnChangeAsTIP.Enabled = cmbPaymentMethod.SelectedItem.ToString() == "Cash";
-                lblRestWithCard.Visible = cmbPaymentMethod.SelectedItem.ToString() != "Cash";
-                lblPRWCtext.Visible = cmbPaymentMethod.SelectedItem.ToString() != "Cash";
-            }
-            else
+            if (cmbPaymentMethod.SelectedItem.ToString() == "Card")
             {
                 btnSplit.Enabled = true; // Enable the button
                 txtBoxCash.Enabled = false;
                 btnChangeAsTIP.Enabled = false;
                 lblRestWithCard.Visible = true;
                 lblPRWCtext.Visible = true;
+            }
+            else
+            {
+                btnSplit.Enabled = false; // Disable the button
+                txtBoxCash.Enabled = cmbPaymentMethod.SelectedItem.ToString() == "Cash";
+                btnChangeAsTIP.Enabled = cmbPaymentMethod.SelectedItem.ToString() == "Cash";
+                lblRestWithCard.Visible = cmbPaymentMethod.SelectedItem.ToString() != "Cash";
+                lblPRWCtext.Visible = cmbPaymentMethod.SelectedItem.ToString() != "Cash";
             }
         }
 

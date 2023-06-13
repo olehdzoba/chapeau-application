@@ -294,7 +294,6 @@
             this.cmbPaymentMethod.Font = new System.Drawing.Font("Segoe UI", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.cmbPaymentMethod.FormattingEnabled = true;
             this.cmbPaymentMethod.Items.AddRange(new object[] {
-            "",
             "Card",
             "Cash"});
             this.cmbPaymentMethod.Location = new System.Drawing.Point(705, 41);
