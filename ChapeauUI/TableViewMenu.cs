@@ -20,6 +20,7 @@ namespace ChapeauUI
     public partial class TableViewMenu : UserControl
     {
         private ChapeauLayout layout;
+        private RestaurauntView restauraunt;
         private Table selectedTable;
         private ApplicationState global;
         private TimeSpan waitingTime;
@@ -39,42 +40,43 @@ namespace ChapeauUI
             {
                 timer.Stop();
                 timer.Dispose();
-                TableNumberLbl.Visible = false ;
+                TableNumberLbl.Visible = false;
                 EmployeeNameLbl.Visible = false;
             }
-            
+
             timer.Start();
             timer.Interval = 3000;
             timer.Tick += Refreshing;
             RenderOrderItemsList();
-            TableAndEmployeeNaming();
-           
+            TableAndEmployeeDisplaying();
+            TableStatusLogoutButton logoutbtn = new TableStatusLogoutButton(this.layout);
+            LogoutPanel.Controls.Add(logoutbtn);
         }
 
         public void Refreshing(object sender, EventArgs e)
         {
             tableOrders = OrderService.GetOpenOrdersForTable(global.CurrentTable);
-           
+
         }
 
-        public void TableAndEmployeeNaming()
+        public void TableAndEmployeeDisplaying()
         {
             if (global.CurrentTable != null || global.EmployeeAccount != null)
             {
                 TableNumberLbl.Visible = true;
                 EmployeeNameLbl.Visible = true;
             }
-               
+
             if (TableNumberLbl.Visible && EmployeeNameLbl.Visible)
             {
                 TableNumberLbl.Text = $"Table №{global.CurrentTable.TableNumber}";
                 EmployeeNameLbl.Text = global.EmployeeAccount.FullName;
             }
         }
-       
+
         public void RenderOrderItemsList()
         {
-            
+
             OrderItemsView.Items.Clear();
 
             tableOrders = OrderService.GetOpenOrdersForTable(global.CurrentTable);
@@ -103,7 +105,7 @@ namespace ChapeauUI
                     li.Tag = order;
                     OrderItemsView.Items.Add(li);
                 }
-               
+
             }
 
         }
@@ -119,7 +121,7 @@ namespace ChapeauUI
                     {
                         Markbtn.Enabled = true;
                     }
-                    
+
                 }
             }
 
@@ -131,6 +133,6 @@ namespace ChapeauUI
             RenderOrderItemsList();
         }
 
-        
+
     }
 }

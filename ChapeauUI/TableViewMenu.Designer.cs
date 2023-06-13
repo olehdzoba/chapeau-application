@@ -38,6 +38,7 @@
             columnHeader1 = new ColumnHeader();
             Markbtn = new Button();
             timer = new System.Windows.Forms.Timer(components);
+            LogoutPanel = new FlowLayoutPanel();
             SuspendLayout();
             // 
             // TableNumberLbl
@@ -111,10 +112,18 @@
             // 
             timer.Tick += TableViewMenu_Load;
             // 
+            // LogoutPanel
+            // 
+            LogoutPanel.Location = new Point(12, 10);
+            LogoutPanel.Name = "LogoutPanel";
+            LogoutPanel.Size = new Size(154, 56);
+            LogoutPanel.TabIndex = 5;
+            // 
             // TableViewMenu
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(LogoutPanel);
             Controls.Add(Markbtn);
             Controls.Add(OrderItemsView);
             Controls.Add(EmployeeNameLbl);
@@ -137,5 +146,6 @@
         private ColumnHeader columnHeader1;
         private Button Markbtn;
         private System.Windows.Forms.Timer timer;
+        private FlowLayoutPanel LogoutPanel;
     }
 }
