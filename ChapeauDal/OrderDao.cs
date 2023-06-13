@@ -45,7 +45,7 @@ namespace ChapeauDAL
         {
             string query = @"SELECT * FROM ORDERS WHERE TableId = @TableId AND BillId IS NULL";
 
-            DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter[] // System.NullReferenceException: 'Object reference not set to an instance of an object.' WTF
+            DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter[] 
             {
                 new SqlParameter("@TableId", table.TableId)
             }) ;
@@ -111,24 +111,30 @@ namespace ChapeauDAL
             orderItemDao.SaveOrderItems(order);
         }
 
-        
 
-        public void SaveBill(Bill bill) ///YESSS I MADE MY OWN THING IM SO PROUD
+
+        public int SaveBill(Bill bill)
         {
-            string query = @"INSERT INTO BILLS (BillId, PaymentTime, PaymentType, TipAmount) 
-                    VALUES (@BillId, @PaymentTime, @PaymentType, @TipAmount)";
+            string query = @"INSERT INTO BILLS (PaymentTime, PaymentType, TipAmount) 
+                    VALUES (@PaymentTime, @PaymentType, @TipAmount);
+                    SELECT SCOPE_IDENTITY();";
 
             object scalar = ExecuteEditQuery(query, new SqlParameter[]
             {
-            new SqlParameter("@BillId", bill.BillId),
-            new SqlParameter("@PaymentTime", bill.PaymentTime),
-            new SqlParameter("@PaymentType", bill.PaymentType),
-            new SqlParameter("@TipAmount", bill.TipAmount),
-            }, true);
+        new SqlParameter("@PaymentTime", bill.PaymentTime),
+        new SqlParameter("@PaymentType", bill.Type),
+        new SqlParameter("@TipAmount", bill.TipAmount),
+            });
 
-            
+            if (scalar != null && decimal.TryParse(scalar.ToString(), out decimal generatedBillId))
+            {
+                return (int)generatedBillId;
+            }
+
+            // Return a default value or handle the case when the BillId couldn't be generated
+            return 0;
         }
-        
+
         private List<Order> ReadTables1(DataTable dataTable)
         {
             List<Order> orders = new List<Order>();
