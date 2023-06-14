@@ -8,17 +8,17 @@ using System.Threading.Tasks;
 
 namespace ChapeauService
 {
-    public class TableService
+    public static class TableService
     {
-        private TableDao tableDao = new TableDao();
+        private static TableDao tableDao = new TableDao();
 
-        public List<Table> GetTables()
+        public static List<Table> GetTables()
         {
             List<Table> tables = tableDao.GetAll();
             return tables;
         }
 
-        public void ChangeTableStatus(Table table, TableStatus status)
+        public static void ChangeTableStatus(Table table, TableStatus status)
         {
             tableDao.ChangeTableStatus(table, status);
         }
