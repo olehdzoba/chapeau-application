@@ -12,22 +12,19 @@ namespace ChapeauDAL
 {
     public class EmployeeDao : BaseDao
     {
-        public Employee GetEmployeeByName(string name)
+        public Employee GetEmployeeByFullname(string fullname)
         {
-            string query = @"SELECT EmployeeNumber, FirstName , LastName, Position, PasswordHash, IsAdmin FROM EMPLOYEES WHERE FirstName + ' ' + LastName = @name";
+            string query = @"SELECT EmployeeNumber, FirstName , LastName, Position, PasswordHash, IsAdmin FROM EMPLOYEES WHERE FirstName + ' ' + LastName = @Fullname";
 
             return ReadTables(ExecuteSelectQuery(query, new SqlParameter[]
             {
-                new SqlParameter("@name", name)
+                new SqlParameter("@Fullname", fullname)
             }));
         }
 
         private Employee ReadTables(DataTable dataTable)
         {
-            if (dataTable.Rows.Count == 0)
-            {
-                return null; 
-            }
+            if (dataTable.Rows.Count == 0) return null;
 
             DataRow dr = dataTable.Rows[0];
 

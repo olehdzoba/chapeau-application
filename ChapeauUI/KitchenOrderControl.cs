@@ -68,8 +68,7 @@ namespace ChapeauUI
 
         private void SetOrderInfo()
         {
-            EmployeeService employeeService = new EmployeeService();
-            Employee employee = employeeService.GetEmployeeByID(order.EmployeeNumber); //getting employee object from employeeNumber of the order
+            Employee employee = EmployeeService.GetEmployeeByID(order.EmployeeNumber); //getting employee object from employeeNumber of the order
 
             lblOrderNumber.Text = "Order " + order.Number.ToString();
             lblTableInfo.Text = "Table " + order.TableId.ToString() + " : " + employee.FirstName + " " + order.PlacementTime.ToString("HH:mm");
