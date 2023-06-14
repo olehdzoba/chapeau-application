@@ -15,18 +15,23 @@ using Timer = System.Windows.Forms.Timer;
 
 namespace ChapeauUI
 {
-    public partial class KitchenOrderControl : UserControl
+    public partial class KitchenAndBarOrderControl : UserControl
     {
         public Order order;
         private ViewMode currentViewMode;
         private bool isPreparingOrder; // Store the status information
         private Timer timer;
+        public event Action<Order> OrderReady;
 
-        public KitchenOrderControl(Order order, ViewMode currentViewMode)
+
+        public bool IsCompletedOrderView { get; set; }
+
+        public KitchenAndBarOrderControl(Order order, ViewMode currentViewMode, bool isCompletedOrderView)
         {
             InitializeComponent();
             this.order = order;
             this.currentViewMode = currentViewMode;
+            this.IsCompletedOrderView = isCompletedOrderView;
             LoadOrder();
 
             timer = new Timer();
@@ -39,7 +44,16 @@ namespace ChapeauUI
             //Add event handlers for button clicks
             btnStart.Click += BtnStart_Click;
             btnReadyToServe.Click += BtnReadyToServe_Click;
+
+            // Set the initial button states
+            UpdateButtonStates();
+
+            // Set the visibility of buttons based on the IsCompletedOrderView property
+            btnStart.Visible = !IsCompletedOrderView;
+            btnReadyToServe.Visible = !IsCompletedOrderView;
         }
+
+
 
         private void LoadOrder()
         {
@@ -68,8 +82,7 @@ namespace ChapeauUI
 
         private void SetOrderInfo()
         {
-            EmployeeService employeeService = new EmployeeService();
-            Employee employee = employeeService.GetEmployeeByID(order.EmployeeNumber); //getting employee object from employeeNumber of the order
+            Employee employee = EmployeeService.GetEmployeeByID(order.EmployeeNumber); //getting employee object from employeeNumber of the order
 
             lblOrderNumber.Text = "Order " + order.Number.ToString();
             lblTableInfo.Text = "Table " + order.TableId.ToString() + " : " + employee.FirstName + " " + order.PlacementTime.ToString("HH:mm");
@@ -82,21 +95,23 @@ namespace ChapeauUI
         {
             if (currentViewMode == ViewMode.Kitchen)
             {
-                return orderItem.MenuItem.Type == MenuItemType.Food;
+                return orderItem.MenuItem.Type == MenuItemType.Food && order.OrderItems.Any(oi => oi.MenuItem.Type == MenuItemType.Food);
             }
             else if (currentViewMode == ViewMode.Bar)
             {
-                return orderItem.MenuItem.Type == MenuItemType.NonAlcoholicDrink || orderItem.MenuItem.Type == MenuItemType.AlcoholicDrink;
+                return orderItem.MenuItem.Type != MenuItemType.Food && order.OrderItems.Any(oi => oi.MenuItem.Type != MenuItemType.Food);
             }
 
             return false;
         }
+
 
         private void BtnStart_Click(object sender, EventArgs e)
         {
             UpdateOrderItemsStatus(OrderItemStatus.Preparing);
             isPreparingOrder = true; // Update the status information
             UpdateOrderStatusVisuals(); // Update the visuals based on the updated status
+            UpdateButtonStates();
         }
 
         private void BtnReadyToServe_Click(object sender, EventArgs e)
@@ -104,6 +119,8 @@ namespace ChapeauUI
             UpdateOrderItemsStatus(OrderItemStatus.Ready);
             isPreparingOrder = false; // Update the status information
             UpdateOrderStatusVisuals(); // Update the visuals based on the updated status
+            UpdateButtonStates();
+            OrderReady?.Invoke(order);
         }
 
         private void UpdateOrderItemsStatus(OrderItemStatus status)
@@ -139,14 +156,35 @@ namespace ChapeauUI
 
         private void DisplayWaitingTime()
         {
-            TimeSpan waitingTime = DateTime.Now - order.PlacementTime;
-            lblWaitingTime.Text = string.Format(" : {0} minutes", (int)waitingTime.TotalMinutes);
+            if (!IsCompletedOrderView)
+            {
+                TimeSpan waitingTime = DateTime.Now - order.PlacementTime;
+                lblWaitingTime.Text = string.Format(" : {0} minutes", (int)waitingTime.TotalMinutes);
+            }
+            else
+            {
+                lblWaitingTime.Text = " ";
+            }
+
         }
 
         private void Timer_Tick(object sender, EventArgs e)
         {
             DisplayWaitingTime();
         }
-    }
 
+        private void UpdateButtonStates()
+        {
+            if (isPreparingOrder)
+            {
+                btnStart.Enabled = false;
+                btnReadyToServe.Enabled = true;
+            }
+            else
+            {
+                btnStart.Enabled = true;
+                btnReadyToServe.Enabled = false;
+            }
+        }
+    }
 }

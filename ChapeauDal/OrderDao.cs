@@ -10,6 +10,7 @@ using System.Data.SqlClient;
 using System.Xml.Linq;
 using System.Configuration;
 using System.Collections;
+using System.Runtime.InteropServices;
 
 namespace ChapeauDAL
 {
@@ -41,9 +42,22 @@ namespace ChapeauDAL
 
         }
 
-        public List<Order> GetOpenOrdersForTable(Table table) //using
+        public List<Order> GetOpenOrdersForTable(Table table)
         {
-            string query = @"SELECT * FROM ORDERS WHERE TableId = @TableId AND BillId IS NULL";
+            if(table == null)
+            {
+                throw new Exception("My exception for null table");
+            }
+            
+            string query = @"SELECT o.OrderId, o.OrderNumber, o.PlacementTime, o.EmployeeNumber, o.TableId, o.BillId, oi.OrderItemId, oi.Status,
+                  oi.Count, oi.Comment, oi.ItemId, mi.ItemId, mi.Name, mi.ShortName, mi.StockQuantity, mi.Type, mi.Price, mi.Vat, mi.CategoryCode
+              FROM Orders o
+              JOIN Order_Items oi ON o.OrderId = oi.OrderId
+              JOIN Menu_Items mi ON oi.ItemId = mi.ItemId
+              WHERE
+              TableId = @TableId AND BillId IS NULL";
+
+           
 
             DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter[]
             {
@@ -52,38 +66,7 @@ namespace ChapeauDAL
 
             List<Order> orders = ReadTables1(dataTable);
 
-            foreach (Order order in orders)
-            {
-                order.OrderItems = orderItemDao.GetOrderItems(order);
-            }
-
             return orders;
-        }
-
-        public Order GetOneOrder(int orderId)
-        {
-            string query = @"SELECT OrderId, OrderNumber, PlacementTime, EmployeeNumber, TableId, BillId 
-                                FROM ORDERS
-                                WHERE OrderId = @OrderId";
-
-            DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter("@OrderId", orderId));
-            if (dataTable.Rows.Count == 0) return null;
-
-            DataRow row = dataTable.Rows[0];
-
-            Order order = new Order()
-            {
-                Id = (int)row["OrderId"],
-                Number = (int)row["OrderNumber"],
-                PlacementTime = (DateTime)row["PlacementTime"],
-                EmployeeNumber = (int)row["EmployeeNumber"],
-                TableId = (int)row["TableId"],
-                BillId = DBNull.Value.Equals(row["BillId"]) ? null : (int)row["BillId"]
-            };
-
-            order.OrderItems = orderItemDao.GetOrderItems(order);
-
-            return order;
         }
 
         public int GetLastOrderNumber()
@@ -92,7 +75,7 @@ namespace ChapeauDAL
             return (int)ExecuteSelectQuery(query).Rows[0][0];
         }
 
-        public void SaveOrder(Order order) //part im using
+        public void SaveOrder(Order order)
         {
             string query = @"INSERT INTO ORDERS (OrderNumber, PlacementTime, EmployeeNumber, TableId) 
 	                            VALUES (@OrderNumber, @PlacementTime, @EmployeeNumber, @TableId)";
@@ -148,21 +131,51 @@ namespace ChapeauDAL
 
         private List<Order> ReadTables1(DataTable dataTable)
         {
+            
             List<Order> orders = new List<Order>();
-
+           
             foreach (DataRow row in dataTable.Rows)
             {
-                Order order = new Order()
+                int orderId = (int)row["OrderId"];
+
+                Order order = orders.FirstOrDefault(o => o.Id == orderId);
+
+                if (order == null)
                 {
-                    Id = (int)row["OrderId"],
-                    Number = (int)row["OrderNumber"],
-                    PlacementTime = (DateTime)row["PlacementTime"],
-                    EmployeeNumber = (int)row["EmployeeNumber"],
-                    TableId = (int)row["TableId"],
-                    BillId = DBNull.Value.Equals(row["BillId"]) ? null : (int)row["BillId"]
+                    order = new Order()
+                    {
+                        Id = orderId,
+                        Number = (int)row["OrderNumber"],
+                        PlacementTime = (DateTime)row["PlacementTime"],
+                        EmployeeNumber = (int)row["EmployeeNumber"],
+                        TableId = (int)row["TableId"],
+                        BillId = DBNull.Value.Equals(row["BillId"]) ? null : (int)row["BillId"],
+                        OrderItems = new List<OrderItem>()
+                    };
+
+                    orders.Add(order);
+                }
+
+                OrderItem orderItem = new OrderItem()
+                {
+                    OrderItemId = (int)row["OrderItemId"],
+                    OrderId = orderId,
+                    Status = (OrderItemStatus)Enum.Parse(typeof(OrderItemStatus), row["Status"].ToString()),
+                    Count = (int)row["Count"],
+                    Comment = row["Comment"].ToString(),
+                    MenuItem = new MenuItem()
+                    {
+                        ItemId = (int)row["ItemId"],
+                        Name = row["Name"].ToString(),
+                        ShortName = row["ShortName"].ToString(),
+                        StockQuantity = (int)row["StockQuantity"],
+                        Type = (MenuItemType)Enum.Parse(typeof(MenuItemType), row["Type"].ToString()),
+                        Price = (decimal)row["Price"],
+                        Vat = (double)row["Vat"],
+                    }
                 };
 
-                orders.Add(order);
+                order.OrderItems.Add(orderItem);
             }
 
             return orders;

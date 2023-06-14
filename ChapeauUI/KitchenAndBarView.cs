@@ -24,8 +24,10 @@ namespace ChapeauUI
         private List<Order> orders; // Store all fetched orders here
 
         private ViewMode currentViewMode { get; set; }
+        private bool shouldFetchRunningOrders = true; // Flag to indicate if running orders should be fetched
+        private bool isCompletedOrderView = false;
 
-        public KitchenAndBarView(ChapeauLayout layout) // layout.employee.employeerole == chef, show kitchen, if employee.employeerole == barman, show  bar view
+        public KitchenAndBarView(ChapeauLayout layout)
         {
             InitializeComponent();
             this.layout = layout;
@@ -33,7 +35,7 @@ namespace ChapeauUI
             global = ApplicationState.GetInstance();
             this.global = global;
 
-            //Mocking, remove later.
+            // Mocking, remove later.
             global.EmployeeAccount = new Employee()
             {
                 FirstName = "Pierre",
@@ -41,7 +43,7 @@ namespace ChapeauUI
                 ID = 332 // should be employee number
             };
 
-            timerClock.Interval = 1000; //means one second
+            timerClock.Interval = 1000; // 1 second
             timerClock.Tick += TimerClock_Tick;
             timerClock.Start();
             lblEmployeeName.Text = global.EmployeeAccount.FullName;
@@ -53,31 +55,88 @@ namespace ChapeauUI
             timer.Start();
 
             FetchRunningOrders();
-            RenderOrders();
-
-
-            FetchRunningOrders();
-            RenderOrders();
+            RenderOrders(currentViewMode);
         }
 
         public void SetViewMode(ViewMode viewMode) // Setter method
         {
             currentViewMode = viewMode;
             lblKitchenView.Text = viewMode == ViewMode.Kitchen ? "Kitchen View" : "Bar View";
-            FetchRunningOrders();
-            RenderOrders();
+            FetchOrders();
+            RenderOrders(currentViewMode);
         }
 
-        public void RenderOrders()
+
+        private void RenderOrders(ViewMode currentViewMode)
         {
             flowLayoutOrders.Controls.Clear();
 
+            if (orders.Count == 0)
+            {
+                string viewModeString = currentViewMode == ViewMode.Kitchen ? "Kitchen" : "Bar";
+                DisplayNoOrdersMessage(viewModeString);
+                return;
+            }
+
             foreach (Order order in orders)
             {
-                KitchenOrderControl kitchenOrder = new KitchenOrderControl(order, currentViewMode);
-                flowLayoutOrders.Controls.Add(kitchenOrder);
+                if (ShouldDisplayOrder(order, currentViewMode))
+                {
+                    KitchenAndBarOrderControl kitchenOrder = new KitchenAndBarOrderControl(order, currentViewMode, isCompletedOrderView);
+                    kitchenOrder.OrderReady += RemoveOrderControl; // Attach the event handler
+                    flowLayoutOrders.Controls.Add(kitchenOrder);
+                }
             }
         }
+
+        private void DisplayNoOrdersMessage(string viewModeString)
+        {
+            Label lblNoOrders = new Label();
+            lblNoOrders.Font = new Font(FontFamily.GenericSansSerif, 14, FontStyle.Bold);
+            lblNoOrders.TextAlign = ContentAlignment.MiddleCenter;
+            lblNoOrders.AutoSize = true;
+            flowLayoutOrders.Controls.Add(lblNoOrders);
+
+            if (!isCompletedOrderView)
+            {
+                lblNoOrders.Text = $"There are no running orders in the {viewModeString} yet";
+            }
+            else
+            {
+                lblNoOrders.Text = $"There are no completed orders in the {viewModeString} yet";
+            }
+        }
+
+
+
+        private void RemoveOrderControl(Order order)
+        {
+            // Remove the corresponding order control from flowLayoutOrders
+            var orderControl = flowLayoutOrders.Controls.OfType<KitchenAndBarOrderControl>()
+                .FirstOrDefault(control => control.order == order);
+
+            if (orderControl != null)
+            {
+                flowLayoutOrders.Controls.Remove(orderControl);
+                orderControl.Dispose();
+            }
+        }
+
+
+        private bool ShouldDisplayOrder(Order order, ViewMode currentViewMode)
+        {
+            if (currentViewMode == ViewMode.Kitchen)
+            {
+                return order.OrderItems.Any(oi => oi.MenuItem.Type == MenuItemType.Food);
+            }
+            else if (currentViewMode == ViewMode.Bar)
+            {
+                return order.OrderItems.Any(oi => oi.MenuItem.Type != MenuItemType.Food);
+            }
+
+            return false;
+        }
+
 
         private void TimerClock_Tick(object sender, EventArgs e)
         {
@@ -95,22 +154,37 @@ namespace ChapeauUI
             orders = OrderService.GetCompletedOrders();
         }
 
+        public void FetchOrders()
+        {
+            if (currentViewMode == ViewMode.Kitchen || currentViewMode == ViewMode.Bar)
+            {
+                if (shouldFetchRunningOrders)
+                    FetchRunningOrders();
+                else
+                    FetchCompletedOrders();
+            }
+        }
+
         private void btnRunningOrders_Click(object sender, EventArgs e)
         {
-            FetchRunningOrders();
-            RenderOrders();
+            shouldFetchRunningOrders = true;
+            isCompletedOrderView = false;
+            FetchOrders();
+            RenderOrders(currentViewMode);
         }
 
         private void btnCompletedOrders_Click(object sender, EventArgs e)
         {
-            FetchCompletedOrders();
-            RenderOrders();
+            shouldFetchRunningOrders = false;
+            isCompletedOrderView = true;
+            FetchOrders();
+            RenderOrders(currentViewMode);
+            
         }
 
         private void Timer_Tick(object sender, EventArgs e)
         {
-            FetchRunningOrders(); // problem here, must fetch completed orders when btn completed clicked, couldn't find a way yet.
-            RenderOrders();
+            FetchOrders();
         }
     }
 }

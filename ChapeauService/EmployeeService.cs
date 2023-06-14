@@ -1,35 +1,27 @@
 ﻿using ChapeauDAL;
 using ChapeauModel;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using BCryptTools = BCrypt.Net.BCrypt;
 
 namespace ChapeauService
 {
-    public class EmployeeService
+    public static class EmployeeService
     {
-        private EmployeeDao employeeDao = new EmployeeDao();
+        private static EmployeeDao employeeDao = new EmployeeDao();
 
-        public Employee GetEmployeeByUsername(string username)
+        public static Employee GetEmployeeByFullname(string fullname)
         {
-            Employee employee = employeeDao.GetEmployeeByName(username);
-            return employee;
+            return employeeDao.GetEmployeeByFullname(fullname);
         }
 
-        public Employee GetEmployeeByID (int employeeID)
+        public static Employee GetEmployeeByID (int employeeID)
         {
-            Employee employee = employeeDao.GetEmployeeByID(employeeID);
-            return employee;
+            return employeeDao.GetEmployeeByID(employeeID);
         }
 
-        public bool CheckPassword(Employee employee, string password)
+       
+        public static bool CheckPassword(Employee employee, string password)
         {
             return BCryptTools.Verify(password, employee.PasswordHash);
         }
-
-        
     }
 }

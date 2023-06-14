@@ -12,22 +12,19 @@ namespace ChapeauDAL
 {
     public class EmployeeDao : BaseDao
     {
-        public Employee GetEmployeeByName(string name)
+        public Employee GetEmployeeByFullname(string fullname)
         {
-            string query = @"SELECT EmployeeNumber, FirstName , LastName, Position, PasswordHash, IsAdmin FROM EMPLOYEES WHERE FirstName + ' ' + LastName = @name";
+            string query = @"SELECT EmployeeNumber, FirstName , LastName, Position, PasswordHash, IsAdmin FROM EMPLOYEES WHERE FirstName + ' ' + LastName = @Fullname";
 
             return ReadTables(ExecuteSelectQuery(query, new SqlParameter[]
             {
-                new SqlParameter("@name", name)
+                new SqlParameter("@Fullname", fullname)
             }));
         }
 
         private Employee ReadTables(DataTable dataTable)
         {
-            if (dataTable.Rows.Count == 0)
-            {
-                return null; 
-            }
+            if (dataTable.Rows.Count == 0) return null;
 
             DataRow dr = dataTable.Rows[0];
 
@@ -52,23 +49,8 @@ namespace ChapeauDAL
             SqlParameter parameter = new SqlParameter("@employeeId", employeeId);
             DataTable dataTable = ExecuteSelectQuery(query, parameter);
 
-            if (dataTable.Rows.Count > 0)
-            {
-                DataRow row = dataTable.Rows[0];
-                Employee employee = new Employee
-                {
-                    ID = Convert.ToInt32(row["EmployeeNumber"]),
-                    FirstName = row["FirstName"].ToString(),
-                    LastName = row["LastName"].ToString(),
-                    PasswordHash = (string)row["PasswordHash"],
-                    Position = (EmployeePosition)Enum.Parse(typeof(EmployeePosition), (string)row["Position"]),
-                    IsAdmin = (bool)row["IsAdmin"]
-                };
+            return ReadTables(dataTable);
 
-                return employee;
-            }
-
-            return null; // Employee not found
         }
     }
 }
