@@ -1,6 +1,6 @@
 ﻿namespace ChapeauUI
 {
-    partial class TableUserControl
+    partial class TableButtonControl
     {
         /// <summary> 
         /// Required designer variable.
@@ -29,43 +29,57 @@
         private void InitializeComponent()
         {
             Table_Number = new Label();
-            RunLbl = new Label();
+            PreparingLbl = new Label();
+            RunnnigLbl = new Label();
             SuspendLayout();
             // 
             // Table_Number
             // 
             Table_Number.AutoSize = true;
             Table_Number.Font = new Font("Segoe UI", 21.75F, FontStyle.Regular, GraphicsUnit.Point);
-            Table_Number.Location = new Point(39, 9);
+            Table_Number.Location = new Point(45, 12);
             Table_Number.Margin = new Padding(2, 0, 2, 0);
             Table_Number.Name = "Table_Number";
-            Table_Number.Size = new Size(33, 40);
+            Table_Number.Size = new Size(42, 50);
             Table_Number.TabIndex = 0;
             Table_Number.Text = "1";
-            Table_Number.Click += TableUserControl_Click;
+            Table_Number.Click += TableButtonControl_Click;
             // 
-            // RunLbl
+            // PreparingLbl
             // 
-            RunLbl.AutoSize = true;
-            RunLbl.Location = new Point(2, 50);
-            RunLbl.Margin = new Padding(2, 0, 2, 0);
-            RunLbl.Name = "RunLbl";
-            RunLbl.Size = new Size(76, 15);
-            RunLbl.TabIndex = 1;
-            RunLbl.Text = "Run N orders";
-            RunLbl.Click += TableUserControl_Click;
+            PreparingLbl.AutoSize = true;
+            PreparingLbl.Location = new Point(2, 67);
+            PreparingLbl.Margin = new Padding(2, 0, 2, 0);
+            PreparingLbl.Name = "PreparingLbl";
+            PreparingLbl.Size = new Size(79, 20);
+            PreparingLbl.TabIndex = 1;
+            PreparingLbl.Text = "[Prepared]";
+            PreparingLbl.Visible = false;
+            PreparingLbl.Click += TableButtonControl_Click;
             // 
-            // TableUserControl
+            // RunnnigLbl
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            RunnnigLbl.AutoSize = true;
+            RunnnigLbl.Location = new Point(2, 87);
+            RunnnigLbl.Name = "RunnnigLbl";
+            RunnnigLbl.Size = new Size(73, 20);
+            RunnnigLbl.TabIndex = 2;
+            RunnnigLbl.Text = "[Running]";
+            RunnnigLbl.Visible = false;
+            // 
+            // TableButtonControl
+            // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BorderStyle = BorderStyle.Fixed3D;
-            Controls.Add(RunLbl);
+            Controls.Add(RunnnigLbl);
+            Controls.Add(PreparingLbl);
             Controls.Add(Table_Number);
-            Margin = new Padding(25);
-            Name = "TableUserControl";
-            Size = new Size(109, 86);
-            Click += TableUserControl_Click;
+            Margin = new Padding(29, 33, 29, 33);
+            Name = "TableButtonControl";
+            Size = new Size(125, 115);
+            Load += TableButtonControl_Load;
+            Click += TableButtonControl_Click;
             ResumeLayout(false);
             PerformLayout();
         }
@@ -73,6 +87,7 @@
         #endregion
 
         private Label Table_Number;
-        private Label RunLbl;
+        private Label PreparingLbl;
+        private Label RunnnigLbl;
     }
 }

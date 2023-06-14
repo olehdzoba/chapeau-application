@@ -12,7 +12,7 @@ namespace ChapeauDAL
 {
     public class EmployeeDao : BaseDao
     {
-        public Employee GetEmployeeByFullName(string fullname)
+        public Employee GetEmployeeByFullname(string fullname)
         {
             string query = @"SELECT EmployeeNumber, FirstName , LastName, Position, PasswordHash, IsAdmin FROM EMPLOYEES WHERE FirstName + ' ' + LastName = @Fullname";
 
