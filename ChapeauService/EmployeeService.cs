@@ -16,7 +16,6 @@ namespace ChapeauService
         public static Employee GetEmployeeByID (int employeeID)
         {
             return employeeDao.GetEmployeeByID(employeeID);
-          
         }
 
        
@@ -24,7 +23,5 @@ namespace ChapeauService
         {
             return BCryptTools.Verify(password, employee.PasswordHash);
         }
-
-        
     }
 }
