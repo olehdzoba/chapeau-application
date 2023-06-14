@@ -110,6 +110,7 @@
             MinimizeBox = false;
             Name = "ChapeauLayout";
             Text = "Chapeau Ordering System";
+            Load += ChapeauLayout_Load;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
             ResumeLayout(false);

@@ -17,7 +17,7 @@ namespace ChapeauDAL
         {
             List<OrderItem> orderItems = new List<OrderItem>();
 
-            string query = "SELECT * FROM ORDER_ITEMS WHERE OrderId = @OrderId";
+            string query = "SELECT OrderItemId, Status, Count, Comment, OrderId, ItemId FROM ORDER_ITEMS WHERE OrderId = @OrderId";
             DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter("@OrderId", order.Id));
 
             foreach (DataRow row in dataTable.Rows)
@@ -93,5 +93,28 @@ namespace ChapeauDAL
             });
         }
 
+
+        public List<OrderItem> ReadTables(DataTable dataTable)
+        {
+            List<OrderItem> orderItems = new List<OrderItem>();
+
+            foreach (DataRow row in dataTable.Rows)
+            {
+                OrderItem orderItem = new OrderItem()
+                {
+                    OrderItemId = (int)row["OrderItemId"],
+                    OrderId = (int)row["OrderId"],
+                    //ItemId = (int)row["ItemId"],
+                    Status = (OrderItemStatus)Enum.Parse(typeof(OrderItemStatus), (string)row["Status"]),
+                    Count = (int)row["Count"],
+                    Comment = (string)row["Comment"],
+                    MenuItem = menuItemDao.GetMenuItemById((int)row["ItemId"]),
+                };
+
+                orderItems.Add(orderItem);
+            }
+
+            return orderItems;
+        }
     }
 }

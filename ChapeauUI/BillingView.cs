@@ -7,6 +7,7 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Runtime.Intrinsics.X86;
 using System.Text;
 using System.Threading.Tasks;
@@ -51,7 +52,9 @@ namespace ChapeauUI
         {
             ApplicationState global = ApplicationState.GetInstance();
 
+            if (global.CurrentTable == null) return;
             var tableOrders = OrderService.GetOpenOrdersForTable(global.CurrentTable);
+            
             currentBill = new Bill();
 
             foreach (Order order in tableOrders)
@@ -72,17 +75,6 @@ namespace ChapeauUI
             label3.Text = totalPrice.ToString("c2");
             label6.Text = (totalFoodNonAlcoholPrice * 0.09m).ToString("c2");
             label7.Text = (totalAlcoholPrice * 0.09m).ToString("c2");
-        }
-
-        private void RedirectBack()
-        {
-            layout.ShowView(layout.GetRestaurauntView());
-            // Redirect to restaurant view
-        }
-
-        private void btnBack2_Click(object sender, EventArgs e)
-        {
-            RedirectBack();
         }
 
         private void DisplayOrderItems()
