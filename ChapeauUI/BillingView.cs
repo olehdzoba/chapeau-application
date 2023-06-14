@@ -11,6 +11,7 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Runtime.Intrinsics.X86;
 using System.Text;
 using System.Threading.Tasks;
@@ -46,6 +47,7 @@ namespace ChapeauUI
         {
             ApplicationState global = ApplicationState.GetInstance();
             var tableOrders = OrderService.GetOpenOrdersForTable(CurrentTable);
+            
             currentBill = new Bill();
 
             foreach (Order order in tableOrders)

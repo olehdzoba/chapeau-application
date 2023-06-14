@@ -19,11 +19,11 @@ namespace ChapeauDAL
 
         public void ChangeTableStatus(Table table, TableStatus status)
         {
-            string query = @"UPDATE TABLES SET Status = @newStatus WHERE TableNumber = @SelectedTableNumber";
+            string query = @"UPDATE TABLES SET Status = @newStatus WHERE TableId = @SelectedTableId";
             ExecuteEditQuery(query, new SqlParameter[]
             {
                 new SqlParameter("newStatus", status.ToString()),
-                new SqlParameter("SelectedTableNumber", table.TableNumber)
+                new SqlParameter("SelectedTableId", table.TableId)
             });
         }
 

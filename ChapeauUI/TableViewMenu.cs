@@ -19,86 +19,118 @@ namespace ChapeauUI
 {
     public partial class TableViewMenu : UserControl
     {
-        private ChapeauLayout layout;
-        public TableService tableService = new TableService();
-        private Table selectedTable;
-        private ApplicationState global;
+        private ChapeauLayout chapeauLayout;
+        private ApplicationState applicationState = ApplicationState.GetInstance();
 
-        public TableViewMenu(ChapeauLayout layout)
+        private List<Order> tableOrders;
+        private TimeSpan waitingTime;
+        private bool isRefreshing;
+
+        public TableViewMenu(ChapeauLayout chapeauLayout)
         {
             InitializeComponent();
-            this.layout = layout;
-            ApplicationState global = ApplicationState.GetInstance();
-            this.global = global;
-
+            this.chapeauLayout = chapeauLayout;
         }
 
         private void TableViewMenu_Load(object sender, EventArgs e)
         {
-            timer1.Start();
-            timer1.Interval = 1000;
-            timer1.Tick += Refreshing;
-            RenderOrderItemsList();
+            StartRefreshing();
         }
 
-        public void Refreshing(object sender, EventArgs e)
+        private void TableViewMenu_VisibleChanged(object sender, EventArgs e)
         {
-            Refresh();
-        }
-
-        public void RenderOrderItemsList()
-        {
-
-            if(global.CurrentTable == null)
+            if (!Visible || applicationState.CurrentTable == null)
             {
+                StopRefreshing();
                 return;
-                MessageBox.Show("Table isn't selected");
-                
             }
-            TableNumberLbl.Text = $"Table №{global.CurrentTable.TableNumber.ToString()}";
-            EmployeeNameLbl.Text = global.EmployeeAccount.FullName;
-            listView1.Items.Clear();
+            
+            if (!isRefreshing) StartRefreshing();
 
-            List<Order> tableOrders = new List<Order>();
-            tableOrders = OrderService.GetOpenOrdersForTable(global.CurrentTable);
+            SetTableNumber();
+            SetEmployeeFullname();
 
-            CheckOrders(tableOrders);
+            RenderOrderItems();
+        }
+
+        public void SetTableNumber()
+        {
+            if (applicationState.CurrentTable == null) return;
+
+            TableNumberLbl.Visible = true;
+            TableNumberLbl.Text = $"Table №{applicationState.CurrentTable.TableNumber}";
+        }
+
+        private void SetEmployeeFullname()
+        {
+            if (applicationState.EmployeeAccount == null) return;
+
+            EmployeeNameLbl.Visible = true;
+            EmployeeNameLbl.Text = applicationState.EmployeeAccount.FullName;
+        }
+
+        private void RenderOrderItems()
+        {
+            tableOrders = OrderService.GetOpenOrdersForTable(applicationState.CurrentTable);
+            CheckIfOrdersReady(tableOrders);
+
+            OrderItemsView.Items.Clear();
 
             foreach (Order order in tableOrders)
             {
-                TimeSpan waitingTime = DateTime.Now - order.PlacementTime;
+                waitingTime = DateTime.Now - order.PlacementTime;
 
-                foreach (OrderItem Item in order.OrderItems)
+                foreach (OrderItem orderItem in order.OrderItems)
                 {
-                    
+                    if (orderItem.Status == OrderItemStatus.Served)
+                        waitingTime = TimeSpan.Zero;
+
                     ListViewItem li = new ListViewItem(new string[]
                     {
-                        Item.MenuItem.Name,
-                        Item.Status.ToString(),
-                        Item.Count.ToString(),
-                        waitingTime.ToString("mm\\:ss")
+                         orderItem.MenuItem.Name,
+                         orderItem.Status.ToString(),
+                         orderItem.Count.ToString(),
+                         waitingTime.ToString("hh\\:mm\\:ss")
                     });
 
                     li.Tag = order;
-                    listView1.Items.Add(li);
+                    OrderItemsView.Items.Add(li);
                 }
             }
-
         }
 
-        private void CheckOrders(List<Order> tableOrders)
+        private void StartRefreshing()
         {
+            if (isRefreshing) return;
+            timer.Start();
+            timer.Interval = 3000;
+            timer.Tick += (s, e) => RefreshOrderItems();
+        }
+
+        private void StopRefreshing()
+        {
+            if (!isRefreshing) return;
+            timer.Stop();
+            timer.Dispose();
+        }
+
+        private void RefreshOrderItems()
+        {
+            // TODO: implement
+        }
+
+        private void CheckIfOrdersReady(List<Order> tableOrders)
+        {
+            Markbtn.Enabled = false;
+
             foreach (Order order in tableOrders)
             {
-                foreach (OrderItem Item in order.OrderItems)
+                foreach (OrderItem orderItem in order.OrderItems)
                 {
-                    if (Item.Status != OrderItemStatus.Ready || tableOrders.Count == 0)
-                    {
-                        Markbtn.Enabled = false;
-                    }
-                    else
+                    if (orderItem.Status == OrderItemStatus.Ready)
                     {
                         Markbtn.Enabled = true;
+                        return;
                     }
                 }
             }
@@ -106,20 +138,15 @@ namespace ChapeauUI
 
         private void Markbtn_Click(object sender, EventArgs e)
         {
-            List<Order> tableOrders = new List<Order>();
-            tableOrders = OrderService.GetOpenOrdersForTable(global.CurrentTable);
+            if (applicationState.CurrentTable == null) return;
 
-            foreach (Order order in tableOrders)
-            {
-                foreach (OrderItem Item in order.OrderItems)
-                {
-                    if (Item.Status == OrderItemStatus.Ready)
-                    {
-                        OrderService.MarkAsServed(Item);
-                    }
-                }
-            }
-            RenderOrderItemsList();
+            OrderService.ServedButtonCheck(applicationState.CurrentTable);
+            RenderOrderItems();
+        }
+
+        private void Backbtn_Click(object sender, EventArgs e)
+        {
+            chapeauLayout.ShowRestaurantView();
         }
     }
 }

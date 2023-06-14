@@ -25,9 +25,10 @@ namespace ChapeauUI
         {
             this.layout = layout;
             InitializeComponent();
-        }
 
-        
+            // TODO: implement onvisibility change
+            //orderView.LoadMenu(MenuCardType.Lunch, MenuCategoryType.Starters);
+        }
 
         public void LoadMenu(MenuCardType menuCard, MenuCategoryType menuCategory)
         {
@@ -186,7 +187,7 @@ namespace ChapeauUI
             }
             else
             {
-                layout.ShowView(layout.GetRestaurauntView());
+                layout.ShowRestaurantView();
             }
         }
 
