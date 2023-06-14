@@ -39,6 +39,7 @@
             Occupybtn = new Button();
             Checkoutbtn = new Button();
             Statusbtn = new Button();
+            TakeOrderBtn = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             SuspendLayout();
@@ -154,10 +155,22 @@
             Statusbtn.UseVisualStyleBackColor = true;
             Statusbtn.Click += Statusbtn_Click;
             // 
+            // TakeOrderBtn
+            // 
+            TakeOrderBtn.Location = new Point(255, 589);
+            TakeOrderBtn.Margin = new Padding(3, 4, 3, 4);
+            TakeOrderBtn.Name = "TakeOrderBtn";
+            TakeOrderBtn.Size = new Size(95, 60);
+            TakeOrderBtn.TabIndex = 23;
+            TakeOrderBtn.Text = "Take order";
+            TakeOrderBtn.UseVisualStyleBackColor = true;
+            TakeOrderBtn.Click += TakeOrderBtn_Click;
+            // 
             // RestaurauntView
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(TakeOrderBtn);
             Controls.Add(Statusbtn);
             Controls.Add(Checkoutbtn);
             Controls.Add(Occupybtn);
@@ -172,7 +185,7 @@
             Margin = new Padding(3, 4, 3, 4);
             Name = "RestaurauntView";
             Size = new Size(1112, 849);
-            Load += RestaurauntView_Load;
+            VisibleChanged += RestaurauntView_VisibleChanged;
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             ResumeLayout(false);
@@ -191,5 +204,6 @@
         private Button Occupybtn;
         private Button Checkoutbtn;
         private Button Statusbtn;
+        private Button TakeOrderBtn;
     }
 }

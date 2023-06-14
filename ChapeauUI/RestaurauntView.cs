@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics.Eventing.Reader;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -14,135 +15,149 @@ namespace ChapeauUI
 {
     public partial class RestaurauntView : UserControl
     {
-        private ApplicationState global;
-        private ChapeauLayout layout;
-        public TableService tableService = new TableService();
+        private ApplicationState applicationState = ApplicationState.GetInstance();
+        private ChapeauLayout chapeaLayout;
+
         private Table selectedTable;
-        public List<TableUserControl> Tables = new List<TableUserControl>();
-        private TableViewMenu menu;
-        public RestaurauntView(ChapeauLayout layout)
+        private List<TableButtonControl> tableButtonControls = new List<TableButtonControl>();
+
+        public RestaurauntView(ChapeauLayout chapeaLayout)
         {
-            this.layout = layout;
-            ApplicationState global = ApplicationState.GetInstance();
-            this.global = global;
             InitializeComponent();
-        }
-
-        private void LogoutBtn_Click(object sender, EventArgs e)
-        {
-            layout.ShowView(layout.GetLoginView());
-        }
-
-        private void RestaurauntView_Load(object sender, EventArgs e)
-        {
-            NameLbl.Text = global.EmployeeAccount.FullName;
-            RenderTables();
-        }
-
-        private void RenderTables()
-        {
-            flowLayoutTables.Controls.Clear();
-            List<Table> tables = tableService.GetTables();
-            foreach (Table table in tables)
-            {
-
-                TableUserControl tv = new TableUserControl(table, this);
-                flowLayoutTables.Controls.Add(tv);
-                Tables.Add(tv);
-                CheckRunning(tv);
-            }
-        }
-
-        private void CheckRunning(TableUserControl tv)
-        {
-            List<Order> allOrders = OrderService.GetOpenOrdersForTable(tv.table);
-            int runCount = 0;
-
-            foreach (Order order in allOrders)
-            {
-                foreach (OrderItem item in order.OrderItems)
-                {
-                    if (item.Status == OrderItemStatus.Ready)
-                    {
-                        runCount++;
-
-                    }
-
-                }
-            }
-            tv.HighLightTable(runCount);
+            this.chapeaLayout = chapeaLayout;
         }
 
         public void SetSelectedTable(Table table)
         {
             selectedTable = table;
-            global.CurrentTable = selectedTable;
-
+            applicationState.CurrentTable = selectedTable;
         }
 
         public void DeselectAllTables()
         {
-            foreach (TableUserControl table in Tables)
+            foreach (TableButtonControl tableButtonControl in tableButtonControls)
             {
-                table.SetDefaultColor();
+                tableButtonControl.RemoveSelection();
             }
-
         }
 
-        public void StatusCheck()
+        public void UpdateMenuButtons()
         {
             if (selectedTable.Status == TableStatus.Free)
             {
                 Freebtn.Enabled = false;
                 Occupybtn.Enabled = true;
-                Freebtn.Refresh();
+                Checkoutbtn.Enabled = false;
+                Statusbtn.Enabled = false;
+                TakeOrderBtn.Enabled = false;
             }
-            else if (selectedTable.Status == TableStatus.Occupied)
+            if (selectedTable.Status == TableStatus.Occupied)
             {
                 Occupybtn.Enabled = false;
                 Freebtn.Enabled = true;
-                Occupybtn.Refresh();
+                Checkoutbtn.Enabled = true;
+                Statusbtn.Enabled = true;
+                TakeOrderBtn.Enabled = true;
             }
-            else
+        }
+       
+        private void DisableAllButtons()
+        {
+            if (selectedTable == null)
             {
-                return;
+                Occupybtn.Enabled = false;
+                Freebtn.Enabled = false;
+                Statusbtn.Enabled = false;
+                Checkoutbtn.Enabled = false;
+                TakeOrderBtn.Enabled = false;
             }
+        }
+
+        private void RestaurauntView_VisibleChanged(object sender, EventArgs e)
+        {
+            if (!Visible) return;
+            SetEmployeeFullname();
+            DisableAllButtons();
+            RenderTables();
+        }
+
+        private void SetEmployeeFullname()
+        {
+            NameLbl.Text = applicationState.EmployeeAccount.FullName;
+        }
+
+        private void RenderTables()
+        {
+            flowLayoutTables.Controls.Clear();
+            List<Table> tables = TableService.GetTables();
+
+            foreach (Table table in tables)
+            {
+                TableButtonControl tableButtonControl = new TableButtonControl(this, table);
+                flowLayoutTables.Controls.Add(tableButtonControl);
+                tableButtonControls.Add(tableButtonControl);
+                CheckReadyOrders(tableButtonControl);
+            }
+        }
+
+        private void CheckReadyOrders(TableButtonControl tableButtonControl)
+        {
+            if (applicationState.CurrentTable == null) return;
+
+            List<Order> openOrders = OrderService.GetOpenOrdersForTable(tableButtonControl.Table);
+
+            int readyOrders = 0;
+            int preparingOrders = 0;
+
+            foreach (Order order in openOrders)
+            {
+                foreach (OrderItem item in order.OrderItems)
+                {
+                    if (item.Status == OrderItemStatus.Ready)
+                    {
+                        readyOrders++;
+                    }
+                    if (item.Status == OrderItemStatus.Preparing)
+                    {
+                        preparingOrders++;
+                    }
+                }
+            }
+
+            tableButtonControl.DisplayOrderStatus(readyOrders, preparingOrders);
         }
 
         private void Freebtn_Click(object sender, EventArgs e)
         {
-            if (selectedTable == null)
-            {
-                return;
-            }
-
-            tableService.ChangeTableStatus(selectedTable, TableStatus.Free);
+            TableService.ChangeTableStatus(selectedTable, TableStatus.Free);
             RenderTables();
         }
 
         private void Occupybtn_Click(object sender, EventArgs e)
         {
-            if (selectedTable == null)
-            {
-                return;
-            }
 
-            tableService.ChangeTableStatus(selectedTable, TableStatus.Occupied);
+            TableService.ChangeTableStatus(selectedTable, TableStatus.Occupied);
             RenderTables();
         }
 
         private void Statusbtn_Click(object sender, EventArgs e)
         {
-            if (selectedTable == null)
-            {
-                return;
-            }
-            layout.ShowView(layout.GetTableStaus());
+            chapeaLayout.ShowTableStatusView();
         }
 
         private void Checkoutbtn_Click(object sender, EventArgs e)
         {
-            layout.ShowView(layout.GetBillingView());
+            chapeaLayout.ShowBillingView();
+        }
+
+        private void TakeOrderBtn_Click(object sender, EventArgs e)
+        {
+            chapeaLayout.ShowOrderView();
+        }
+
+        private void LogoutBtn_Click(object sender, EventArgs e)
+        {
+            chapeaLayout.Logout();
         }
     }
 }

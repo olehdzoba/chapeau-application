@@ -16,39 +16,45 @@ namespace ChapeauUI
 {
     public partial class LoginView : UserControl
     {
-        private ChapeauLayout layout;
-
-        private EmployeeService employeeService = new EmployeeService();
-        private ApplicationState global;
+        private ApplicationState applicationState = ApplicationState.GetInstance();
+        private ChapeauLayout chapeauLayout;
         public LoginView(ChapeauLayout layout)
         {
-            ApplicationState global = ApplicationState.GetInstance();
-            this.global = global;
-            this.layout = layout;
             InitializeComponent();
+            this.chapeauLayout = layout;
         }
 
         private void EnterBtn_Click(object sender, EventArgs e)
         {
+            Employee employee = EmployeeService.GetEmployeeByFullname(UsernameBox.Text);
 
-            Employee employee = employeeService.GetEmployeeByUsername(UsernameBox.Text);
-            
-
-            if (employee == null || employeeService.CheckPassword(employee, PinBox.Text) == false)
+            if (employee == null)
             {
-                MessageBox.Show("Invalid credentials");
+                MessageBox.Show("User was not found!");
                 return;
             }
 
-            if (employee.Position == EmployeePosition.Waiter)
+            bool isPasswordCorrect = EmployeeService.CheckPassword(employee, PinBox.Text);
+
+            if (!isPasswordCorrect)
             {
-                global.EmployeeAccount = employee;
-                layout.ShowView(layout.GetRestaurauntView());
+                MessageBox.Show("Password was not correct!");
+                return;
             }
-            if (employee.Position == EmployeePosition.Chef)
+
+            applicationState.EmployeeAccount = employee;
+
+            switch (employee.Position)
             {
-                global.EmployeeAccount = employee;
-                layout.ShowView(layout.GetKitchenAndBarView());
+                case EmployeePosition.Waiter:
+                    chapeauLayout.ShowRestaurantView();
+                    break;
+                case EmployeePosition.Chef:
+                    chapeauLayout.ShowKitchenView();
+                    break;
+                case EmployeePosition.Barman:
+                    chapeauLayout.ShowBarView();
+                    break;
             }
         }
 
@@ -60,6 +66,13 @@ namespace ChapeauUI
         private void ContactLbl_Click(object sender, EventArgs e)
         {
             ContactLbl.Hide();
+        }
+
+        private void LoginView_VisibleChanged(object sender, EventArgs e)
+        {
+            if (!Visible) return;
+            UsernameBox.Clear();
+            PinBox.Clear();
         }
     }
 }
