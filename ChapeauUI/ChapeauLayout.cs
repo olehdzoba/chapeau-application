@@ -106,8 +106,9 @@ namespace ChapeauUI
             view.Show();
             view.BringToFront();
 
-            // to render ui smoothly we need to refresh the form
-            // before fetching any data from the database 
+            ActiveView = view;
+
+            // to render UI smoothly, refresh the form before fetching any data from the database 
             Refresh();
         }
 
@@ -139,7 +140,6 @@ namespace ChapeauUI
         {
             ShowBillingView();
         }
-
-
+        
     }
 }

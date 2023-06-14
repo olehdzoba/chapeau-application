@@ -61,40 +61,12 @@ namespace ChapeauDAL
 
             DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter[]
             {
-                
                 new SqlParameter("@TableId", table.TableId)
-
             }) ;
 
             List<Order> orders = ReadTables1(dataTable);
 
             return orders;
-        }
-
-        public Order GetOneOrder(int orderId)
-        {
-            string query = @"SELECT OrderId, OrderNumber, PlacementTime, EmployeeNumber, TableId, BillId 
-                                FROM ORDERS
-                                WHERE OrderId = @OrderId";
-
-            DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter("@OrderId", orderId));
-            if (dataTable.Rows.Count == 0) return null;
-
-            DataRow row = dataTable.Rows[0];
-
-            Order order = new Order()
-            {
-                Id = (int)row["OrderId"],
-                Number = (int)row["OrderNumber"],
-                PlacementTime = (DateTime)row["PlacementTime"],
-                EmployeeNumber = (int)row["EmployeeNumber"],
-                TableId = (int)row["TableId"],
-                BillId = DBNull.Value.Equals(row["BillId"]) ? null : (int)row["BillId"]
-            };
-
-            order.OrderItems = orderItemDao.GetOrderItems(order);
-
-            return order;
         }
 
         public int GetLastOrderNumber()

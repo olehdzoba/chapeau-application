@@ -56,7 +56,6 @@
             lblItemAmount.Size = new Size(25, 32);
             lblItemAmount.TabIndex = 1;
             lblItemAmount.Text = "x";
-            lblItemAmount.Click += lblItemAmount_Click;
             // 
             // lblMenuItemComment
             // 
