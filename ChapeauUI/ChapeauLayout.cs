@@ -6,56 +6,79 @@ namespace ChapeauUI
 {
     public partial class ChapeauLayout : Form
     {
+        private ApplicationState applicationState = ApplicationState.GetInstance();
         private OrderView orderView;
         private LoginView loginView;
         private RestaurauntView restaurantView;
         private KitchenAndBarView kitchenAndBarView;
         private BillingView billingView;
-
         private TableViewMenu tableViewMenu;
+
+        public UserControl ActiveView { get; private set; }
+
         public ChapeauLayout()
         {
-            orderView = new OrderView(this);
+            InitializeComponent();
+
             loginView = new LoginView(this);
             restaurantView = new RestaurauntView(this);
-            kitchenAndBarView = new KitchenAndBarView(this);
             tableViewMenu = new TableViewMenu(this);
+            orderView = new OrderView(this);
+            kitchenAndBarView = new KitchenAndBarView(this);
             billingView = new BillingView(this);
 
-            InitializeComponent();
-            InitializeViews();
+            ActiveView = loginView;
         }
 
-        public OrderView GetOrderView()
+        public void ShowLoginView()
         {
-            return orderView;
+            ShowView(loginView);
         }
 
-        public LoginView GetLoginView()
+        public void ShowRestaurantView()
         {
-            return loginView;
+            ShowView(restaurantView);
         }
 
-        public KitchenAndBarView GetKitchenAndBarView()
+        public void ShowTableStatusView()
         {
-            return kitchenAndBarView;
+            ShowView(tableViewMenu);
         }
 
-        public RestaurauntView GetRestaurauntView()
+        public void ShowOrderView()
         {
-            return restaurantView;
-        }
-        public BillingView GetBillingView()
-        {
-            return billingView;
+            ShowView(orderView);
         }
 
-        public TableViewMenu GetTableStaus()
+        public void ShowKitchenView()
         {
-            return tableViewMenu;
+            kitchenAndBarView.SetViewMode(ViewMode.Kitchen);
+            ShowView(kitchenAndBarView);
         }
 
-        private void InitializeViews()
+        public void ShowBarView()
+        {
+            kitchenAndBarView.SetViewMode(ViewMode.Bar);
+            ShowView(kitchenAndBarView);
+        }
+
+        public void ShowBillingView()
+        {
+            ShowView(billingView);
+        }
+
+        public void Logout()
+        {
+            ShowView(loginView);
+            applicationState.CurrentTable = null;
+            applicationState.EmployeeAccount = null;
+        }
+        private void ChapeauLayout_Load(object sender, EventArgs e)
+        {
+            AddViewControls();
+        }
+
+        private void AddViewControls()
         {
             List<UserControl> views = new List<UserControl>()
             {
@@ -75,8 +98,11 @@ namespace ChapeauUI
             }
         }
 
-        public void ShowView(UserControl view)
+        private void ShowView(UserControl view)
         {
+            ActiveView.Hide();
+            ActiveView = view;
+
             view.Show();
             view.BringToFront();
 
@@ -87,49 +113,33 @@ namespace ChapeauUI
 
         private void takingOrdersToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            ApplicationState global = ApplicationState.GetInstance();
-            // TODO: mocking; remove later;
-            global.CurrentTable = new Table()
-            {
-                TableId = 1,
-                TableNumber = 1,
-                Status = TableStatus.Occupied,
-            };
-
-            global.EmployeeAccount = new Employee()
-            {
-                ID = 233 // should be employee number
-            };
-
-            ShowView(orderView);
-            orderView.LoadMenu(MenuCardType.Lunch, MenuCategoryType.Starters);
+            ShowOrderView();
         }
 
         private void logInToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            ShowView(loginView);
+            ShowLoginView();
         }
 
         private void seatingGuestsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            ShowView(restaurantView);
+            ShowRestaurantView();
         }
 
         private void kitchenViewToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            kitchenAndBarView.SetViewMode(ViewMode.Kitchen);
-            ShowView(kitchenAndBarView);
+            ShowKitchenView();
         }
 
         private void barViewToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            kitchenAndBarView.SetViewMode(ViewMode.Bar);
-            ShowView(kitchenAndBarView);
+            ShowBarView();
         }
         private void payingTheBillToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            ShowView(billingView);
+            ShowBillingView();
         }
-        
+
+
     }
 }

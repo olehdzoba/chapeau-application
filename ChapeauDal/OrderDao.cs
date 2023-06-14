@@ -46,7 +46,7 @@ namespace ChapeauDAL
         {
             if(table == null)
             {
-                return GetTodayOrders();
+                throw new Exception("My exception for null table");
             }
             
             string query = @"SELECT o.OrderId, o.OrderNumber, o.PlacementTime, o.EmployeeNumber, o.TableId, o.BillId, oi.OrderItemId, oi.Status,

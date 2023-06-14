@@ -106,8 +106,7 @@ namespace ChapeauService
 
         public static void ServedButtonCheck(Table table)
         {
-            List<Order> tableOrders = new List<Order>();
-            tableOrders = OrderService.GetOpenOrdersForTable(table);
+            List<Order> tableOrders = GetOpenOrdersForTable(table);
 
             foreach (Order order in tableOrders)
             {
@@ -115,12 +114,10 @@ namespace ChapeauService
                 {
                     if (Item.Status == OrderItemStatus.Ready)
                     {
-                        OrderService.MarkAsServed(Item);
+                        MarkAsServed(Item);
                     }
                 }
             }
         }
-
-       
     }
 }

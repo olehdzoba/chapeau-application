@@ -1,10 +1,5 @@
 ﻿using ChapeauDAL;
 using ChapeauModel;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using BCryptTools = BCrypt.Net.BCrypt;
 
 namespace ChapeauService
@@ -13,9 +8,9 @@ namespace ChapeauService
     {
         private static EmployeeDao employeeDao = new EmployeeDao();
 
-        public static Employee GetEmployeeByFullName(string fullname)
+        public static Employee GetEmployeeByFullname(string fullname)
         {
-            return employeeDao.GetEmployeeByFullName(fullname);
+            return employeeDao.GetEmployeeByFullname(fullname);
         }
 
         public static Employee GetEmployeeByID (int employeeID)

@@ -15,29 +15,55 @@ namespace ChapeauUI
 {
     public partial class RestaurauntView : UserControl
     {
-        private ApplicationState global;
-        private ChapeauLayout layout;
+        private ApplicationState applicationState = ApplicationState.GetInstance();
+        private ChapeauLayout chapeaLayout;
+
         private Table selectedTable;
-        private List<TableUserControl> tableControls = new List<TableUserControl>();
+        private List<TableButtonControl> tableButtonControls = new List<TableButtonControl>();
 
-        public RestaurauntView(ChapeauLayout layout)
+        public RestaurauntView(ChapeauLayout chapeaLayout)
         {
-            this.layout = layout;
-            ApplicationState global = ApplicationState.GetInstance();
-            this.global = global;
             InitializeComponent();
+            this.chapeaLayout = chapeaLayout;
         }
 
-        private void LogoutBtn_Click(object sender, EventArgs e)
+        public void SetSelectedTable(Table table)
         {
-            layout.ShowView(layout.GetLoginView());
-            global.CurrentTable = null;
-            global.EmployeeAccount = null;
+            selectedTable = table;
+            applicationState.CurrentTable = selectedTable;
         }
 
+        public void DeselectAllTables()
+        {
+            foreach (TableButtonControl tableButtonControl in tableButtonControls)
+            {
+                tableButtonControl.RemoveSelection();
+            }
+        }
+
+        public void UpdateMenuButtons()
+        {
+            if (selectedTable.Status == TableStatus.Free)
+            {
+                Freebtn.Enabled = false;
+                Occupybtn.Enabled = true;
+                Checkoutbtn.Enabled = false;
+                Statusbtn.Enabled = false;
+                TakeOrderBtn.Enabled = false;
+            }
+            if (selectedTable.Status == TableStatus.Occupied)
+            {
+                Occupybtn.Enabled = false;
+                Freebtn.Enabled = true;
+                Checkoutbtn.Enabled = true;
+                Statusbtn.Enabled = true;
+                TakeOrderBtn.Enabled = true;
+            }
+        }
+       
         private void DisableAllButtons()
         {
-            if(selectedTable == null)
+            if (selectedTable == null)
             {
                 Occupybtn.Enabled = false;
                 Freebtn.Enabled = false;
@@ -47,34 +73,43 @@ namespace ChapeauUI
             }
         }
 
-        private void RestaurauntView_Load(object sender, EventArgs e)
+        private void RestaurauntView_VisibleChanged(object sender, EventArgs e)
         {
-            NameLbl.Text = global.EmployeeAccount.FullName;
-            RenderTables();
+            if (!Visible) return;
+            SetEmployeeFullname();
             DisableAllButtons();
+            RenderTables();
+        }
+
+        private void SetEmployeeFullname()
+        {
+            NameLbl.Text = applicationState.EmployeeAccount.FullName;
         }
 
         private void RenderTables()
         {
             flowLayoutTables.Controls.Clear();
             List<Table> tables = TableService.GetTables();
+
             foreach (Table table in tables)
             {
-
-                TableUserControl tableUserControl = new TableUserControl(this, table);
-                flowLayoutTables.Controls.Add(tableUserControl);
-                tableControls.Add(tableUserControl);
-                CheckReadyOrders(tableUserControl);
+                TableButtonControl tableButtonControl = new TableButtonControl(this, table);
+                flowLayoutTables.Controls.Add(tableButtonControl);
+                tableButtonControls.Add(tableButtonControl);
+                CheckReadyOrders(tableButtonControl);
             }
         }
 
-        private void CheckReadyOrders(TableUserControl tableUserControl)
+        private void CheckReadyOrders(TableButtonControl tableButtonControl)
         {
-            List<Order> allOrders = OrderService.GetOpenOrdersForTable(tableUserControl.table);
+            if (applicationState.CurrentTable == null) return;
+
+            List<Order> openOrders = OrderService.GetOpenOrdersForTable(tableButtonControl.Table);
+
             int readyOrders = 0;
             int preparingOrders = 0;
 
-            foreach (Order order in allOrders)
+            foreach (Order order in openOrders)
             {
                 foreach (OrderItem item in order.OrderItems)
                 {
@@ -86,53 +121,14 @@ namespace ChapeauUI
                     {
                         preparingOrders++;
                     }
-
                 }
             }
-            tableUserControl.TableServingDisplay(readyOrders, preparingOrders);
-        }
 
-        public void SetSelectedTable(Table table)
-        {
-            selectedTable = table;
-            global.CurrentTable = selectedTable;
-        }
-
-        public void DeselectAllTables()
-        {
-            foreach (TableUserControl table in tableControls)
-            {
-                table.SetBackColor();
-            }
-
-        }
-
-        public void TableStatusCheck()
-        {
-            if (selectedTable.Status == TableStatus.Free)
-            {
-                Freebtn.Enabled = false;
-                Occupybtn.Enabled = true;
-                Checkoutbtn.Enabled = false;
-                Statusbtn.Enabled = false;
-                TakeOrderBtn.Enabled = false;
-                Freebtn.Refresh();
-            }
-            if (selectedTable.Status == TableStatus.Occupied)
-            {
-                Occupybtn.Enabled = false;
-                Freebtn.Enabled = true;
-                Checkoutbtn.Enabled = true;
-                Statusbtn.Enabled = true;
-                TakeOrderBtn.Enabled = true;
-                Occupybtn.Refresh();
-            }
-
+            tableButtonControl.DisplayOrderStatus(readyOrders, preparingOrders);
         }
 
         private void Freebtn_Click(object sender, EventArgs e)
         {
-
             TableService.ChangeTableStatus(selectedTable, TableStatus.Free);
             RenderTables();
         }
@@ -146,18 +142,22 @@ namespace ChapeauUI
 
         private void Statusbtn_Click(object sender, EventArgs e)
         {
-            
-            layout.ShowView(layout.GetTableStaus());
+            chapeaLayout.ShowTableStatusView();
         }
 
         private void Checkoutbtn_Click(object sender, EventArgs e)
         {
-            layout.ShowView(layout.GetBillingView());
+            chapeaLayout.ShowBillingView();
         }
 
         private void TakeOrderBtn_Click(object sender, EventArgs e)
         {
-            layout.ShowView(layout.GetOrderView());
+            chapeaLayout.ShowOrderView();
+        }
+
+        private void LogoutBtn_Click(object sender, EventArgs e)
+        {
+            chapeaLayout.Logout();
         }
     }
 }
