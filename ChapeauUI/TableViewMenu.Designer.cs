@@ -98,15 +98,13 @@
             // 
             // Markbtn
             // 
-            Markbtn.BackColor = Color.Gray;
-            Markbtn.Font = new Font("Segoe UI", 13.875F, FontStyle.Regular, GraphicsUnit.Point);
+            Markbtn.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
             Markbtn.Location = new Point(385, 617);
             Markbtn.Margin = new Padding(2, 1, 2, 1);
             Markbtn.Name = "Markbtn";
             Markbtn.Size = new Size(281, 75);
             Markbtn.TabIndex = 4;
             Markbtn.Text = "Mark as served";
-            Markbtn.UseVisualStyleBackColor = false;
             Markbtn.Click += Markbtn_Click;
             // 
             // Backbtn

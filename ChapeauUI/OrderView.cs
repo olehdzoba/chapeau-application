@@ -25,13 +25,6 @@ namespace ChapeauUI
         {
             this.layout = layout;
             InitializeComponent();
-
-            // TODO: implement onvisibility change
-        }
-
-        private void OrderView_Load(object sender, EventArgs e)
-        {
-
         }
 
         private void OrderView_VisibleChanged_1(object sender, EventArgs e)
@@ -51,14 +44,9 @@ namespace ChapeauUI
         public void UpdateOrderedItem(MenuItem menuItem, bool isAddingItem)
         {
             int newCount;
-            if (isAddingItem)
-            {
-                newCount = currentOrder.AddMenuItem(menuItem);
-            }
-            else
-            {
-                newCount = currentOrder.RemoveMenuItem(menuItem);
-            }
+
+            if (isAddingItem) newCount = currentOrder.AddMenuItem(menuItem);
+            else newCount = currentOrder.RemoveMenuItem(menuItem);
 
             RenderUpdatedCount(flowMenu, menuItem, newCount);
             RenderUpdatedCount(flowOrder, menuItem, newCount);
@@ -87,9 +75,9 @@ namespace ChapeauUI
         {
             foreach (MenuItemControl control in flowOrder.Controls)
             {
-                if (((MenuItem)control.Tag).ItemId == orderItem.MenuItem.ItemId)
+                if (control.MenuItem.ItemId == orderItem.MenuItem.ItemId)
                 {
-                    control.Deselect();
+                    control.RemoveSelection();
                     break;
                 }
             }
@@ -99,23 +87,21 @@ namespace ChapeauUI
         {
             List<MenuCategoryType> menuCategories = MenuService.GetCardCategories(menuCard);
 
-            flowCategoryButtons.Controls.Clear();
+            tableCategories.ColumnStyles.Clear();
+            tableCategories.Controls.Clear();
 
-            foreach (MenuCategoryType menuCategory in menuCategories)
+            for (int i = 0; i < menuCategories.Count; i++)
             {
-                MenuCategoryButtonControl menuCategoryButtonControl = new MenuCategoryButtonControl(
-                    this,
-                    menuCard,
-                    menuCategory,
-                    flowCategoryButtons.Width, // parent width
-                    flowCategoryButtons.Height, // parent height
-                    menuCategories.Count, // categories count
-                    menuCategory == menuCategories.Last() // is last
-                );
+                MenuCategoryType menuCategory = menuCategories[i];
 
-                menuCategoryButtonControl.Tag = menuCategory;
+                Button categoryButton = new Button();
+                categoryButton.Text = menuCategory.ToDisplayString();
+                categoryButton.Dock = DockStyle.Fill;
 
-                flowCategoryButtons.Controls.Add(menuCategoryButtonControl);
+                categoryButton.Click += (s, e) => LoadMenu(menuCard, menuCategory);
+
+                tableCategories.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f / menuCategories.Count));
+                tableCategories.Controls.Add(categoryButton, i, 0);
             }
         }
 
@@ -123,15 +109,13 @@ namespace ChapeauUI
         {
             List<MenuItem> menuItems = MenuService.GetByCardAndCategory(menuCard, menuCategory);
 
-            flowMenu.Controls.Clear();
+            lblCategory.Text = menuCategory.ToLongDisplayString();
 
-            MenuCategoryControl menuCategoryControl = new MenuCategoryControl(menuCategory);
-            flowMenu.Controls.Add(menuCategoryControl);
+            flowMenu.Controls.Clear();
 
             foreach (MenuItem menuItem in menuItems)
             {
-                OrderItem? orderedItem = currentOrder.OrderItems.Find(ordered => ordered.MenuItem.ItemId == menuItem.ItemId);
-                int initialCount = orderedItem == null ? 0 : orderedItem.Count;
+                int initialCount = currentOrder.CountMenuItems(menuItem);
 
                 MenuItemControl menuItemControl = new MenuItemControl(menuItem, initialCount, "", flowMenu.Width, false, this);
                 flowMenu.Controls.Add(menuItemControl);
@@ -152,13 +136,11 @@ namespace ChapeauUI
 
         private void RenderUpdatedCount(FlowLayoutPanel parentFlow, MenuItem menuItem, int newCount)
         {
-            foreach (Control control in parentFlow.Controls)
+            foreach (MenuItemControl control in parentFlow.Controls)
             {
-                if (control is not MenuItemControl) continue;
-
-                if (((MenuItem)control.Tag).ItemId == menuItem.ItemId)
+                if (control.MenuItem.ItemId == menuItem.ItemId)
                 {
-                    ((MenuItemControl)control).SetUpdatedCount(newCount);
+                    control.SetUpdatedCount(newCount);
                     break;
                 }
             }
@@ -168,6 +150,7 @@ namespace ChapeauUI
         {
             lblTable.Text = $"Table {tableNumber}";
         }
+
         private void UpdateTotalPrice()
         {
             lblTotal.Text = currentOrder.TotalPrice.ToString("c2");

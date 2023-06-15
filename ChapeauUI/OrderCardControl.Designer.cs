@@ -52,7 +52,7 @@
             // 
             // lblOrderStatus
             // 
-            lblOrderStatus.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            lblOrderStatus.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
             lblOrderStatus.Location = new Point(3, 4);
             lblOrderStatus.Margin = new Padding(3, 4, 3, 4);
             lblOrderStatus.Name = "lblOrderStatus";
@@ -80,14 +80,12 @@
             // 
             // btnStart
             // 
-            btnStart.BackColor = SystemColors.MenuHighlight;
             btnStart.Location = new Point(3, 556);
             btnStart.Margin = new Padding(3, 4, 3, 4);
             btnStart.Name = "btnStart";
             btnStart.Size = new Size(112, 29);
             btnStart.TabIndex = 3;
             btnStart.Text = "Start";
-            btnStart.UseVisualStyleBackColor = false;
             btnStart.Click += BtnStart_Click;
             // 
             // btnReadyToServe

@@ -133,6 +133,12 @@ namespace ChapeauModel
             return existingItem.Count;
         }
 
+        public int CountMenuItems(MenuItem menuItem)
+        {
+            OrderItem? orderedItem = OrderItems.Find(ordered => ordered.MenuItem.ItemId == menuItem.ItemId);
+            return orderedItem == null ? 0 : orderedItem.Count;
+        }
+        
         private OrderItem CreateOrderItem(MenuItem menuItem)
         {
             return new OrderItem()
@@ -149,5 +155,7 @@ namespace ChapeauModel
             existingItem.Count = newCount;
             if (existingItem.Count == 0) OrderItems.Remove(existingItem);
         }
+    
+        
     }
 }

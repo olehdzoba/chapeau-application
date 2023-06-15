@@ -61,6 +61,7 @@ namespace ChapeauUI
 
             List<Table> tables = TableService.GetTables();
             flowLayoutTables.Controls.Clear();
+            tableButtonControls.Clear();
 
             foreach (Table table in tables)
             {

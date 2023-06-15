@@ -18,5 +18,17 @@ namespace ChapeauModel
                 default: return category.ToString();
             }
         }
+
+        public static string ToLongDisplayString(this MenuCategoryType category)
+        {
+            switch (category)
+            {
+                case MenuCategoryType.Beers: return "Beers on tap";
+                case MenuCategoryType.SoftDrinks: return "Soft drinks";
+                case MenuCategoryType.SpiritDrinks: return "Spirit drinks";
+                case MenuCategoryType.CoffeeTea: return "Coffee/Tea";
+                default: return category.ToString();
+            }
+        }
     }
 }
