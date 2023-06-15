@@ -1,6 +1,6 @@
 ﻿namespace ChapeauUI
 {
-    partial class KitchenAndBarView
+    partial class KitchenBarView
     {
         /// <summary> 
         /// Required designer variable.
@@ -28,8 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
             pnlKitchen = new Panel();
+            lblNoOrders = new Label();
             flowLayoutOrders = new FlowLayoutPanel();
             lblKitchenView = new Label();
             lblsystemDate = new Label();
@@ -37,7 +37,6 @@
             lblEmployeeName = new Label();
             lblEmployeeId = new Label();
             btnLogout = new Button();
-            timerClock = new System.Windows.Forms.Timer(components);
             btnRunningOrders = new Button();
             btnCompletedOrders = new Button();
             pnlKitchen.SuspendLayout();
@@ -46,19 +45,31 @@
             // pnlKitchen
             // 
             pnlKitchen.AutoSize = true;
+            pnlKitchen.Controls.Add(lblNoOrders);
             pnlKitchen.Controls.Add(flowLayoutOrders);
-            pnlKitchen.Location = new Point(4, 87);
-            pnlKitchen.Margin = new Padding(6, 4, 6, 4);
+            pnlKitchen.Location = new Point(2, 54);
+            pnlKitchen.Margin = new Padding(4, 2, 4, 2);
             pnlKitchen.Name = "pnlKitchen";
-            pnlKitchen.Size = new Size(1813, 1014);
+            pnlKitchen.Size = new Size(1106, 634);
             pnlKitchen.TabIndex = 0;
+            // 
+            // lblNoOrders
+            // 
+            lblNoOrders.AutoSize = true;
+            lblNoOrders.Location = new Point(0, 0);
+            lblNoOrders.Name = "lblNoOrders";
+            lblNoOrders.Size = new Size(85, 20);
+            lblNoOrders.TabIndex = 0;
+            lblNoOrders.Text = "[No orders]";
+            lblNoOrders.Visible = false;
             // 
             // flowLayoutOrders
             // 
             flowLayoutOrders.AutoScroll = true;
-            flowLayoutOrders.Location = new Point(2, 7);
+            flowLayoutOrders.Location = new Point(1, 4);
+            flowLayoutOrders.Margin = new Padding(2);
             flowLayoutOrders.Name = "flowLayoutOrders";
-            flowLayoutOrders.Size = new Size(1808, 999);
+            flowLayoutOrders.Size = new Size(1103, 624);
             flowLayoutOrders.TabIndex = 0;
             flowLayoutOrders.WrapContents = false;
             // 
@@ -66,69 +77,70 @@
             // 
             lblKitchenView.AutoSize = true;
             lblKitchenView.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point);
-            lblKitchenView.Location = new Point(721, 13);
-            lblKitchenView.Margin = new Padding(6, 0, 6, 0);
+            lblKitchenView.Location = new Point(292, 5);
+            lblKitchenView.Margin = new Padding(4, 0, 4, 0);
             lblKitchenView.Name = "lblKitchenView";
-            lblKitchenView.Size = new Size(412, 57);
+            lblKitchenView.Size = new Size(265, 37);
             lblKitchenView.TabIndex = 1;
             lblKitchenView.Text = "[KitchenAndBarView]";
             // 
             // lblsystemDate
             // 
             lblsystemDate.AutoSize = true;
-            lblsystemDate.Location = new Point(1242, 47);
-            lblsystemDate.Margin = new Padding(6, 0, 6, 0);
+            lblsystemDate.Location = new Point(723, 26);
+            lblsystemDate.Margin = new Padding(4, 0, 4, 0);
             lblsystemDate.Name = "lblsystemDate";
-            lblsystemDate.Size = new Size(154, 32);
+            lblsystemDate.Size = new Size(98, 20);
             lblsystemDate.TabIndex = 2;
             lblsystemDate.Text = "[SystemDate]";
             // 
             // lblSystemClock
             // 
             lblSystemClock.AutoSize = true;
-            lblSystemClock.Location = new Point(1242, 13);
-            lblSystemClock.Margin = new Padding(6, 0, 6, 0);
+            lblSystemClock.Location = new Point(723, 5);
+            lblSystemClock.Margin = new Padding(4, 0, 4, 0);
             lblSystemClock.Name = "lblSystemClock";
-            lblSystemClock.Size = new Size(162, 32);
+            lblSystemClock.Size = new Size(102, 20);
             lblSystemClock.TabIndex = 3;
             lblSystemClock.Text = "[SystemClock]";
             // 
             // lblEmployeeName
             // 
             lblEmployeeName.AutoSize = true;
-            lblEmployeeName.Location = new Point(1447, 13);
-            lblEmployeeName.Margin = new Padding(6, 0, 6, 0);
+            lblEmployeeName.Location = new Point(849, 5);
+            lblEmployeeName.Margin = new Padding(4, 0, 4, 0);
             lblEmployeeName.Name = "lblEmployeeName";
-            lblEmployeeName.Size = new Size(197, 32);
+            lblEmployeeName.Size = new Size(125, 20);
             lblEmployeeName.TabIndex = 4;
             lblEmployeeName.Text = "[EmployeeName]";
             // 
             // lblEmployeeId
             // 
             lblEmployeeId.AutoSize = true;
-            lblEmployeeId.Location = new Point(1447, 47);
-            lblEmployeeId.Margin = new Padding(6, 0, 6, 0);
+            lblEmployeeId.Location = new Point(849, 26);
+            lblEmployeeId.Margin = new Padding(4, 0, 4, 0);
             lblEmployeeId.Name = "lblEmployeeId";
-            lblEmployeeId.Size = new Size(153, 32);
+            lblEmployeeId.Size = new Size(98, 20);
             lblEmployeeId.TabIndex = 5;
             lblEmployeeId.Text = "[EmployeeId]";
             // 
             // btnLogout
             // 
-            btnLogout.Location = new Point(1664, 9);
-            btnLogout.Margin = new Padding(6);
+            btnLogout.Location = new Point(1016, 8);
+            btnLogout.Margin = new Padding(4);
             btnLogout.Name = "btnLogout";
-            btnLogout.Size = new Size(150, 64);
+            btnLogout.Size = new Size(92, 40);
             btnLogout.TabIndex = 6;
             btnLogout.Text = "Logout";
             btnLogout.UseVisualStyleBackColor = true;
+            btnLogout.Click += btnLogout_Click;
             // 
             // btnRunningOrders
             // 
-            btnRunningOrders.Location = new Point(6, 13);
-            btnRunningOrders.Margin = new Padding(6);
+            btnRunningOrders.Location = new Point(4, 8);
+            btnRunningOrders.Margin = new Padding(4);
             btnRunningOrders.Name = "btnRunningOrders";
-            btnRunningOrders.Size = new Size(182, 49);
+            btnRunningOrders.Size = new Size(112, 31);
             btnRunningOrders.TabIndex = 7;
             btnRunningOrders.Text = "Running Orders";
             btnRunningOrders.UseVisualStyleBackColor = true;
@@ -136,18 +148,18 @@
             // 
             // btnCompletedOrders
             // 
-            btnCompletedOrders.Location = new Point(199, 13);
-            btnCompletedOrders.Margin = new Padding(6);
+            btnCompletedOrders.Location = new Point(122, 8);
+            btnCompletedOrders.Margin = new Padding(4);
             btnCompletedOrders.Name = "btnCompletedOrders";
-            btnCompletedOrders.Size = new Size(210, 49);
+            btnCompletedOrders.Size = new Size(129, 31);
             btnCompletedOrders.TabIndex = 8;
             btnCompletedOrders.Text = "Completed Orders";
             btnCompletedOrders.UseVisualStyleBackColor = true;
             btnCompletedOrders.Click += btnCompletedOrders_Click;
             // 
-            // KitchenAndBarView
+            // KitchenBarView
             // 
-            AutoScaleDimensions = new SizeF(13F, 32F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(btnCompletedOrders);
             Controls.Add(btnRunningOrders);
@@ -158,10 +170,13 @@
             Controls.Add(lblsystemDate);
             Controls.Add(lblKitchenView);
             Controls.Add(pnlKitchen);
-            Margin = new Padding(6);
-            Name = "KitchenAndBarView";
-            Size = new Size(1822, 1105);
+            Margin = new Padding(4);
+            Name = "KitchenBarView";
+            Size = new Size(1121, 691);
+            Load += KitchenBarView_Load;
+            VisibleChanged += KitchenBarView_VisibleChanged;
             pnlKitchen.ResumeLayout(false);
+            pnlKitchen.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -174,10 +189,10 @@
         private Label lblEmployeeName;
         private Label lblEmployeeId;
         private Button btnLogout;
-        private System.Windows.Forms.Timer timerClock;
         private Button btnRunningOrders;
         private Button btnCompletedOrders;
         public Label lblKitchenView;
         private FlowLayoutPanel flowLayoutOrders;
+        private Label lblNoOrders;
     }
 }

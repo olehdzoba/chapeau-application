@@ -27,47 +27,47 @@ namespace ChapeauUI
             InitializeComponent();
 
             // TODO: implement onvisibility change
-            //orderView.LoadMenu(MenuCardType.Lunch, MenuCategoryType.Starters);
+        }
+
+        private void OrderView_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void OrderView_VisibleChanged_1(object sender, EventArgs e)
+        {
+            if (global.CurrentTable != null) SetTableNumber(global.CurrentTable.TableNumber);
+
+            LoadMenu(MenuCardType.Lunch, MenuCategoryType.Starters);
         }
 
         public void LoadMenu(MenuCardType menuCard, MenuCategoryType menuCategory)
         {
+
             RenderCategoryButtons(menuCard);
             RenderMenuItems(menuCard, menuCategory);
         }
 
         public void UpdateOrderedItem(MenuItem menuItem, bool isAddingItem)
         {
+            int newCount;
             if (isAddingItem)
             {
-                int newCount = OrderService.IncreaseOrderItem(currentOrder, menuItem);
-                if (newCount == 1)
-                {
-                    RenderOrderedItems();
-                    RenderUpdatedCount(flowMenu, menuItem, newCount);
-                }
-                else
-                {
-                    RenderUpdatedCount(flowMenu, menuItem, newCount);
-                    RenderUpdatedCount(flowOrder, menuItem, newCount);
-                }
+                newCount = OrderService.IncreaseOrderItem(currentOrder, menuItem);
             }
             else
             {
-                int newCount = OrderService.DescreaseOrderItem(currentOrder, menuItem);
-                if (newCount == 0)
-                {
-                    RenderOrderedItems();
-                    RenderUpdatedCount(flowMenu, menuItem, newCount);
-                }
-                else
-                {
-                    RenderUpdatedCount(flowMenu, menuItem, newCount);
-                    RenderUpdatedCount(flowOrder, menuItem, newCount);
-                }
+                newCount = OrderService.DescreaseOrderItem(currentOrder, menuItem);
             }
 
-            //RenderUpdatedCount(flowMenu, menuItem, newCount);
+            RenderUpdatedCount(flowMenu, menuItem, newCount);
+            RenderUpdatedCount(flowOrder, menuItem, newCount);
+
+            if ((isAddingItem && newCount == 1) || (!isAddingItem && newCount == 0))
+            {
+                RenderOrderedItems();
+            }
+
             UpdateTotalPrice();
         }
 
@@ -178,26 +178,16 @@ namespace ChapeauUI
             flowOrder.Controls.Clear();
         }
 
-
         private void RedirectBack()
         {
             if (currentOrder.OrderItems.Count > 0)
             {
-                MessageBox.Show("Order contains a few items. Please discard the order instead!");
+                MessageBox.Show("Order contains items. Please discard the order instead!");
             }
             else
             {
                 layout.ShowRestaurantView();
             }
-        }
-
-        // ====================================================
-        // == Event Handlers
-        // ====================================================
-
-        private void OrderView_VisibleChanged(object sender, EventArgs e)
-        {
-            if (global.CurrentTable != null) SetTableNumber(global.CurrentTable.TableNumber);
         }
 
         private void btnLunch_Click(object sender, EventArgs e)
@@ -239,28 +229,26 @@ namespace ChapeauUI
 
         private void btnDiscard_Click(object sender, EventArgs e)
         {
-            if (currentOrder.OrderItems.Count > 0)
+            if (currentOrder.OrderItems.Count == 0)
             {
-                ConfirmationDialog confirmation = new ConfirmationDialog("Do you want to discard the order?");
-                confirmation.ShowDialog(this);
-
-                if (confirmation.Result == DialogResult.OK)
-                {
-                    ClearOrder();
-                    RedirectBack();
-                }
+                RedirectBack();
+                return;
             }
-            else
+
+            ConfirmationDialog confirmation = new ConfirmationDialog("Do you want to discard the order?");
+            confirmation.ShowDialog(this);
+
+            if (confirmation.Result == DialogResult.OK)
             {
+                ClearOrder();
                 RedirectBack();
             }
         }
 
         private void btnPlace_Click(object sender, EventArgs e)
         {
-            currentOrder.Number = OrderService.GetLastOrderNumber() + 1;
             currentOrder.PlacementTime = DateTime.Now;
-            currentOrder.EmployeeNumber = global.EmployeeAccount.ID;
+            currentOrder.EmployeeNumber = global.EmployeeAccount.Id;
             currentOrder.TableId = global.CurrentTable.TableId;
 
             OrderService.PlaceOrder(currentOrder);
@@ -270,6 +258,5 @@ namespace ChapeauUI
             ClearOrder();
             RedirectBack();
         }
-
     }
 }

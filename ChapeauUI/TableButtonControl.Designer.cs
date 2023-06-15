@@ -37,7 +37,7 @@
             // 
             Table_Number.AutoSize = true;
             Table_Number.Font = new Font("Segoe UI", 21.75F, FontStyle.Regular, GraphicsUnit.Point);
-            Table_Number.Location = new Point(45, 12);
+            Table_Number.Location = new Point(49, 36);
             Table_Number.Margin = new Padding(2, 0, 2, 0);
             Table_Number.Name = "Table_Number";
             Table_Number.Size = new Size(42, 50);
@@ -48,7 +48,7 @@
             // PreparingLbl
             // 
             PreparingLbl.AutoSize = true;
-            PreparingLbl.Location = new Point(2, 67);
+            PreparingLbl.Location = new Point(2, 95);
             PreparingLbl.Margin = new Padding(2, 0, 2, 0);
             PreparingLbl.Name = "PreparingLbl";
             PreparingLbl.Size = new Size(79, 20);
@@ -60,7 +60,7 @@
             // RunnnigLbl
             // 
             RunnnigLbl.AutoSize = true;
-            RunnnigLbl.Location = new Point(2, 87);
+            RunnnigLbl.Location = new Point(2, 115);
             RunnnigLbl.Name = "RunnnigLbl";
             RunnnigLbl.Size = new Size(73, 20);
             RunnnigLbl.TabIndex = 2;
@@ -77,7 +77,7 @@
             Controls.Add(Table_Number);
             Margin = new Padding(29, 33, 29, 33);
             Name = "TableButtonControl";
-            Size = new Size(125, 115);
+            Size = new Size(137, 140);
             Load += TableButtonControl_Load;
             Click += TableButtonControl_Click;
             ResumeLayout(false);

@@ -30,7 +30,7 @@ namespace ChapeauDAL
 
             Employee employee = new Employee()
             {
-                ID = (int)dr["EmployeeNumber"],
+                Id = (int)dr["EmployeeNumber"],
                 FirstName = (string)dr["FirstName"],
                 LastName = (string)dr["LastName"],
                 PasswordHash = (string)dr["PasswordHash"],
@@ -42,7 +42,7 @@ namespace ChapeauDAL
 
         }
 
-        public Employee GetEmployeeByID(int employeeId)
+        public Employee GetEmployeeById(int employeeId)
         {
             string query = @"SELECT EmployeeNumber, FirstName, LastName, Position, PasswordHash, IsAdmin FROM EMPLOYEES WHERE EmployeeNumber = @employeeId";
 

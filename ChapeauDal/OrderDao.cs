@@ -21,18 +21,16 @@ namespace ChapeauDAL
         public List<Order> GetTodayOrders() // add boolean parameter, if you want running orders or completed orders, and return me list depending on that.
         {
             string query = @"
-        SELECT 
-            o.OrderId, o.OrderNumber, o.PlacementTime, o.EmployeeNumber, o.TableId, o.BillId,
-            oi.OrderItemId, oi.Status, oi.Count, oi.Comment, oi.ItemId,
-            mi.ItemId, mi.Name, mi.ShortName, mi.StockQuantity, mi.Type, mi.Price, mi.Vat, mi.CategoryCode
-        FROM
-            Orders o
-            JOIN Order_Items oi ON o.OrderId = oi.OrderId
-            JOIN Menu_Items mi ON oi.ItemId = mi.ItemId
-        WHERE
-            CONVERT(DATE, o.PlacementTime AT TIME ZONE 'Central European Standard Time') = CONVERT(DATE, SYSDATETIMEOFFSET() AT TIME ZONE 'Central European Standard Time')
-        ORDER BY
-            o.OrderId, oi.OrderItemId";
+                SELECT 
+                    o.OrderId, o.PlacementTime, o.EmployeeNumber, o.TableId, o.BillId,
+                    oi.OrderItemId, oi.Status, oi.Count, oi.Comment, oi.ItemId,
+                    mi.ItemId, mi.Name, mi.ShortName, mi.StockQuantity, mi.Type, mi.Price, mi.Vat, mi.CategoryCode
+                FROM
+                    Orders o
+                    JOIN Order_Items oi ON o.OrderId = oi.OrderId
+                    JOIN Menu_Items mi ON oi.ItemId = mi.ItemId
+                WHERE CAST(PlacementTime AS DATE) = CAST(GETDATE() AS DATE) 
+                ORDER BY PlacementTime ASC";
 
             DataTable dataTable = ExecuteSelectQuery(query);
 
@@ -42,14 +40,14 @@ namespace ChapeauDAL
 
         }
 
-        public List<Order> GetOpenOrdersForTable(Table table)
+        public List<Order> GetOpenOrders(Table table)
         {
             if(table == null)
             {
                 throw new Exception("My exception for null table");
             }
             
-            string query = @"SELECT o.OrderId, o.OrderNumber, o.PlacementTime, o.EmployeeNumber, o.TableId, o.BillId, oi.OrderItemId, oi.Status,
+            string query = @"SELECT o.OrderId, o.PlacementTime, o.EmployeeNumber, o.TableId, o.BillId, oi.OrderItemId, oi.Status,
                   oi.Count, oi.Comment, oi.ItemId, mi.ItemId, mi.Name, mi.ShortName, mi.StockQuantity, mi.Type, mi.Price, mi.Vat, mi.CategoryCode
               FROM Orders o
               JOIN Order_Items oi ON o.OrderId = oi.OrderId
@@ -69,20 +67,14 @@ namespace ChapeauDAL
             return orders;
         }
 
-        public int GetLastOrderNumber()
-        {
-            string query = "SELECT TOP 1 OrderNumber FROM ORDERS ORDER BY OrderNumber DESC;";
-            return (int)ExecuteSelectQuery(query).Rows[0][0];
-        }
 
         public void SaveOrder(Order order)
         {
-            string query = @"INSERT INTO ORDERS (OrderNumber, PlacementTime, EmployeeNumber, TableId) 
-	                            VALUES (@OrderNumber, @PlacementTime, @EmployeeNumber, @TableId)";
+            string query = @"INSERT INTO ORDERS (PlacementTime, EmployeeNumber, TableId) 
+	                            VALUES (@PlacementTime, @EmployeeNumber, @TableId)";
 
             object scalar = ExecuteEditQuery(query, new SqlParameter[]
             {
-                new SqlParameter("@OrderNumber", order.Number),
                 new SqlParameter("@PlacementTime", order.PlacementTime),
                 new SqlParameter("@EmployeeNumber", order.EmployeeNumber),
                 new SqlParameter("@TableId", order.TableId),
@@ -145,7 +137,6 @@ namespace ChapeauDAL
                     order = new Order()
                     {
                         Id = orderId,
-                        Number = (int)row["OrderNumber"],
                         PlacementTime = (DateTime)row["PlacementTime"],
                         EmployeeNumber = (int)row["EmployeeNumber"],
                         TableId = (int)row["TableId"],
@@ -197,7 +188,6 @@ namespace ChapeauDAL
                     order = new Order()
                     {
                         Id = orderId,
-                        Number = (int)row["OrderNumber"],
                         PlacementTime = (DateTime)row["PlacementTime"],
                         EmployeeNumber = (int)row["EmployeeNumber"],
                         TableId = (int)row["TableId"],
@@ -237,7 +227,7 @@ namespace ChapeauDAL
         {
             string query = @"
         SELECT 
-            o.OrderId, o.OrderNumber, o.PlacementTime, o.EmployeeNumber, o.TableId, o.BillId,
+            o.OrderId, o.PlacementTime, o.EmployeeNumber, o.TableId, o.BillId,
             oi.OrderItemId, oi.Status, oi.Count, oi.Comment, oi.ItemId,
             mi.ItemId, mi.Name, mi.ShortName, mi.StockQuantity, mi.Type, mi.Price, mi.Vat, mi.CategoryCode
         FROM
@@ -260,19 +250,21 @@ namespace ChapeauDAL
         }
 
 
-        public List<Order> GetCompletedOrders()
+        public List<Order> GetTodaysCompletedOrders()
         {
             string query = @"
-        SELECT 
-            o.OrderId, o.OrderNumber, o.PlacementTime, o.EmployeeNumber, o.TableId, o.BillId,
-            oi.OrderItemId, oi.Status, oi.Count, oi.Comment, oi.ItemId,
-            mi.ItemId, mi.Name, mi.ShortName, mi.StockQuantity, mi.Type, mi.Price, mi.Vat, mi.CategoryCode
-        FROM
-            Orders o
-            JOIN Order_Items oi ON o.OrderId = oi.OrderId
-            JOIN Menu_Items mi ON oi.ItemId = mi.ItemId
-        WHERE
-            oi.Status = @Status1 OR oi.Status = @Status2";
+                SELECT 
+	                o.OrderId, o.PlacementTime, o.EmployeeNumber, o.TableId, o.BillId,
+	                oi.OrderItemId, oi.Status, oi.Count, oi.Comment, oi.ItemId,
+	                mi.ItemId, mi.Name, mi.ShortName, mi.StockQuantity, mi.Type, mi.Price, mi.Vat, mi.CategoryCode
+                FROM
+	                Orders o
+	                JOIN Order_Items oi ON o.OrderId = oi.OrderId
+	                JOIN Menu_Items mi ON oi.ItemId = mi.ItemId
+                WHERE
+	                CAST(PlacementTime AS DATE) = CAST(GETDATE() AS DATE) AND
+	                (oi.Status = 'Ready' OR oi.Status = 'Served')
+                ORDER BY PlacementTime ASC";
 
             // Parameters for the query
             SqlParameter[] parameters = new SqlParameter[]

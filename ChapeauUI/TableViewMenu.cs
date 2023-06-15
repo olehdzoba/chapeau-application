@@ -14,6 +14,7 @@ using ChapeauService;
 using static System.Windows.Forms.LinkLabel;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 using System.Diagnostics;
+using Timer = System.Windows.Forms.Timer;
 
 namespace ChapeauUI
 {
@@ -24,7 +25,8 @@ namespace ChapeauUI
 
         private List<Order> tableOrders;
         private TimeSpan waitingTime;
-        private bool isRefreshing;
+        private Timer refreshTimer = new Timer();
+        private bool isRefreshing = false;
 
         public TableViewMenu(ChapeauLayout chapeauLayout)
         {
@@ -32,20 +34,15 @@ namespace ChapeauUI
             this.chapeauLayout = chapeauLayout;
         }
 
-        private void TableViewMenu_Load(object sender, EventArgs e)
-        {
-            StartRefreshing();
-        }
-
         private void TableViewMenu_VisibleChanged(object sender, EventArgs e)
         {
-            if (!Visible || applicationState.CurrentTable == null)
+            if (!Visible)
             {
                 StopRefreshing();
                 return;
             }
-            
-            if (!isRefreshing) StartRefreshing();
+
+            StartRefreshing();
 
             SetTableNumber();
             SetEmployeeFullname();
@@ -71,7 +68,7 @@ namespace ChapeauUI
 
         private void RenderOrderItems()
         {
-            tableOrders = OrderService.GetOpenOrdersForTable(applicationState.CurrentTable);
+            tableOrders = OrderService.GetOpenOrders(applicationState.CurrentTable);
             CheckIfOrdersReady(tableOrders);
 
             OrderItemsView.Items.Clear();
@@ -102,21 +99,25 @@ namespace ChapeauUI
         private void StartRefreshing()
         {
             if (isRefreshing) return;
-            timer.Start();
-            timer.Interval = 3000;
-            timer.Tick += (s, e) => RefreshOrderItems();
+            isRefreshing = true;
+
+            refreshTimer.Start();
+            refreshTimer.Interval = 5000;
+            refreshTimer.Tick += (s, e) => RefreshOrderItems();
         }
 
         private void StopRefreshing()
         {
             if (!isRefreshing) return;
-            timer.Stop();
-            timer.Dispose();
+            isRefreshing = false;
+
+            refreshTimer.Stop();
+            refreshTimer.Dispose();
         }
 
         private void RefreshOrderItems()
         {
-            // TODO: implement
+            if (chapeauLayout.ActiveView == this) RenderOrderItems();
         }
 
         private void CheckIfOrdersReady(List<Order> tableOrders)

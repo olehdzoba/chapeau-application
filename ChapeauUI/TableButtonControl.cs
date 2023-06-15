@@ -64,7 +64,7 @@ namespace ChapeauUI
         private void TableButtonControl_Click(object sender, EventArgs e)
         {
             restaurauntView.DeselectAllTables();
-            
+
             IsSelected = true;
             SetBackColor();
 
