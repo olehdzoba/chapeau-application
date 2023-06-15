@@ -10,11 +10,11 @@ namespace ChapeauService
 {
     public static class MenuItemService
     {
-        private static MenuItemDao menuItemDao = new MenuItemDao();
+        private static MenuDao menuItemDao = new MenuDao();
 
         public static List<MenuItem> GetByCardAndCategory(MenuCardType menuCard, MenuCategoryType menuCategory)
         {
-            return menuItemDao.GetByCardAndCategory(menuCard, menuCategory);
+            return menuItemDao.GetMenu(menuCard, menuCategory);
         }
     }
 }

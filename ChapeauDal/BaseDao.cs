@@ -2,6 +2,7 @@
 using System.Data.SqlClient;
 using System.Configuration;
 using System.Data;
+using ChapeauModel;
 
 namespace ChapeauDAL
 {
@@ -37,21 +38,21 @@ namespace ChapeauDAL
             connection.Close();
         }
 
-        protected object ExecuteEditQuery(string query, SqlParameter[] sqlParameters, bool isReturningId = false)
+        protected int ExecuteEditQuery(string query, SqlParameter[] sqlParameters)
         {
             SqlCommand command = new SqlCommand();
 
             try
             {
                 command.Connection = OpenConnection();
-                command.CommandText = isReturningId ? query + "; SELECT SCOPE_IDENTITY();" : query;
+                command.CommandText = query + "; SELECT SCOPE_IDENTITY();";
                 command.Parameters.AddRange(sqlParameters);
                 adapter.InsertCommand = command;
 
-                if (isReturningId) return command.ExecuteScalar();
-                
-                command.ExecuteNonQuery();
-                return null;
+                object scalar = command.ExecuteScalar();
+
+                if (DBNull.Value.Equals(scalar)) return -1;
+                return decimal.ToInt32((decimal)scalar);
             }
             catch
             {

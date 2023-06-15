@@ -14,7 +14,8 @@ namespace ChapeauDAL
     {
         public Employee GetEmployeeByFullname(string fullname)
         {
-            string query = @"SELECT EmployeeNumber, FirstName , LastName, Position, PasswordHash, IsAdmin FROM EMPLOYEES WHERE FirstName + ' ' + LastName = @Fullname";
+            string query = @"SELECT EmployeeNumber, FirstName, LastName, Position, PasswordHash FROM EMPLOYEES 
+                                WHERE FirstName + ' ' + LastName = @Fullname";
 
             return ReadTables(ExecuteSelectQuery(query, new SqlParameter[]
             {
@@ -26,31 +27,31 @@ namespace ChapeauDAL
         {
             if (dataTable.Rows.Count == 0) return null;
 
-            DataRow dr = dataTable.Rows[0];
+            DataRow row = dataTable.Rows[0];
+
+            Enum.TryParse((string)row["Position"], out EmployeePosition employeePosition);
 
             Employee employee = new Employee()
             {
-                Id = (int)dr["EmployeeNumber"],
-                FirstName = (string)dr["FirstName"],
-                LastName = (string)dr["LastName"],
-                PasswordHash = (string)dr["PasswordHash"],
-                Position = (EmployeePosition)Enum.Parse(typeof(EmployeePosition), (string)dr["Position"]),
-                IsAdmin = (bool)dr["IsAdmin"]
+                EmployeeNumber = (int)row["EmployeeNumber"],
+                FirstName = (string)row["FirstName"],
+                LastName = (string)row["LastName"],
+                PasswordHash = (string)row["PasswordHash"],
+                Position = employeePosition,
             };
 
             return employee;
-
         }
 
-        public Employee GetEmployeeById(int employeeId)
+        public Employee GetEmployeeByNumber(int employeeNumber)
         {
-            string query = @"SELECT EmployeeNumber, FirstName, LastName, Position, PasswordHash, IsAdmin FROM EMPLOYEES WHERE EmployeeNumber = @employeeId";
+            string query = @"SELECT EmployeeNumber, FirstName, LastName, Position, PasswordHash FROM EMPLOYEES 
+                                WHERE EmployeeNumber = @EmployeeNumber";
 
-            SqlParameter parameter = new SqlParameter("@employeeId", employeeId);
+            SqlParameter parameter = new SqlParameter("@EmployeeNumber", employeeNumber);
             DataTable dataTable = ExecuteSelectQuery(query, parameter);
 
             return ReadTables(dataTable);
-
         }
     }
 }

@@ -53,11 +53,11 @@ namespace ChapeauUI
             int newCount;
             if (isAddingItem)
             {
-                newCount = OrderService.IncreaseOrderItem(currentOrder, menuItem);
+                newCount = currentOrder.AddMenuItem(menuItem);
             }
             else
             {
-                newCount = OrderService.DescreaseOrderItem(currentOrder, menuItem);
+                newCount = currentOrder.RemoveMenuItem(menuItem);
             }
 
             RenderUpdatedCount(flowMenu, menuItem, newCount);
@@ -65,6 +65,7 @@ namespace ChapeauUI
 
             if ((isAddingItem && newCount == 1) || (!isAddingItem && newCount == 0))
             {
+                // re-render entire list only if item was deleted or new item added (for performance)
                 RenderOrderedItems();
             }
 
@@ -248,10 +249,10 @@ namespace ChapeauUI
         private void btnPlace_Click(object sender, EventArgs e)
         {
             currentOrder.PlacementTime = DateTime.Now;
-            currentOrder.EmployeeNumber = global.EmployeeAccount.Id;
+            currentOrder.EmployeeNumber = global.EmployeeAccount.EmployeeNumber;
             currentOrder.TableId = global.CurrentTable.TableId;
 
-            OrderService.PlaceOrder(currentOrder);
+            OrderService.SaveOrder(currentOrder);
 
             MessageBox.Show("Order has been placed!");
 
