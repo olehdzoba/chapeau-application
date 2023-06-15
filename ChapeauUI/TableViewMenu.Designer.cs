@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
             TableNumberLbl = new Label();
             EmployeeNameLbl = new Label();
             OrderItemsView = new ListView();
@@ -37,7 +36,6 @@
             columnHeader4 = new ColumnHeader();
             columnHeader1 = new ColumnHeader();
             Markbtn = new Button();
-            timer = new System.Windows.Forms.Timer(components);
             Backbtn = new Button();
             SuspendLayout();
             // 
@@ -133,7 +131,6 @@
             Margin = new Padding(3, 4, 3, 4);
             Name = "TableViewMenu";
             Size = new Size(1090, 787);
-            Load += TableViewMenu_Load;
             VisibleChanged += TableViewMenu_VisibleChanged;
             ResumeLayout(false);
             PerformLayout();
@@ -149,7 +146,6 @@
         private ColumnHeader columnHeader4;
         private ColumnHeader columnHeader1;
         private Button Markbtn;
-        private System.Windows.Forms.Timer timer;
         private Button Backbtn;
     }
 }

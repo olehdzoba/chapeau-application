@@ -60,7 +60,7 @@ namespace ChapeauUI
                 TakeOrderBtn.Enabled = true;
             }
         }
-       
+
         private void DisableAllButtons()
         {
             if (selectedTable == null)
@@ -104,7 +104,7 @@ namespace ChapeauUI
         {
             if (applicationState.CurrentTable == null) return;
 
-            List<Order> openOrders = OrderService.GetOpenOrdersForTable(tableButtonControl.Table);
+            List<Order> openOrders = OrderService.GetOpenOrders(tableButtonControl.Table);
 
             int readyOrders = 0;
             int preparingOrders = 0;

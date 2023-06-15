@@ -13,9 +13,9 @@ namespace ChapeauService
             return employeeDao.GetEmployeeByFullname(fullname);
         }
 
-        public static Employee GetEmployeeByID (int employeeID)
+        public static Employee GetEmployeeById (int employeeID)
         {
-            return employeeDao.GetEmployeeByID(employeeID);
+            return employeeDao.GetEmployeeById(employeeID);
         }
 
        

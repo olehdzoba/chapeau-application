@@ -46,7 +46,7 @@ namespace ChapeauUI
         public void LoadOrdersForTable()
         {
             ApplicationState global = ApplicationState.GetInstance();
-            var tableOrders = OrderService.GetOpenOrdersForTable(CurrentTable);
+            var tableOrders = OrderService.GetOpenOrders(CurrentTable);
             
             currentBill = new Bill();
 
@@ -73,15 +73,6 @@ namespace ChapeauUI
 
             listBill.Invalidate();
         }
-
-
-
-        private void RedirectBack()
-        {
-            layout.ShowView(layout.GetRestaurauntView());
-        }
-
-
 
         private void DisplayOrderItems()
         {
@@ -233,7 +224,7 @@ namespace ChapeauUI
 
         private void btnBack_Click(object sender, EventArgs e)
         {
-            RedirectBack();
+            //RedirectBack();
         }
 
 

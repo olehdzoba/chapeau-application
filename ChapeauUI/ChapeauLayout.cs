@@ -10,7 +10,7 @@ namespace ChapeauUI
         private OrderView orderView;
         private LoginView loginView;
         private RestaurauntView restaurantView;
-        private KitchenAndBarView kitchenAndBarView;
+        private KitchenBarView kitchenBarView;
         private BillingView billingView;
         private TableViewMenu tableViewMenu;
 
@@ -24,7 +24,7 @@ namespace ChapeauUI
             restaurantView = new RestaurauntView(this);
             tableViewMenu = new TableViewMenu(this);
             orderView = new OrderView(this);
-            kitchenAndBarView = new KitchenAndBarView(this);
+            kitchenBarView = new KitchenBarView(this);
             billingView = new BillingView(this);
 
             ActiveView = loginView;
@@ -52,14 +52,14 @@ namespace ChapeauUI
 
         public void ShowKitchenView()
         {
-            kitchenAndBarView.SetViewMode(ViewMode.Kitchen);
-            ShowView(kitchenAndBarView);
+            kitchenBarView.SetViewMode(KitchenBarMode.Kitchen);
+            ShowView(kitchenBarView);
         }
 
         public void ShowBarView()
         {
-            kitchenAndBarView.SetViewMode(ViewMode.Bar);
-            ShowView(kitchenAndBarView);
+            kitchenBarView.SetViewMode(KitchenBarMode.Bar);
+            ShowView(kitchenBarView);
         }
 
         public void ShowBillingView()
@@ -86,7 +86,7 @@ namespace ChapeauUI
                 loginView,
                 restaurantView,
                 tableViewMenu,
-                kitchenAndBarView,
+                kitchenBarView,
                 billingView,
             };
 
@@ -100,6 +100,21 @@ namespace ChapeauUI
 
         private void ShowView(UserControl view)
         {
+            applicationState.CurrentTable = new Table
+            {
+                TableId = 1,
+                TableNumber = 1,
+                Status = TableStatus.Occupied
+            };
+
+            applicationState.EmployeeAccount = new Employee
+            {
+                Id = 233,
+                FirstName = "Test Maria",
+                LastName = "No Name",
+                Position = EmployeePosition.Waiter
+            };
+            
             ActiveView.Hide();
             ActiveView = view;
 
