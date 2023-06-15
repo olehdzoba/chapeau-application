@@ -11,7 +11,7 @@ namespace ChapeauUI
         private LoginView loginView;
         private RestaurauntView restaurantView;
         private KitchenBarView kitchenBarView;
-        private BillingView billingView;
+        private PaymentView paymentView;
         private TableViewMenu tableViewMenu;
 
         public UserControl ActiveView { get; private set; }
@@ -25,7 +25,7 @@ namespace ChapeauUI
             tableViewMenu = new TableViewMenu(this);
             orderView = new OrderView(this);
             kitchenBarView = new KitchenBarView(this);
-            billingView = new BillingView(this);
+            paymentView = new PaymentView(this);
 
             ActiveView = loginView;
         }
@@ -64,7 +64,7 @@ namespace ChapeauUI
 
         public void ShowBillingView()
         {
-            ShowView(billingView);
+            ShowView(paymentView);
         }
 
         public void Logout()
@@ -87,7 +87,7 @@ namespace ChapeauUI
                 restaurantView,
                 tableViewMenu,
                 kitchenBarView,
-                billingView,
+                paymentView,
             };
 
             foreach (UserControl view in views)
