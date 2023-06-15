@@ -121,7 +121,7 @@ namespace ChapeauUI
         private void SetEmployeeDetails()
         {
             lblEmployeeName.Text = applicationState.EmployeeAccount.FullName;
-            lblEmployeeId.Text = $"Employee ID: {applicationState.EmployeeAccount.Id}";
+            lblEmployeeId.Text = $"Employee ID: {applicationState.EmployeeAccount.EmployeeNumber}";
         }
 
         private void SetViewTitle()

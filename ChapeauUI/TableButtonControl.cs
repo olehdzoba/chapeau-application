@@ -31,10 +31,22 @@ namespace ChapeauUI
             this.buttonTable = buttonTable;
         }
 
+        private void TableButtonControl_Load(object sender, EventArgs e)
+        {
+            SetTableNumber();
+            SetBackColor();
+            SetRunningOrders();
+        }
+
         public void RemoveSelection()
         {
             IsSelected = false;
             SetBackColor();
+        }
+
+        private void SetTableNumber()
+        {
+            Table_Number.Text = buttonTable.TableNumber.ToString();
         }
 
         private void SetBackColor()
@@ -47,18 +59,24 @@ namespace ChapeauUI
                 BackColor = Color.Red;
         }
 
-        public void DisplayOrderStatus(int preparedOrders, int runningOrders)
+        private void SetRunningOrders()
         {
-            if (preparedOrders > 0) PreparingLbl.Text = $"Bring {preparedOrders} orders";
+            int readyOrders = OrderService.CountOrderItemsByStatus(Table, OrderItemStatus.Ready);
+            int preparingOrders = OrderService.CountOrderItemsByStatus(Table, OrderItemStatus.Preparing);
+
+            if (readyOrders > 0)
+            {
+                ReadyLbl.Text = $"Bring {readyOrders} orders";
+                ReadyLbl.Show();
+            }
+            else ReadyLbl.Hide();
+
+            if (preparingOrders > 0)
+            {
+                PreparingLbl.Text = $"{preparingOrders} running.";
+                PreparingLbl.Show();
+            }
             else PreparingLbl.Hide();
-
-            if (runningOrders > 0) RunnnigLbl.Text = $"{runningOrders} running.";
-            else RunnnigLbl.Hide();
-        }
-
-        private void SetTableNumber()
-        {
-            Table_Number.Text = buttonTable.TableNumber.ToString();
         }
 
         private void TableButtonControl_Click(object sender, EventArgs e)
@@ -71,18 +89,11 @@ namespace ChapeauUI
             if (IsSelected)
             {
                 restaurauntView.SetSelectedTable(buttonTable);
-                restaurauntView.UpdateMenuButtons();
             }
             else
             {
                 restaurauntView.SetSelectedTable(null);
             }
-        }
-
-        private void TableButtonControl_Load(object sender, EventArgs e)
-        {
-            SetTableNumber();
-            SetBackColor();
         }
     }
 }

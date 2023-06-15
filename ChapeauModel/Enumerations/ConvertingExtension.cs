@@ -12,20 +12,10 @@ namespace ChapeauModel
         {
             switch (category)
             {
-                case MenuCategoryType.SoftDrinks: return "Soft drinks";
-                case MenuCategoryType.SpiritDrinks: return "Spirit drinks";
-                case MenuCategoryType.CoffeeTea: return "Coffee/Tea";
+                case MenuCategoryType.SoftDrinks: return "Soft";
+                case MenuCategoryType.SpiritDrinks: return "Spirit";
+                case MenuCategoryType.CoffeeTea: return "Coffee";
                 default: return category.ToString();
-            }
-        }
-
-        public static string ToDisplayString(this MenuItemType type)
-        {
-            switch (type)
-            {
-                case MenuItemType.NonAlcoholicDrink: return "Non-alcoholic drink";
-                case MenuItemType.AlcoholicDrink: return "Alcoholic drink";
-                default: return type.ToString();
             }
         }
     }

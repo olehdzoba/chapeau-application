@@ -29,8 +29,8 @@
         private void InitializeComponent()
         {
             Table_Number = new Label();
+            ReadyLbl = new Label();
             PreparingLbl = new Label();
-            RunnnigLbl = new Label();
             SuspendLayout();
             // 
             // Table_Number
@@ -47,33 +47,33 @@
             // 
             // PreparingLbl
             // 
-            PreparingLbl.AutoSize = true;
-            PreparingLbl.Location = new Point(2, 95);
-            PreparingLbl.Margin = new Padding(2, 0, 2, 0);
-            PreparingLbl.Name = "PreparingLbl";
-            PreparingLbl.Size = new Size(79, 20);
-            PreparingLbl.TabIndex = 1;
-            PreparingLbl.Text = "[Prepared]";
-            PreparingLbl.Visible = false;
-            PreparingLbl.Click += TableButtonControl_Click;
+            ReadyLbl.AutoSize = true;
+            ReadyLbl.Location = new Point(2, 95);
+            ReadyLbl.Margin = new Padding(2, 0, 2, 0);
+            ReadyLbl.Name = "PreparingLbl";
+            ReadyLbl.Size = new Size(79, 20);
+            ReadyLbl.TabIndex = 1;
+            ReadyLbl.Text = "[Prepared]";
+            ReadyLbl.Visible = false;
+            ReadyLbl.Click += TableButtonControl_Click;
             // 
             // RunnnigLbl
             // 
-            RunnnigLbl.AutoSize = true;
-            RunnnigLbl.Location = new Point(2, 115);
-            RunnnigLbl.Name = "RunnnigLbl";
-            RunnnigLbl.Size = new Size(73, 20);
-            RunnnigLbl.TabIndex = 2;
-            RunnnigLbl.Text = "[Running]";
-            RunnnigLbl.Visible = false;
+            PreparingLbl.AutoSize = true;
+            PreparingLbl.Location = new Point(2, 115);
+            PreparingLbl.Name = "RunnnigLbl";
+            PreparingLbl.Size = new Size(73, 20);
+            PreparingLbl.TabIndex = 2;
+            PreparingLbl.Text = "[Running]";
+            PreparingLbl.Visible = false;
             // 
             // TableButtonControl
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BorderStyle = BorderStyle.Fixed3D;
-            Controls.Add(RunnnigLbl);
             Controls.Add(PreparingLbl);
+            Controls.Add(ReadyLbl);
             Controls.Add(Table_Number);
             Margin = new Padding(29, 33, 29, 33);
             Name = "TableButtonControl";
@@ -87,7 +87,7 @@
         #endregion
 
         private Label Table_Number;
+        private Label ReadyLbl;
         private Label PreparingLbl;
-        private Label RunnnigLbl;
     }
 }

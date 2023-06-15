@@ -8,12 +8,30 @@ namespace ChapeauModel
 {
     public class Order
     {
-        public int Id { get; set; }
+        public int OrderId { get; set; }
+
         public DateTime PlacementTime { get; set; }
+
         public int EmployeeNumber { get; set; }
+
         public int TableId { get; set; }
+
         public int? BillId { get; set; }
+
         public List<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
+
+        public decimal TotalPrice
+        {
+            get
+            {
+                decimal totalPrice = 0;
+                foreach (OrderItem item in OrderItems)
+                {
+                    totalPrice += item.MenuItem.Price * item.Count;
+                }
+                return totalPrice;
+            }
+        }
 
         public List<OrderItem> FoodItems
         {
@@ -31,26 +49,13 @@ namespace ChapeauModel
             }
         }
 
-        public decimal TotalPrice
+        // in the kitchen/bar orders that are ready or served considered completed
+        public bool IsCompleted
         {
-            get
-            {
-                decimal totalPrice = 0;
-                foreach (OrderItem item in OrderItems)
-                {
-                    totalPrice += item.MenuItem.Price * item.Count;
-                }
-                return totalPrice;
-            }
+            get { return IsReady || IsServed;  }
         }
 
-        // in the kitchen/bar orders that are either ready or served considered completed
-        public bool IsAnyItemCompleted
-        {
-            get { return IsAnyItemReady || IsAnyItemServed;  }
-        }
-
-        public bool IsAnyItemPreparing
+        public bool IsPreparing
         {
             get 
             {
@@ -58,7 +63,7 @@ namespace ChapeauModel
             }
         }
 
-        public bool IsAnyItemReady
+        public bool IsReady
         {
             get
             {
@@ -66,7 +71,7 @@ namespace ChapeauModel
             }
         }
         
-        public bool IsAnyItemServed
+        public bool IsServed
         {
             get
             {
@@ -88,6 +93,61 @@ namespace ChapeauModel
             { 
                 return OrderItems.Any(orderItem => orderItem.MenuItem.Type != MenuItemType.Food);
             }
+        }
+
+        public Order ReplaceOrderItems(List<OrderItem> newOrderItems)
+        {
+            // creating new order to avoid errors with references
+            return new Order
+            {
+                OrderId = OrderId,
+                PlacementTime = PlacementTime,
+                TableId = TableId,
+                BillId = BillId,
+                OrderItems = newOrderItems,
+            };
+        }
+
+        public int AddMenuItem(MenuItem menuItem)
+        {
+            OrderItem? existingItem = OrderItems.Find(ordered => ordered.MenuItem.ItemId == menuItem.ItemId);
+
+            if (existingItem == null)
+            {
+                OrderItem orderItem = CreateOrderItem(menuItem);
+                OrderItems.Add(orderItem);
+                return 1;
+            }
+
+            UpdateExistingItem(existingItem, existingItem.Count + 1);
+            return existingItem.Count;
+        }
+
+        public int RemoveMenuItem(MenuItem menuItem)
+        {
+            OrderItem? existingItem = OrderItems.Find(ordered => ordered.MenuItem.ItemId == menuItem.ItemId);
+
+            if (existingItem == null) return 0;
+
+            UpdateExistingItem(existingItem, existingItem.Count - 1);
+            return existingItem.Count;
+        }
+
+        private OrderItem CreateOrderItem(MenuItem menuItem)
+        {
+            return new OrderItem()
+            {
+                MenuItem = menuItem,
+                Status = OrderItemStatus.Opened,
+                Count = 1,
+                Comment = ""
+            };
+        }
+
+        private void UpdateExistingItem(OrderItem existingItem, int newCount)
+        {
+            existingItem.Count = newCount;
+            if (existingItem.Count == 0) OrderItems.Remove(existingItem);
         }
     }
 }

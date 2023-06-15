@@ -109,7 +109,7 @@ namespace ChapeauUI
 
             applicationState.EmployeeAccount = new Employee
             {
-                Id = 233,
+                EmployeeNumber = 233,
                 FirstName = "Test Maria",
                 LastName = "No Name",
                 Position = EmployeePosition.Waiter

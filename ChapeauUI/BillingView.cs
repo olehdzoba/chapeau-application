@@ -57,15 +57,11 @@ namespace ChapeauUI
 
             DisplayOrderItems();
 
-            totalPrice = currentBill.CalculateTotalPrice();
-
-            decimal totalFoodNonAlcoholPrice = currentBill.CalculateTotalByItemType(MenuItemType.Food) +
-                                               currentBill.CalculateTotalByItemType(MenuItemType.NonAlcoholicDrink);
-            decimal totalAlcoholPrice = currentBill.CalculateTotalByItemType(MenuItemType.AlcoholicDrink);
+            totalPrice = currentBill.FinalOrder.TotalPrice;
 
             lblTotal.Text = totalPrice.ToString("c2");
-            lblFoodNonVat.Text = (totalFoodNonAlcoholPrice * 0.09m).ToString("c2");
-            lblAlcoholVat.Text = (totalAlcoholPrice * 0.25m).ToString("c2");
+            lblFoodNonVat.Text = currentBill.LowVat.ToString("c2");
+            lblAlcoholVat.Text = currentBill.HighVat.ToString("c2");
 
             lblBiling.Text = "Table: " + CurrentTable.TableNumber.ToString();
 
@@ -206,7 +202,7 @@ namespace ChapeauUI
 
         private void btnSplit_Click(object sender, EventArgs e)
         {
-            decimal totalPrice = currentBill.CalculateTotalPrice();
+            decimal totalPrice = currentBill.FinalOrder.TotalPrice;
 
             if (splitPartForm == null || splitPartForm.IsDisposed)
             {
@@ -234,14 +230,14 @@ namespace ChapeauUI
 
             if (cmbPaymentMethod.SelectedItem != null)
             {
-                currentBill.Type = cmbPaymentMethod.SelectedIndex switch
+                currentBill.PaymentType = cmbPaymentMethod.SelectedIndex switch
 
                 {
                     0 => PaymentType.Card,
                     1 => PaymentType.Cash,
                     _ => PaymentType.Cash
                 };
-                if (currentBill.Type == PaymentType.Cash && txtBoxCash.Text == String.Empty)
+                if (currentBill.PaymentType == PaymentType.Cash && txtBoxCash.Text == String.Empty)
                 { 
                     return;
                 }
@@ -250,16 +246,10 @@ namespace ChapeauUI
 
                 currentBill.TipAmount = tipAmount;
 
-                OrderDao orderDao = new OrderDao();
-                bool resCheckout = orderDao.SaveBill(currentBill);
-                if (resCheckout)
-                {
-                    MessageBox.Show("Payment successful!", "Payment", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-                else
-                {
-                    MessageBox.Show("Payment unsuccessful...", "Error", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
+                OrderService.SaveBill(currentBill);
+                
+                MessageBox.Show("Payment successful!");
+                
                 // Reset the currentBill object and other related data
                 currentBill = new Bill();
                 listBill.Items.Clear();

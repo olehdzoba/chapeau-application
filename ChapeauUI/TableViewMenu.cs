@@ -141,7 +141,7 @@ namespace ChapeauUI
         {
             if (applicationState.CurrentTable == null) return;
 
-            OrderService.ServedButtonCheck(applicationState.CurrentTable);
+            OrderService.ServeTableOrders(applicationState.CurrentTable);
             RenderOrderItems();
         }
 

@@ -10,6 +10,8 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using ChapeauModel;
 using ChapeauService;
+using Timer = System.Windows.Forms.Timer;
+
 
 namespace ChapeauUI
 {
@@ -20,17 +22,29 @@ namespace ChapeauUI
 
         private Table selectedTable;
         private List<TableButtonControl> tableButtonControls = new List<TableButtonControl>();
+        private Timer refreshTimer = new Timer();
+        private bool isRefreshing = false;
 
         public RestaurauntView(ChapeauLayout chapeaLayout)
         {
             InitializeComponent();
             this.chapeaLayout = chapeaLayout;
         }
+        
+        private void RestaurauntView_VisibleChanged(object sender, EventArgs e)
+        {
+            if (!Visible) return;
+            SetEmployeeFullname();
+            SetSelectedTable(null);
 
-        public void SetSelectedTable(Table table)
+            RenderTables();
+        }
+
+        public void SetSelectedTable(Table? table)
         {
             selectedTable = table;
             applicationState.CurrentTable = selectedTable;
+            UpdateMenuButtons();
         }
 
         public void DeselectAllTables()
@@ -41,27 +55,32 @@ namespace ChapeauUI
             }
         }
 
-        public void UpdateMenuButtons()
+        private void RenderTables()
         {
-            if (selectedTable.Status == TableStatus.Free)
+            if (chapeaLayout.ActiveView != this) return;
+
+            List<Table> tables = TableService.GetTables();
+            flowLayoutTables.Controls.Clear();
+
+            foreach (Table table in tables)
             {
-                Freebtn.Enabled = false;
-                Occupybtn.Enabled = true;
-                Checkoutbtn.Enabled = false;
-                Statusbtn.Enabled = false;
-                TakeOrderBtn.Enabled = false;
-            }
-            if (selectedTable.Status == TableStatus.Occupied)
-            {
-                Occupybtn.Enabled = false;
-                Freebtn.Enabled = true;
-                Checkoutbtn.Enabled = true;
-                Statusbtn.Enabled = true;
-                TakeOrderBtn.Enabled = true;
+                TableButtonControl tableButtonControl = new TableButtonControl(this, table);
+                flowLayoutTables.Controls.Add(tableButtonControl);
+                tableButtonControls.Add(tableButtonControl);
             }
         }
 
-        private void DisableAllButtons()
+        private void StartRefreshing()
+        {
+            if (isRefreshing) return;
+            isRefreshing = true;
+
+            refreshTimer.Start();
+            refreshTimer.Interval = 5000;
+            refreshTimer.Tick += (s, e) => RenderTables();
+        }
+
+        private void UpdateMenuButtons()
         {
             if (selectedTable == null)
             {
@@ -71,60 +90,27 @@ namespace ChapeauUI
                 Checkoutbtn.Enabled = false;
                 TakeOrderBtn.Enabled = false;
             }
-        }
-
-        private void RestaurauntView_VisibleChanged(object sender, EventArgs e)
-        {
-            if (!Visible) return;
-            SetEmployeeFullname();
-            DisableAllButtons();
-            RenderTables();
+            else if (selectedTable.Status == TableStatus.Free)
+            {
+                Freebtn.Enabled = false;
+                Occupybtn.Enabled = true;
+                Checkoutbtn.Enabled = false;
+                Statusbtn.Enabled = false;
+                TakeOrderBtn.Enabled = false;
+            }
+            else if (selectedTable.Status == TableStatus.Occupied)
+            {
+                Occupybtn.Enabled = false;
+                Freebtn.Enabled = true;
+                Checkoutbtn.Enabled = true;
+                Statusbtn.Enabled = true;
+                TakeOrderBtn.Enabled = true;
+            }
         }
 
         private void SetEmployeeFullname()
         {
             NameLbl.Text = applicationState.EmployeeAccount.FullName;
-        }
-
-        private void RenderTables()
-        {
-            flowLayoutTables.Controls.Clear();
-            List<Table> tables = TableService.GetTables();
-
-            foreach (Table table in tables)
-            {
-                TableButtonControl tableButtonControl = new TableButtonControl(this, table);
-                flowLayoutTables.Controls.Add(tableButtonControl);
-                tableButtonControls.Add(tableButtonControl);
-                CheckReadyOrders(tableButtonControl);
-            }
-        }
-
-        private void CheckReadyOrders(TableButtonControl tableButtonControl)
-        {
-            if (applicationState.CurrentTable == null) return;
-
-            List<Order> openOrders = OrderService.GetOpenOrders(tableButtonControl.Table);
-
-            int readyOrders = 0;
-            int preparingOrders = 0;
-
-            foreach (Order order in openOrders)
-            {
-                foreach (OrderItem item in order.OrderItems)
-                {
-                    if (item.Status == OrderItemStatus.Ready)
-                    {
-                        readyOrders++;
-                    }
-                    if (item.Status == OrderItemStatus.Preparing)
-                    {
-                        preparingOrders++;
-                    }
-                }
-            }
-
-            tableButtonControl.DisplayOrderStatus(readyOrders, preparingOrders);
         }
 
         private void Freebtn_Click(object sender, EventArgs e)

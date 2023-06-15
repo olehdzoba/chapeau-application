@@ -33,7 +33,7 @@ namespace ChapeauUI
         {
             StartOrderTimer();
 
-            if (Order.IsAnyItemCompleted)
+            if (Order.IsCompleted)
             {
                 btnStart.Hide();
                 btnReadyToServe.Hide();
@@ -72,23 +72,14 @@ namespace ChapeauUI
             }
         }
 
-        private void SetOrderItemsStatus(OrderItemStatus status)
-        {
-            foreach (OrderItem orderItem in Order.OrderItems)
-            {
-                orderItem.Status = status;
-                OrderService.UpdateOrderItemsStatus(orderItem);
-            }
-        }
-
         private void UpdateCardStatus()
         {
-            if (Order.IsAnyItemPreparing)
+            if (Order.IsPreparing)
             {
                 flowOrder.BackColor = Color.Yellow;
                 lblOrderStatus.Text = "Order (Preparing)";
             }
-            else if (Order.IsAnyItemCompleted)
+            else if (Order.IsCompleted)
             {
                 flowOrder.BackColor = SystemColors.Control;
                 lblOrderStatus.Text = "Order (Completed)";
@@ -102,7 +93,7 @@ namespace ChapeauUI
 
         private void DisplayWaitingTime()
         {
-            if (Order.IsAnyItemCompleted)
+            if (Order.IsCompleted)
             {
                 lblWaitingTime.Text = $"Placed at {Order.PlacementTime:HH:mm}";
             }
@@ -115,7 +106,7 @@ namespace ChapeauUI
 
         private void UpdateCardButtons()
         {
-            if (Order.IsAnyItemPreparing)
+            if (Order.IsPreparing)
             {
                 btnStart.Enabled = false;
                 btnReadyToServe.Enabled = true;
@@ -129,7 +120,7 @@ namespace ChapeauUI
 
         private void BtnStart_Click(object sender, EventArgs e)
         {
-            SetOrderItemsStatus(OrderItemStatus.Preparing);
+            OrderService.UpdateOrderStatus(Order, OrderItemStatus.Opened, OrderItemStatus.Preparing);
 
             // re-render to display that order is being prepared
             RenderOrderCard();
@@ -137,7 +128,7 @@ namespace ChapeauUI
 
         private void BtnReadyToServe_Click(object sender, EventArgs e)
         {
-            SetOrderItemsStatus(OrderItemStatus.Ready);
+            OrderService.UpdateOrderStatus(Order, OrderItemStatus.Preparing, OrderItemStatus.Ready);
 
             // once order is ready it is removed so no need to re-render
             kitchenBarView.TriggerOrderReady(Order);
