@@ -95,7 +95,6 @@
             // 
             // EnterBtn
             // 
-            EnterBtn.BackColor = SystemColors.ActiveCaption;
             EnterBtn.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
             EnterBtn.Location = new Point(475, 341);
             EnterBtn.Margin = new Padding(3, 4, 3, 4);

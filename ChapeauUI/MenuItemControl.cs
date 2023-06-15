@@ -1,5 +1,6 @@
 ﻿using ChapeauModel;
 using System.Windows.Forms;
+using System.Xml.Linq;
 
 namespace ChapeauUI
 {
@@ -7,66 +8,83 @@ namespace ChapeauUI
     {
         const string CommentPrefix = "      - ";
 
-        private MenuItem menuItem;
-        public int currentCount;
-        private OrderView? orderView;
+        private OrderView orderView;
+        private bool isWithinOrder;
+
+        public int CurrentCount { get; private set; }
+
+        public string Comment { get; private set; }
+
+        public MenuItem MenuItem { get; private set; }
 
         public MenuItemControl(
+            OrderView orderView,
             MenuItem menuItem,
             int initialCount,
             string comment,
-            int parentWidth,
-            bool isWithinOrder,
-            OrderView? orderView = null)
+            bool isWithinOrder
+        )
         {
             InitializeComponent();
             this.orderView = orderView;
-            this.menuItem = menuItem;
-            this.currentCount = initialCount;
+            this.isWithinOrder = isWithinOrder;
+            
+            CurrentCount = initialCount;
+            Comment = comment;
+            this.MenuItem = menuItem;
+        }
 
-            bool isOutOfStock = menuItem.StockQuantity == 0;
+        private void MenuItemControl_Load(object sender, EventArgs e)
+        {
+            SetWidth();
+            SetMenuItemDetails();
+            HandleComment();
+            HandleOutOfStock();
 
-            Tag = menuItem;
-
-            lblItemName.Text = isWithinOrder ? menuItem.ShortName : menuItem.Name;
-            lblPrice.Text = menuItem.Price.ToString("c2");
-            lblCount.Text = initialCount.ToString();
-
-            Width = parentWidth - 10;
-            lblItemName.MaximumSize = new Size(lblPrice.Location.X, 0);
-
-            if (comment == null || comment.Length == 0) flowContainer.Controls.Remove(lblComment);
-            else lblComment.Text = CommentPrefix + comment;
-
-            // if parent not given remove controls (increase, decrease)
-            if (orderView == null || isOutOfStock)
-            {
-                Controls.Remove(btnDecreaseCount);
-                Controls.Remove(btnIncreaseCount);
-            }
-
-            if (isOutOfStock)
-            {
-                Controls.Remove(lblCount);
-                lblPrice.Text = "Out of stock";
-            }
-
-            // allow selecting menu item (for taking comments)
-            if (isWithinOrder)
-            {
-                AttachClickEvent(this);
-            }
+            // allow selecting menu item (when taking comments)
+            if (isWithinOrder) AttachClickEvent(this);
         }
 
         public void SetUpdatedCount(int newCount)
         {
-            currentCount = newCount;
-            lblCount.Text = currentCount.ToString();
+            CurrentCount = newCount;
+            lblCount.Text = CurrentCount.ToString();
         }
 
-        public void Deselect()
+        public void RemoveSelection()
         {
             BackColor = SystemColors.ControlLight;
+        }
+
+        private void SetMenuItemDetails()
+        {
+            lblItemName.Text = isWithinOrder ? MenuItem.ShortName : MenuItem.Name;
+            lblPrice.Text = MenuItem.Price.ToString("c2");
+            lblCount.Text = CurrentCount.ToString();
+        }
+
+        private void SetWidth()
+        {
+            lblItemName.MaximumSize = new Size(lblPrice.Location.X, 0);
+            Width = Parent.Width - 10;
+        }
+
+        private void HandleComment()
+        {
+            if (Comment == null || Comment.Length == 0) flowContainer.Controls.Remove(lblComment);
+            else lblComment.Text = CommentPrefix + Comment;
+        }
+
+        private void HandleOutOfStock()
+        {
+            if (MenuItem.StockQuantity == 0)
+            {
+                Controls.Remove(btnDecreaseCount);
+                Controls.Remove(btnIncreaseCount);
+                Controls.Remove(lblCount);
+
+                lblPrice.Text = "Out of stock";
+            }
         }
 
         private void AttachClickEvent(Control parentControl)
@@ -85,37 +103,31 @@ namespace ChapeauUI
         private void UpdateCount(int newCount)
         {
             if (newCount < 0) return;
-            if (newCount > menuItem.StockQuantity)
+            if (newCount > MenuItem.StockQuantity)
             {
-                MessageBox.Show($"Only {menuItem.StockQuantity} available in the stock!");
+                MessageBox.Show($"Only {MenuItem.StockQuantity} available in the stock!");
                 return;
             }
 
-            // if orderView is not passed the button is deleted
-            if (orderView == null) throw new Exception("You forgot to pass orderView!");
-            orderView.UpdateOrderedItem(menuItem, newCount > currentCount);
+            orderView.UpdateOrderedItem(MenuItem, newCount > CurrentCount);
 
             SetUpdatedCount(newCount);
         }
 
         private void btnDecreaseCount_Click(object sender, EventArgs e)
         {
-            UpdateCount(currentCount - 1);
+            UpdateCount(CurrentCount - 1);
         }
 
         private void btnIncreaseCount_Click(object sender, EventArgs e)
         {
-            UpdateCount(currentCount + 1);
+            UpdateCount(CurrentCount + 1);
         }
 
         private void MenuItemControl_Click(object sender, EventArgs e)
         {
             BackColor = SystemColors.ActiveCaption;
-
-            // can be triggered only within the order list (orderView must be passed)
-            if (orderView == null) throw new Exception("You forgot to pass orderView!");
-
-            orderView.TriggerSelectItem(menuItem);
+            orderView.TriggerSelectItem(MenuItem);
         }
     }
 }

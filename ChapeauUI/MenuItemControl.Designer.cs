@@ -74,7 +74,7 @@
             // btnIncreaseCount
             // 
             btnIncreaseCount.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnIncreaseCount.BackColor = SystemColors.MenuHighlight;
+            btnIncreaseCount.BackColor = SystemColors.Highlight;
             btnIncreaseCount.FlatStyle = FlatStyle.Flat;
             btnIncreaseCount.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
             btnIncreaseCount.ForeColor = Color.White;
@@ -89,7 +89,7 @@
             // btnDecreaseCount
             // 
             btnDecreaseCount.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnDecreaseCount.BackColor = SystemColors.MenuHighlight;
+            btnDecreaseCount.BackColor = SystemColors.Highlight;
             btnDecreaseCount.FlatStyle = FlatStyle.Flat;
             btnDecreaseCount.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
             btnDecreaseCount.ForeColor = Color.White;
@@ -136,6 +136,7 @@
             Controls.Add(btnDecreaseCount);
             Name = "MenuItemControl";
             Size = new Size(479, 48);
+            Load += MenuItemControl_Load;
             flowContainer.ResumeLayout(false);
             flowContainer.PerformLayout();
             ResumeLayout(false);
