@@ -42,17 +42,6 @@ namespace ChapeauDAL
 
             return employee;
         }
-
-        public Employee GetEmployeeByNumber(int employeeNumber)
-        {
-            string query = @"SELECT EmployeeNumber, FirstName, LastName, Position, PasswordHash FROM EMPLOYEES 
-                                WHERE EmployeeNumber = @EmployeeNumber";
-
-            SqlParameter parameter = new SqlParameter("@EmployeeNumber", employeeNumber);
-            DataTable dataTable = ExecuteSelectQuery(query, parameter);
-
-            return ReadTables(dataTable);
-        }
     }
 }
 
