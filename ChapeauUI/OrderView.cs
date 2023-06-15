@@ -97,7 +97,7 @@ namespace ChapeauUI
 
         private void RenderCategoryButtons(MenuCardType menuCard)
         {
-            List<MenuCategoryType> menuCategories = MenuCategoryService.GetCardCategories(menuCard);
+            List<MenuCategoryType> menuCategories = MenuService.GetCardCategories(menuCard);
 
             flowCategoryButtons.Controls.Clear();
 
@@ -121,7 +121,7 @@ namespace ChapeauUI
 
         private void RenderMenuItems(MenuCardType menuCard, MenuCategoryType menuCategory)
         {
-            List<MenuItem> menuItems = MenuItemService.GetByCardAndCategory(menuCard, menuCategory);
+            List<MenuItem> menuItems = MenuService.GetByCardAndCategory(menuCard, menuCategory);
 
             flowMenu.Controls.Clear();
 
