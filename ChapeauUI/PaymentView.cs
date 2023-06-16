@@ -21,7 +21,7 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace ChapeauUI
 {
-    public partial class BillingView : UserControl
+    public partial class PaymentView : UserControl
     {
         decimal totalPrice = 0;
         private ChapeauLayout layout;
@@ -29,7 +29,7 @@ namespace ChapeauUI
         private SplitPart splitPartForm;
         private int billIdCounter = 1;
         public Table CurrentTable { get; set; }
-        public BillingView(ChapeauLayout layout)
+        public PaymentView(ChapeauLayout layout)
         {
             this.layout = layout;
             InitializeComponent();
