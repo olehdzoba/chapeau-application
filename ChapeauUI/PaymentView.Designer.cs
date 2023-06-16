@@ -1,6 +1,6 @@
 ﻿namespace ChapeauUI
 {
-    partial class BillingView
+    partial class PaymentView
     {
         /// <summary> 
         /// Required designer variable.

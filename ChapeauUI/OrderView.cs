@@ -117,7 +117,7 @@ namespace ChapeauUI
             {
                 int initialCount = currentOrder.CountMenuItems(menuItem);
 
-                MenuItemControl menuItemControl = new MenuItemControl(menuItem, initialCount, "", flowMenu.Width, false, this);
+                MenuItemControl menuItemControl = new MenuItemControl(this, menuItem, initialCount, "", false);
                 flowMenu.Controls.Add(menuItemControl);
             }
         }
@@ -127,9 +127,9 @@ namespace ChapeauUI
             flowOrder.Controls.Clear();
             btnComment.Enabled = false;
 
-            foreach (OrderItem item in currentOrder.OrderItems)
+            foreach (OrderItem orderItem in currentOrder.OrderItems)
             {
-                MenuItemControl orderedItem = new MenuItemControl(item.MenuItem, item.Count, item.Comment, flowOrder.Width, true, this);
+                MenuItemControl orderedItem = new MenuItemControl(this, orderItem.MenuItem, orderItem.Count, orderItem.Comment, true);
                 flowOrder.Controls.Add(orderedItem);
             }
         }
