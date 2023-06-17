@@ -219,10 +219,8 @@ namespace ChapeauUI
 
         private void btnBack_Click(object sender, EventArgs e)
         {
-            //RedirectBack();
+            chapeauLayout.ShowTableStatusView();
         }
-
-
 
         private void btnPay_Click(object sender, EventArgs e)
         {
