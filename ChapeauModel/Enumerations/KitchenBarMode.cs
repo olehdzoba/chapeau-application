@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ChapeauModel.Enumerations
 {
-    public enum ViewMode
+    public enum KitchenBarMode
     {
         Kitchen,
         Bar

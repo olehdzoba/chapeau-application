@@ -1,6 +1,6 @@
 ﻿namespace ChapeauUI
 {
-    partial class BillingView
+    partial class PaymentView
     {
         /// <summary> 
         /// Required designer variable.
@@ -25,14 +25,12 @@
         {
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.label15 = new System.Windows.Forms.Label();
-            this.label14 = new System.Windows.Forms.Label();
             this.btnSplit = new System.Windows.Forms.Button();
             this.lblRestWithCard = new System.Windows.Forms.Label();
-            this.label12 = new System.Windows.Forms.Label();
-            this.label6 = new System.Windows.Forms.Label();
+            this.lblPRWCtext = new System.Windows.Forms.Label();
+            this.lblFoodNonVat = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
+            this.lblAlcoholVat = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.btnChangeAsTIP = new System.Windows.Forms.Button();
             this.lblChange = new System.Windows.Forms.Label();
@@ -42,7 +40,7 @@
             this.label8 = new System.Windows.Forms.Label();
             this.txtBoxCash = new System.Windows.Forms.TextBox();
             this.txtBoxTIP = new System.Windows.Forms.TextBox();
-            this.label3 = new System.Windows.Forms.Label();
+            this.lblTotal = new System.Windows.Forms.Label();
             this.listBill = new System.Windows.Forms.ListView();
             this.clmnDish = new System.Windows.Forms.ColumnHeader();
             this.clmnQuantity = new System.Windows.Forms.ColumnHeader();
@@ -52,8 +50,8 @@
             this.cmbPaymentMethod = new System.Windows.Forms.ComboBox();
             this.btnPay = new System.Windows.Forms.Button();
             this.btnFeedback = new System.Windows.Forms.Button();
-            this.lblBling = new System.Windows.Forms.Label();
-            this.btnBack2 = new System.Windows.Forms.Button();
+            this.lblBiling = new System.Windows.Forms.Label();
+            this.btnBack = new System.Windows.Forms.Button();
             this.panel2.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -66,14 +64,12 @@
             // 
             // panel2
             // 
-            this.panel2.Controls.Add(this.label15);
-            this.panel2.Controls.Add(this.label14);
             this.panel2.Controls.Add(this.btnSplit);
             this.panel2.Controls.Add(this.lblRestWithCard);
-            this.panel2.Controls.Add(this.label12);
-            this.panel2.Controls.Add(this.label6);
+            this.panel2.Controls.Add(this.lblPRWCtext);
+            this.panel2.Controls.Add(this.lblFoodNonVat);
             this.panel2.Controls.Add(this.label5);
-            this.panel2.Controls.Add(this.label7);
+            this.panel2.Controls.Add(this.lblAlcoholVat);
             this.panel2.Controls.Add(this.label4);
             this.panel2.Controls.Add(this.btnChangeAsTIP);
             this.panel2.Controls.Add(this.lblChange);
@@ -83,7 +79,7 @@
             this.panel2.Controls.Add(this.label8);
             this.panel2.Controls.Add(this.txtBoxCash);
             this.panel2.Controls.Add(this.txtBoxTIP);
-            this.panel2.Controls.Add(this.label3);
+            this.panel2.Controls.Add(this.lblTotal);
             this.panel2.Controls.Add(this.listBill);
             this.panel2.Controls.Add(this.label1);
             this.panel2.Controls.Add(this.label2);
@@ -92,33 +88,15 @@
             this.panel2.Controls.Add(this.btnFeedback);
             this.panel2.Location = new System.Drawing.Point(0, 47);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(1121, 644);
+            this.panel2.Size = new System.Drawing.Size(1070, 647);
             this.panel2.TabIndex = 0;
-            // 
-            // label15
-            // 
-            this.label15.AutoSize = true;
-            this.label15.Location = new System.Drawing.Point(656, 513);
-            this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(21, 15);
-            this.label15.TabIndex = 23;
-            this.label15.Text = "[0]";
-            // 
-            // label14
-            // 
-            this.label14.AutoSize = true;
-            this.label14.Location = new System.Drawing.Point(17, 513);
-            this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(89, 15);
-            this.label14.TabIndex = 22;
-            this.label14.Text = "Amount payed:";
             // 
             // btnSplit
             // 
             this.btnSplit.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.btnSplit.Location = new System.Drawing.Point(558, 547);
+            this.btnSplit.Location = new System.Drawing.Point(535, 484);
             this.btnSplit.Name = "btnSplit";
-            this.btnSplit.Size = new System.Drawing.Size(249, 82);
+            this.btnSplit.Size = new System.Drawing.Size(226, 82);
             this.btnSplit.TabIndex = 21;
             this.btnSplit.Text = "Split";
             this.btnSplit.UseVisualStyleBackColor = true;
@@ -128,52 +106,52 @@
             // 
             this.lblRestWithCard.AutoSize = true;
             this.lblRestWithCard.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.lblRestWithCard.Location = new System.Drawing.Point(870, 255);
+            this.lblRestWithCard.Location = new System.Drawing.Point(964, 304);
             this.lblRestWithCard.Name = "lblRestWithCard";
             this.lblRestWithCard.Size = new System.Drawing.Size(22, 15);
             this.lblRestWithCard.TabIndex = 20;
             this.lblRestWithCard.Text = "[0]";
             // 
-            // label12
+            // lblPRWCtext
             // 
-            this.label12.AutoSize = true;
-            this.label12.Location = new System.Drawing.Point(704, 255);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(103, 15);
-            this.label12.TabIndex = 19;
-            this.label12.Text = "Pay rest with card:";
+            this.lblPRWCtext.AutoSize = true;
+            this.lblPRWCtext.Location = new System.Drawing.Point(798, 304);
+            this.lblPRWCtext.Name = "lblPRWCtext";
+            this.lblPRWCtext.Size = new System.Drawing.Size(103, 15);
+            this.lblPRWCtext.TabIndex = 19;
+            this.lblPRWCtext.Text = "Pay rest with card:";
             // 
-            // label6
+            // lblFoodNonVat
             // 
-            this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(656, 448);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(21, 15);
-            this.label6.TabIndex = 10;
-            this.label6.Text = "[0]";
+            this.lblFoodNonVat.AutoSize = true;
+            this.lblFoodNonVat.Location = new System.Drawing.Point(651, 411);
+            this.lblFoodNonVat.Name = "lblFoodNonVat";
+            this.lblFoodNonVat.Size = new System.Drawing.Size(21, 15);
+            this.lblFoodNonVat.TabIndex = 10;
+            this.lblFoodNonVat.Text = "[0]";
             // 
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(17, 478);
+            this.label5.Location = new System.Drawing.Point(23, 441);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(73, 15);
             this.label5.TabIndex = 9;
             this.label5.Text = "Alcohol VAT:";
             // 
-            // label7
+            // lblAlcoholVat
             // 
-            this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(656, 478);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(21, 15);
-            this.label7.TabIndex = 11;
-            this.label7.Text = "[0]";
+            this.lblAlcoholVat.AutoSize = true;
+            this.lblAlcoholVat.Location = new System.Drawing.Point(651, 441);
+            this.lblAlcoholVat.Name = "lblAlcoholVat";
+            this.lblAlcoholVat.Size = new System.Drawing.Size(21, 15);
+            this.lblAlcoholVat.TabIndex = 11;
+            this.lblAlcoholVat.Text = "[0]";
             // 
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(17, 448);
+            this.label4.Location = new System.Drawing.Point(23, 411);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(59, 15);
             this.label4.TabIndex = 8;
@@ -182,9 +160,9 @@
             // btnChangeAsTIP
             // 
             this.btnChangeAsTIP.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.btnChangeAsTIP.Location = new System.Drawing.Point(282, 547);
+            this.btnChangeAsTIP.Location = new System.Drawing.Point(296, 484);
             this.btnChangeAsTIP.Name = "btnChangeAsTIP";
-            this.btnChangeAsTIP.Size = new System.Drawing.Size(261, 82);
+            this.btnChangeAsTIP.Size = new System.Drawing.Size(238, 82);
             this.btnChangeAsTIP.TabIndex = 18;
             this.btnChangeAsTIP.Text = "Change as TIP";
             this.btnChangeAsTIP.UseVisualStyleBackColor = true;
@@ -194,7 +172,7 @@
             // 
             this.lblChange.AutoSize = true;
             this.lblChange.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.lblChange.Location = new System.Drawing.Point(870, 295);
+            this.lblChange.Location = new System.Drawing.Point(964, 344);
             this.lblChange.Name = "lblChange";
             this.lblChange.Size = new System.Drawing.Size(22, 15);
             this.lblChange.TabIndex = 17;
@@ -203,7 +181,7 @@
             // label11
             // 
             this.label11.AutoSize = true;
-            this.label11.Location = new System.Drawing.Point(704, 295);
+            this.label11.Location = new System.Drawing.Point(798, 344);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(96, 15);
             this.label11.TabIndex = 16;
@@ -212,7 +190,7 @@
             // label10
             // 
             this.label10.AutoSize = true;
-            this.label10.Location = new System.Drawing.Point(705, 177);
+            this.label10.Location = new System.Drawing.Point(799, 226);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(36, 15);
             this.label10.TabIndex = 15;
@@ -229,7 +207,7 @@
             // label8
             // 
             this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(704, 135);
+            this.label8.Location = new System.Drawing.Point(798, 184);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(26, 15);
             this.label8.TabIndex = 13;
@@ -238,7 +216,7 @@
             // txtBoxCash
             // 
             this.txtBoxCash.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtBoxCash.Location = new System.Drawing.Point(790, 175);
+            this.txtBoxCash.Location = new System.Drawing.Point(884, 224);
             this.txtBoxCash.Name = "txtBoxCash";
             this.txtBoxCash.Size = new System.Drawing.Size(110, 23);
             this.txtBoxCash.TabIndex = 11;
@@ -247,20 +225,20 @@
             // txtBoxTIP
             // 
             this.txtBoxTIP.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtBoxTIP.Location = new System.Drawing.Point(790, 133);
+            this.txtBoxTIP.Location = new System.Drawing.Point(884, 182);
             this.txtBoxTIP.Name = "txtBoxTIP";
             this.txtBoxTIP.Size = new System.Drawing.Size(110, 23);
             this.txtBoxTIP.TabIndex = 10;
             // 
-            // label3
+            // lblTotal
             // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label3.Location = new System.Drawing.Point(656, 409);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(22, 15);
-            this.label3.TabIndex = 9;
-            this.label3.Text = "[0]";
+            this.lblTotal.AutoSize = true;
+            this.lblTotal.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            this.lblTotal.Location = new System.Drawing.Point(651, 379);
+            this.lblTotal.Name = "lblTotal";
+            this.lblTotal.Size = new System.Drawing.Size(22, 15);
+            this.lblTotal.TabIndex = 9;
+            this.lblTotal.Text = "[0]";
             // 
             // listBill
             // 
@@ -268,10 +246,10 @@
             this.clmnDish,
             this.clmnQuantity,
             this.clmnPrice});
-            this.listBill.Location = new System.Drawing.Point(12, 10);
+            this.listBill.Location = new System.Drawing.Point(23, 10);
             this.listBill.MultiSelect = false;
             this.listBill.Name = "listBill";
-            this.listBill.Size = new System.Drawing.Size(671, 381);
+            this.listBill.Size = new System.Drawing.Size(749, 359);
             this.listBill.TabIndex = 0;
             this.listBill.UseCompatibleStateImageBehavior = false;
             this.listBill.View = System.Windows.Forms.View.Details;
@@ -279,7 +257,7 @@
             // clmnDish
             // 
             this.clmnDish.Text = "Dish";
-            this.clmnDish.Width = 450;
+            this.clmnDish.Width = 500;
             // 
             // clmnQuantity
             // 
@@ -295,7 +273,7 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label1.Location = new System.Drawing.Point(17, 409);
+            this.label1.Location = new System.Drawing.Point(23, 379);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(83, 15);
             this.label1.TabIndex = 3;
@@ -305,7 +283,7 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.label2.Location = new System.Drawing.Point(705, 10);
+            this.label2.Location = new System.Drawing.Point(798, 29);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(128, 21);
             this.label2.TabIndex = 8;
@@ -318,7 +296,7 @@
             this.cmbPaymentMethod.Items.AddRange(new object[] {
             "Card",
             "Cash"});
-            this.cmbPaymentMethod.Location = new System.Drawing.Point(705, 41);
+            this.cmbPaymentMethod.Location = new System.Drawing.Point(799, 90);
             this.cmbPaymentMethod.Name = "cmbPaymentMethod";
             this.cmbPaymentMethod.Size = new System.Drawing.Size(195, 38);
             this.cmbPaymentMethod.TabIndex = 7;
@@ -327,50 +305,56 @@
             // btnPay
             // 
             this.btnPay.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.btnPay.Location = new System.Drawing.Point(824, 547);
+            this.btnPay.Location = new System.Drawing.Point(277, 370);
             this.btnPay.Name = "btnPay";
-            this.btnPay.Size = new System.Drawing.Size(276, 82);
+            this.btnPay.Size = new System.Drawing.Size(246, 82);
             this.btnPay.TabIndex = 6;
             this.btnPay.Text = "PAY";
             this.btnPay.UseVisualStyleBackColor = true;
+            this.btnPay.Click += new System.EventHandler(this.btnPay_Click);
             // 
             // btnFeedback
             // 
             this.btnFeedback.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.btnFeedback.Location = new System.Drawing.Point(6, 547);
+            this.btnFeedback.Location = new System.Drawing.Point(49, 484);
             this.btnFeedback.Name = "btnFeedback";
-            this.btnFeedback.Size = new System.Drawing.Size(261, 82);
+            this.btnFeedback.Size = new System.Drawing.Size(241, 82);
             this.btnFeedback.TabIndex = 5;
             this.btnFeedback.Text = "Feedback";
             this.btnFeedback.UseVisualStyleBackColor = true;
             this.btnFeedback.Click += new System.EventHandler(this.btnFeedback_Click);
             // 
-            // lblBling
+            // lblBiling
             // 
-            this.lblBling.AutoSize = true;
-            this.lblBling.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.lblBling.Location = new System.Drawing.Point(452, 0);
-            this.lblBling.Name = "lblBling";
-            this.lblBling.Size = new System.Drawing.Size(71, 30);
-            this.lblBling.TabIndex = 9;
-            this.lblBling.Text = "Billing";
+            this.lblBiling.AutoSize = true;
+            this.lblBiling.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.lblBiling.Location = new System.Drawing.Point(452, 0);
+            this.lblBiling.Name = "lblBiling";
+            this.lblBiling.Size = new System.Drawing.Size(71, 30);
+            this.lblBiling.TabIndex = 9;
+            this.lblBiling.Text = "Billing";
             // 
-            // btnBack2
+            // btnBack
             // 
-            this.btnBack2.Location = new System.Drawing.Point(6, 9);
-            this.btnBack2.Name = "btnBack2";
-            this.btnBack2.Size = new System.Drawing.Size(86, 32);
-            this.btnBack2.TabIndex = 10;
-            this.btnBack2.Text = "Back";
-            this.btnBack2.UseVisualStyleBackColor = true;
+            this.btnBack.Location = new System.Drawing.Point(6, 9);
+            this.btnBack.Name = "btnBack";
+            this.btnBack.Size = new System.Drawing.Size(86, 32);
+            this.btnBack.TabIndex = 10;
+            this.btnBack.Text = "Back";
+            this.btnBack.UseVisualStyleBackColor = true;
+            this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
             // 
             // BillingView
             // 
-            this.Controls.Add(this.btnBack2);
-            this.Controls.Add(this.lblBling);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.AutoSize = true;
+            this.Controls.Add(this.btnBack);
+            this.Controls.Add(this.lblBiling);
             this.Controls.Add(this.panel2);
+            this.MinimumSize = new System.Drawing.Size(1150, 700);
             this.Name = "BillingView";
-            this.Size = new System.Drawing.Size(1121, 691);
+            this.Size = new System.Drawing.Size(1150, 750);
             this.Load += new System.EventHandler(this.BillingView_Load);
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
@@ -388,10 +372,10 @@
         private Panel panel1;
         private Panel panel2;
         private Button btnFeedback;
-        private Label lblBling;
+        private Label lblBiling;
         private Button btnPay;
         private Label label1;
-        private Button btnBack2;
+        private Button btnBack;
         private ListView listBill;
         private ColumnHeader clmnDish;
         private ColumnHeader clmnQuantity;
@@ -400,9 +384,9 @@
         private ComboBox cmbPaymentMethod;
         private Label label5;
         private Label label4;
-        private Label label3;
-        private Label label7;
-        private Label label6;
+        private Label lblTotal;
+        private Label lblAlcoholVat;
+        private Label lblFoodNonVat;
         private Label label8;
         private TextBox txtBoxCash;
         private TextBox txtBoxTIP;
@@ -412,10 +396,8 @@
         private Label lblChange;
         private Label label11;
         private Label lblRestWithCard;
-        private Label label12;
+        private Label lblPRWCtext;
         private Button btnSplit;
-        private Label label14;
-        private Label label15;
     }
 }
 

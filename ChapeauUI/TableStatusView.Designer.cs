@@ -1,6 +1,6 @@
 ﻿namespace ChapeauUI
 {
-    partial class TableViewMenu
+    partial class TableStatusView
     {
         /// <summary> 
         /// Required designer variable.
@@ -28,16 +28,14 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
             TableNumberLbl = new Label();
             EmployeeNameLbl = new Label();
-            OrderItemsView = new ListView();
+            OrderItemsList = new ListView();
             columnHeader2 = new ColumnHeader();
             columnHeader3 = new ColumnHeader();
             columnHeader4 = new ColumnHeader();
             columnHeader1 = new ColumnHeader();
             Markbtn = new Button();
-            timer = new System.Windows.Forms.Timer(components);
             Backbtn = new Button();
             SuspendLayout();
             // 
@@ -65,14 +63,14 @@
             // 
             // OrderItemsView
             // 
-            OrderItemsView.Columns.AddRange(new ColumnHeader[] { columnHeader2, columnHeader3, columnHeader4, columnHeader1 });
-            OrderItemsView.Location = new Point(61, 96);
-            OrderItemsView.Margin = new Padding(3, 4, 3, 4);
-            OrderItemsView.Name = "OrderItemsView";
-            OrderItemsView.Size = new Size(962, 507);
-            OrderItemsView.TabIndex = 3;
-            OrderItemsView.UseCompatibleStateImageBehavior = false;
-            OrderItemsView.View = View.Details;
+            OrderItemsList.Columns.AddRange(new ColumnHeader[] { columnHeader2, columnHeader3, columnHeader4, columnHeader1 });
+            OrderItemsList.Location = new Point(61, 96);
+            OrderItemsList.Margin = new Padding(3, 4, 3, 4);
+            OrderItemsList.Name = "OrderItemsView";
+            OrderItemsList.Size = new Size(962, 507);
+            OrderItemsList.TabIndex = 3;
+            OrderItemsList.UseCompatibleStateImageBehavior = false;
+            OrderItemsList.View = View.Details;
             // 
             // columnHeader2
             // 
@@ -100,15 +98,13 @@
             // 
             // Markbtn
             // 
-            Markbtn.BackColor = Color.Gray;
-            Markbtn.Font = new Font("Segoe UI", 13.875F, FontStyle.Regular, GraphicsUnit.Point);
+            Markbtn.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
             Markbtn.Location = new Point(385, 617);
             Markbtn.Margin = new Padding(2, 1, 2, 1);
             Markbtn.Name = "Markbtn";
             Markbtn.Size = new Size(281, 75);
             Markbtn.TabIndex = 4;
             Markbtn.Text = "Mark as served";
-            Markbtn.UseVisualStyleBackColor = false;
             Markbtn.Click += Markbtn_Click;
             // 
             // Backbtn
@@ -127,7 +123,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(Backbtn);
             Controls.Add(Markbtn);
-            Controls.Add(OrderItemsView);
+            Controls.Add(OrderItemsList);
             Controls.Add(EmployeeNameLbl);
             Controls.Add(TableNumberLbl);
             Margin = new Padding(3, 4, 3, 4);
@@ -143,13 +139,12 @@
 
         private Label TableNumberLbl;
         private Label EmployeeNameLbl;
-        private ListView OrderItemsView;
+        private ListView OrderItemsList;
         private ColumnHeader columnHeader2;
         private ColumnHeader columnHeader3;
         private ColumnHeader columnHeader4;
         private ColumnHeader columnHeader1;
         private Button Markbtn;
-        private System.Windows.Forms.Timer timer;
         private Button Backbtn;
     }
 }

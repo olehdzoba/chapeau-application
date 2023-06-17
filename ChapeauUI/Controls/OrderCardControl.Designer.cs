@@ -1,6 +1,6 @@
 ﻿namespace ChapeauUI
 {
-    partial class KitchenAndBarOrderControl
+    partial class OrderCardControl
     {
         /// <summary> 
         /// Required designer variable.
@@ -29,8 +29,7 @@
         private void InitializeComponent()
         {
             flowOrder = new FlowLayoutPanel();
-            lblOrderNumber = new Label();
-            lblTableInfo = new Label();
+            lblOrderStatus = new Label();
             lblWaitingTime = new Label();
             flowOrderItems = new FlowLayoutPanel();
             btnStart = new Button();
@@ -40,80 +39,77 @@
             // 
             // flowOrder
             // 
-            flowOrder.Controls.Add(lblOrderNumber);
-            flowOrder.Controls.Add(lblTableInfo);
+            flowOrder.Controls.Add(lblOrderStatus);
             flowOrder.Controls.Add(lblWaitingTime);
             flowOrder.Controls.Add(flowOrderItems);
             flowOrder.Controls.Add(btnStart);
             flowOrder.Controls.Add(btnReadyToServe);
-            flowOrder.Location = new Point(3, 3);
+            flowOrder.Location = new Point(3, 4);
+            flowOrder.Margin = new Padding(3, 4, 3, 4);
             flowOrder.Name = "flowOrder";
-            flowOrder.Size = new Size(218, 437);
+            flowOrder.Size = new Size(249, 583);
             flowOrder.TabIndex = 0;
             // 
-            // lblOrderNumber
+            // lblOrderStatus
             // 
-            lblOrderNumber.Location = new Point(3, 3);
-            lblOrderNumber.Margin = new Padding(3);
-            lblOrderNumber.Name = "lblOrderNumber";
-            lblOrderNumber.Size = new Size(200, 15);
-            lblOrderNumber.TabIndex = 0;
-            lblOrderNumber.Text = "[OrderNumber]";
-            // 
-            // lblTableInfo
-            // 
-            lblTableInfo.Location = new Point(3, 24);
-            lblTableInfo.Margin = new Padding(3);
-            lblTableInfo.Name = "lblTableInfo";
-            lblTableInfo.Size = new Size(98, 15);
-            lblTableInfo.TabIndex = 1;
-            lblTableInfo.Text = "[TableNo:WaiterInfo] ";
+            lblOrderStatus.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            lblOrderStatus.Location = new Point(3, 4);
+            lblOrderStatus.Margin = new Padding(3, 4, 3, 4);
+            lblOrderStatus.Name = "lblOrderStatus";
+            lblOrderStatus.Size = new Size(229, 28);
+            lblOrderStatus.TabIndex = 0;
+            lblOrderStatus.Text = "[OrderStatus]";
             // 
             // lblWaitingTime
             // 
-            lblWaitingTime.Location = new Point(107, 24);
-            lblWaitingTime.Margin = new Padding(3);
+            lblWaitingTime.Location = new Point(3, 40);
+            lblWaitingTime.Margin = new Padding(3, 4, 3, 4);
             lblWaitingTime.Name = "lblWaitingTime";
-            lblWaitingTime.Size = new Size(82, 15);
+            lblWaitingTime.Size = new Size(237, 20);
             lblWaitingTime.TabIndex = 6;
             lblWaitingTime.Text = "[WaitingTime]";
             // 
             // flowOrderItems
             // 
             flowOrderItems.AutoScroll = true;
-            flowOrderItems.Location = new Point(3, 45);
+            flowOrderItems.Location = new Point(3, 68);
+            flowOrderItems.Margin = new Padding(3, 4, 3, 4);
             flowOrderItems.Name = "flowOrderItems";
-            flowOrderItems.Size = new Size(207, 360);
+            flowOrderItems.Size = new Size(237, 480);
             flowOrderItems.TabIndex = 5;
             // 
             // btnStart
             // 
-            btnStart.BackColor = SystemColors.MenuHighlight;
-            btnStart.Location = new Point(3, 411);
+            btnStart.Location = new Point(3, 556);
+            btnStart.Margin = new Padding(3, 4, 3, 4);
             btnStart.Name = "btnStart";
-            btnStart.Size = new Size(98, 22);
+            btnStart.Size = new Size(112, 29);
             btnStart.TabIndex = 3;
             btnStart.Text = "Start";
-            btnStart.UseVisualStyleBackColor = false;
+            btnStart.Click += BtnStart_Click;
             // 
             // btnReadyToServe
             // 
-            btnReadyToServe.Location = new Point(107, 411);
+            btnReadyToServe.Location = new Point(121, 556);
+            btnReadyToServe.Margin = new Padding(3, 4, 3, 4);
             btnReadyToServe.Name = "btnReadyToServe";
-            btnReadyToServe.Size = new Size(96, 22);
+            btnReadyToServe.Size = new Size(110, 29);
             btnReadyToServe.TabIndex = 4;
             btnReadyToServe.Text = "Ready";
             btnReadyToServe.UseVisualStyleBackColor = true;
+            btnReadyToServe.Click += BtnReadyToServe_Click;
             // 
-            // KitchenOrderControl
+            // OrderCardControl
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoSize = true;
             BorderStyle = BorderStyle.FixedSingle;
             Controls.Add(flowOrder);
-            Name = "KitchenOrderControl";
-            Size = new Size(225, 443);
+            Margin = new Padding(3, 4, 3, 4);
+            Name = "OrderCardControl";
+            Size = new Size(257, 591);
+            Load += OrderCardControl_Load;
             flowOrder.ResumeLayout(false);
             ResumeLayout(false);
         }
@@ -121,8 +117,7 @@
         #endregion
 
         private FlowLayoutPanel flowOrder;
-        private Label lblOrderNumber;
-        private Label lblTableInfo;
+        private Label lblOrderStatus;
         private Button btnStart;
         private Button btnReadyToServe;
         private FlowLayoutPanel flowOrderItems;

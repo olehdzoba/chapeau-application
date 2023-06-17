@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ChapeauModel
 {
-    public enum MenuCardType
+    public enum MenuCard
     {
         Lunch,
         Dinner,

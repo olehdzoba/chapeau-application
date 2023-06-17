@@ -38,11 +38,11 @@
             // lblKitchenMenuItem
             // 
             lblKitchenMenuItem.AutoSize = true;
-            lblKitchenMenuItem.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            lblKitchenMenuItem.Location = new Point(6, 0);
-            lblKitchenMenuItem.Margin = new Padding(6, 0, 6, 0);
+            lblKitchenMenuItem.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
+            lblKitchenMenuItem.Location = new Point(4, 0);
+            lblKitchenMenuItem.Margin = new Padding(4, 0, 4, 0);
             lblKitchenMenuItem.Name = "lblKitchenMenuItem";
-            lblKitchenMenuItem.Size = new Size(76, 32);
+            lblKitchenMenuItem.Size = new Size(58, 25);
             lblKitchenMenuItem.TabIndex = 0;
             lblKitchenMenuItem.Text = "[Item]";
             // 
@@ -50,21 +50,20 @@
             // 
             lblItemAmount.AutoSize = true;
             lblItemAmount.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            lblItemAmount.Location = new Point(299, 3);
-            lblItemAmount.Margin = new Padding(6, 0, 6, 0);
+            lblItemAmount.Location = new Point(184, 2);
+            lblItemAmount.Margin = new Padding(4, 0, 4, 0);
             lblItemAmount.Name = "lblItemAmount";
-            lblItemAmount.Size = new Size(25, 32);
+            lblItemAmount.Size = new Size(16, 20);
             lblItemAmount.TabIndex = 1;
             lblItemAmount.Text = "x";
             // 
             // lblMenuItemComment
             // 
             lblMenuItemComment.AutoSize = true;
-            lblMenuItemComment.Font = new Font("Segoe UI", 7.125F, FontStyle.Regular, GraphicsUnit.Point);
-            lblMenuItemComment.Location = new Point(30, 42);
-            lblMenuItemComment.Margin = new Padding(30, 10, 6, 0);
+            lblMenuItemComment.Location = new Point(18, 31);
+            lblMenuItemComment.Margin = new Padding(18, 6, 4, 0);
             lblMenuItemComment.Name = "lblMenuItemComment";
-            lblMenuItemComment.Size = new Size(103, 25);
+            lblMenuItemComment.Size = new Size(82, 20);
             lblMenuItemComment.TabIndex = 2;
             lblMenuItemComment.Text = "[comment]";
             // 
@@ -75,23 +74,24 @@
             flowOrderItems.Controls.Add(lblKitchenMenuItem);
             flowOrderItems.Controls.Add(lblMenuItemComment);
             flowOrderItems.FlowDirection = FlowDirection.TopDown;
-            flowOrderItems.Location = new Point(3, 3);
-            flowOrderItems.MaximumSize = new Size(300, 150);
+            flowOrderItems.Location = new Point(2, 2);
+            flowOrderItems.Margin = new Padding(2, 2, 2, 2);
+            flowOrderItems.MaximumSize = new Size(185, 94);
             flowOrderItems.Name = "flowOrderItems";
-            flowOrderItems.Size = new Size(139, 67);
+            flowOrderItems.Size = new Size(104, 51);
             flowOrderItems.TabIndex = 3;
             // 
             // OrderItemControl
             // 
-            AutoScaleDimensions = new SizeF(13F, 32F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoSize = true;
             Controls.Add(flowOrderItems);
             Controls.Add(lblItemAmount);
-            Margin = new Padding(2, 2, 2, 8);
-            MaximumSize = new Size(340, 200);
+            Margin = new Padding(1, 1, 1, 5);
+            MaximumSize = new Size(209, 125);
             Name = "OrderItemControl";
-            Size = new Size(340, 83);
+            Size = new Size(209, 55);
             flowOrderItems.ResumeLayout(false);
             flowOrderItems.PerformLayout();
             ResumeLayout(false);
