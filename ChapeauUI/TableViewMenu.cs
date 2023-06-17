@@ -34,15 +34,19 @@ namespace ChapeauUI
             this.chapeauLayout = chapeauLayout;
         }
 
+        private void TableViewMenu_Load(object sender, EventArgs e)
+        {
+            StartRefreshing();
+        }
+
         private void TableViewMenu_VisibleChanged(object sender, EventArgs e)
         {
-            if (!Visible)
+            if (!Visible) return;
+            if (applicationState.CurrentTable == null)
             {
-                StopRefreshing();
+                chapeauLayout.ShowRestaurantView();
                 return;
             }
-
-            StartRefreshing();
 
             SetTableNumber();
             SetEmployeeFullname();
@@ -69,29 +73,30 @@ namespace ChapeauUI
         private void RenderOrderItems()
         {
             tableOrders = OrderService.GetOpenOrders(applicationState.CurrentTable);
-            CheckIfOrdersReady(tableOrders);
 
-            OrderItemsView.Items.Clear();
+            UpdateMarkAsServedButton();
+
+            OrderItemsList.Items.Clear();
 
             foreach (Order order in tableOrders)
             {
-                waitingTime = DateTime.Now - order.PlacementTime;
+                TimeSpan waitingTime = DateTime.Now - order.PlacementTime;
+
+                // to avoid rendering past orders
+                if (waitingTime.TotalDays > 1) continue;
 
                 foreach (OrderItem orderItem in order.OrderItems)
                 {
-                    if (orderItem.Status == OrderItemStatus.Served)
-                        waitingTime = TimeSpan.Zero;
-
                     ListViewItem li = new ListViewItem(new string[]
                     {
-                         orderItem.MenuItem.Name,
-                         orderItem.Status.ToString(),
-                         orderItem.Count.ToString(),
-                         waitingTime.ToString("hh\\:mm\\:ss")
+                            orderItem.MenuItem.Name,
+                            orderItem.Status.ToString(),
+                            orderItem.Count.ToString(),
+                            orderItem.Status == OrderItemStatus.Served ? "N/A" : $"{waitingTime.TotalMinutes:f0} minutes",
                     });
 
-                    li.Tag = order;
-                    OrderItemsView.Items.Add(li);
+                    li.Tag = orderItem;
+                    OrderItemsList.Items.Add(li);
                 }
             }
         }
@@ -105,36 +110,15 @@ namespace ChapeauUI
             refreshTimer.Interval = 5000;
             refreshTimer.Tick += (s, e) => RefreshOrderItems();
         }
-
-        private void StopRefreshing()
-        {
-            if (!isRefreshing) return;
-            isRefreshing = false;
-
-            refreshTimer.Stop();
-            refreshTimer.Dispose();
-        }
-
+        
         private void RefreshOrderItems()
         {
             if (chapeauLayout.ActiveView == this) RenderOrderItems();
         }
 
-        private void CheckIfOrdersReady(List<Order> tableOrders)
+        private void UpdateMarkAsServedButton()
         {
-            Markbtn.Enabled = false;
-
-            foreach (Order order in tableOrders)
-            {
-                foreach (OrderItem orderItem in order.OrderItems)
-                {
-                    if (orderItem.Status == OrderItemStatus.Ready)
-                    {
-                        Markbtn.Enabled = true;
-                        return;
-                    }
-                }
-            }
+            Markbtn.Enabled = tableOrders.Any(order => order.IsReady);
         }
 
         private void Markbtn_Click(object sender, EventArgs e)
@@ -149,5 +133,7 @@ namespace ChapeauUI
         {
             chapeauLayout.ShowRestaurantView();
         }
+
+        
     }
 }

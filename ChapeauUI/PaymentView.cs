@@ -24,14 +24,14 @@ namespace ChapeauUI
     public partial class PaymentView : UserControl
     {
         decimal totalPrice = 0;
-        private ChapeauLayout layout;
+        private ApplicationState applicationState = ApplicationState.GetInstance();
+        private ChapeauLayout chapeauLayout;
         private Bill currentBill;
         private SplitPart splitPartForm;
         private int billIdCounter = 1;
-        public Table CurrentTable { get; set; }
         public PaymentView(ChapeauLayout layout)
         {
-            this.layout = layout;
+            this.chapeauLayout = layout;
             InitializeComponent();
             txtBoxCash.Enabled = false;
             btnChangeAsTIP.Enabled = false;
@@ -45,8 +45,7 @@ namespace ChapeauUI
 
         public void LoadOrdersForTable()
         {
-            ApplicationState global = ApplicationState.GetInstance();
-            var tableOrders = OrderService.GetOpenOrders(CurrentTable);
+            var tableOrders = OrderService.GetOpenOrders(applicationState.CurrentTable);
             
             currentBill = new Bill();
 
@@ -63,7 +62,7 @@ namespace ChapeauUI
             lblFoodNonVat.Text = currentBill.LowVat.ToString("c2");
             lblAlcoholVat.Text = currentBill.HighVat.ToString("c2");
 
-            lblBiling.Text = "Table: " + CurrentTable.TableNumber.ToString();
+            lblBiling.Text = "Table: " + applicationState.CurrentTable.TableNumber.ToString();
 
             listBill.Invalidate();
 

@@ -61,14 +61,19 @@ namespace ChapeauService
             orderDao.SaveBill(bill);
         }
 
-        public static int CountOrderItemsByStatus(Table table, OrderItemStatus status)
+        public static async Task<int> CountOrderItemsByStatus(Table table, OrderItemStatus status)
         {
-            return orderDao.CountOrderItemsByStatus(table, status);
+            return await orderDao.CountOrderItemsByStatus(table, status);
         }
 
-        public static void UpdateOrderStatus(Order order, OrderItemStatus previousStatus, OrderItemStatus newStatus)
+        public static int TestCount(Table table, OrderItemStatus status)
         {
-            orderDao.UpdateOrderStatus(order, previousStatus, newStatus);
+            return orderDao.TestCount(table, status);
+        }
+
+        public static void UpdateOrderStatus(Order order, OrderItemStatus status)
+        {
+            orderDao.UpdateOrderStatus(order, status);
         }
 
         public static void ServeTableOrders(Table table)
@@ -77,7 +82,7 @@ namespace ChapeauService
 
             foreach (Order order in tableOrders)
             {
-                orderDao.UpdateOrderStatus(order, OrderItemStatus.Ready, OrderItemStatus.Served);
+                if (order.IsReady) orderDao.UpdateOrderStatus(order, OrderItemStatus.Served);
             }
         }
         

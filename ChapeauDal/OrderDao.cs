@@ -157,36 +157,47 @@ namespace ChapeauDAL
             });
         }
 
-        public int CountOrderItemsByStatus(Table table, OrderItemStatus status)
+        public async Task<int> CountOrderItemsByStatus(Table table, OrderItemStatus status)
         {
             string query = @"SELECT COUNT(*) 
-                                FROM ORDERS AS O
-	                                JOIN ORDER_ITEMS AS OI ON O.OrderId = OI.OrderId
-                                WHERE O.TableId = @TableId AND OI.Status = @Status AND O.BillId IS NULL";
+                        FROM ORDERS AS O
+                            JOIN ORDER_ITEMS AS OI ON O.OrderId = OI.OrderId
+                        WHERE O.TableId = @TableId AND OI.Status = @Status AND O.BillId IS NULL";
 
-            DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter[]
+            DataTable dataTable = await ExecuteSelectQueryAsync(query, new SqlParameter[]
             {
-                new SqlParameter("TableId", table.TableId),
-                new SqlParameter("Status", status.ToString())
+        new SqlParameter("TableId", table.TableId),
+        new SqlParameter("Status", status.ToString())
             });
 
             return (int)dataTable.Rows[0][0];
         }
 
-        public void UpdateOrderStatus(Order order, OrderItemStatus previousStatus, OrderItemStatus newStatus)
+        public int TestCount(Table table, OrderItemStatus status)
         {
-            string query = @"UPDATE ORDER_ITEMS SET Status = @Status WHERE OrderItemId = @OrderItemId";
+            string query = @"SELECT COUNT(*) 
+                        FROM ORDERS AS O
+                            JOIN ORDER_ITEMS AS OI ON O.OrderId = OI.OrderId
+                        WHERE O.TableId = @TableId AND OI.Status = @Status AND O.BillId IS NULL";
 
-            foreach (OrderItem orderItem in order.OrderItems)
+            DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter[]
             {
-                if (orderItem.Status != previousStatus) continue;
+        new SqlParameter("TableId", table.TableId),
+        new SqlParameter("Status", status.ToString())
+            });
 
-                ExecuteEditQuery(query, new SqlParameter[]
-                {
-                    new SqlParameter("@Status", newStatus.ToString()),
-                    new SqlParameter("@OrderItemId", orderItem.OrderItemId)
-                });
-            }
+            return (int)dataTable.Rows[0][0];
+        }
+
+        public void UpdateOrderStatus(Order order, OrderItemStatus status)
+        {
+            string query = @"UPDATE ORDER_ITEMS SET Status = @Status WHERE OrderId = @OrderId";
+
+            ExecuteEditQuery(query, new SqlParameter[]
+            {
+                new SqlParameter("@Status", status.ToString()),
+                new SqlParameter("@OrderId", order.OrderId)
+            });
         }
 
         public void DescreaseStock(Order order)

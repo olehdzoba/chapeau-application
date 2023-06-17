@@ -44,6 +44,9 @@ namespace ChapeauUI
         {
             if (!Visible) return;
 
+            isRunningOrders = true;
+
+            SetTopButtonsStatus();
             SetEmployeeDetails();
             SetViewTitle();
 
@@ -135,6 +138,19 @@ namespace ChapeauUI
             lblsystemDate.Text = DateTime.Now.ToString("yyyy-MM-dd");
         }
 
+        private void SetTopButtonsStatus()
+        {
+            if (isRunningOrders)
+            {
+                btnRunningOrders.Enabled = false;
+                btnCompletedOrders.Enabled = true;
+            } else
+            {
+                btnRunningOrders.Enabled = true;
+                btnCompletedOrders.Enabled = false;
+            }
+        }
+
         private void DisplayNoOrdersMessage()
         {
             lblNoOrders.Show();
@@ -150,6 +166,8 @@ namespace ChapeauUI
         private void btnRunningOrders_Click(object sender, EventArgs e)
         {
             isRunningOrders = true;
+            SetTopButtonsStatus();
+
             orders = OrderService.GetRunningOrders();
             RenderOrders();
         }
@@ -157,6 +175,8 @@ namespace ChapeauUI
         private void btnCompletedOrders_Click(object sender, EventArgs e)
         {
             isRunningOrders = false;
+            SetTopButtonsStatus();
+
             orders = OrderService.GetTodaysCompletedOrders();
             RenderOrders();
         }
