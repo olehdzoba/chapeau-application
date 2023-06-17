@@ -10,9 +10,9 @@ namespace ChapeauUI
         private OrderView orderView;
         private LoginView loginView;
         private RestaurauntView restaurantView;
-        private KitchenAndBarView kitchenAndBarView;
-        private BillingView billingView;
-        private TableViewMenu tableViewMenu;
+        private KitchenBarView kitchenBarView;
+        private PaymentView paymentView;
+        private TableStatusView tableViewMenu;
 
         public UserControl ActiveView { get; private set; }
 
@@ -22,10 +22,10 @@ namespace ChapeauUI
 
             loginView = new LoginView(this);
             restaurantView = new RestaurauntView(this);
-            tableViewMenu = new TableViewMenu(this);
+            tableViewMenu = new TableStatusView(this);
             orderView = new OrderView(this);
-            kitchenAndBarView = new KitchenAndBarView(this);
-            billingView = new BillingView(this);
+            kitchenBarView = new KitchenBarView(this);
+            paymentView = new PaymentView(this);
 
             ActiveView = loginView;
         }
@@ -52,30 +52,31 @@ namespace ChapeauUI
 
         public void ShowKitchenView()
         {
-            kitchenAndBarView.SetViewMode(ViewMode.Kitchen);
-            ShowView(kitchenAndBarView);
+            kitchenBarView.SetViewMode(KitchenBarMode.Kitchen);
+            ShowView(kitchenBarView);
         }
 
         public void ShowBarView()
         {
-            kitchenAndBarView.SetViewMode(ViewMode.Bar);
-            ShowView(kitchenAndBarView);
+            kitchenBarView.SetViewMode(KitchenBarMode.Bar);
+            ShowView(kitchenBarView);
         }
 
         public void ShowBillingView()
         {
-            ShowView(billingView);
+            ShowView(paymentView);
         }
 
         public void Logout()
         {
-            ShowView(loginView);
             applicationState.CurrentTable = null;
             applicationState.EmployeeAccount = null;
+            ShowView(loginView);
         }
         private void ChapeauLayout_Load(object sender, EventArgs e)
         {
             AddViewControls();
+            ShowLoginView();
         }
 
         private void AddViewControls()
@@ -86,8 +87,8 @@ namespace ChapeauUI
                 loginView,
                 restaurantView,
                 tableViewMenu,
-                kitchenAndBarView,
-                billingView,
+                kitchenBarView,
+                paymentView,
             };
 
             foreach (UserControl view in views)
@@ -108,38 +109,8 @@ namespace ChapeauUI
 
             ActiveView = view;
 
-            // to render UI smoothly, refresh the form before fetching any data from the database 
+            // refreshing the form before fetching any data from the database to render UI smoothly
             Refresh();
         }
-
-        private void takingOrdersToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            ShowOrderView();
-        }
-
-        private void logInToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            ShowLoginView();
-        }
-
-        private void seatingGuestsToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            ShowRestaurantView();
-        }
-
-        private void kitchenViewToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            ShowKitchenView();
-        }
-
-        private void barViewToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            ShowBarView();
-        }
-        private void payingTheBillToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            ShowBillingView();
-        }
-        
     }
 }

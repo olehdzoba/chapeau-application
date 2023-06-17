@@ -8,7 +8,50 @@ namespace ChapeauModel
 {
     public class Bill
     {
+        const decimal LowVatRate = 0.9m;
+        const decimal HighVatRate = 0.21m;
+
+        public int BillId { get; set; }
+        
+        // TODO: payment time is unset 
+        public DateTime PaymentTime { get; set; }
+        
+        public PaymentType PaymentType { get; set; }
+        
+        public decimal TipAmount { get; set; }
+
+        public string Feedback { get; set; }
+
         public Order FinalOrder { get; set; }
+
+        public decimal LowVat
+        {
+            get
+            {
+                decimal lowVat = 0;
+                foreach (OrderItem orderItem in FinalOrder.OrderItems)
+                {
+                    if (orderItem.MenuItem.Type != MenuItemType.AlcoholicDrink)
+                        lowVat += orderItem.MenuItem.Price * LowVatRate;
+                }
+                return lowVat;
+            }
+        }
+
+        public decimal HighVat
+        {
+            get
+            {
+                decimal highVat = 0;
+                foreach (OrderItem orderItem in FinalOrder.OrderItems)
+                {
+                    if (orderItem.MenuItem.Type == MenuItemType.AlcoholicDrink)
+                        highVat += orderItem.MenuItem.Price * HighVatRate;
+                }
+
+                return highVat;
+            }
+        }
 
         public void AddOrder(Order order)
         {
@@ -22,43 +65,16 @@ namespace ChapeauModel
             {
                 OrderItem? existingItem = FinalOrder.OrderItems.Find(o => o.MenuItem.ItemId == orderItem.MenuItem.ItemId);
 
-                if (existingItem == null) 
+                if (existingItem == null)
                 {
                     FinalOrder.OrderItems.Add(orderItem);
-                } else
+                }
+                else
                 {
                     existingItem.Count += orderItem.Count;
                 }
 
             }
-            decimal totalPrice = CalculateTotalPrice();
-        }
-        public decimal CalculateTotalPrice()
-            {
-                decimal totalPrice = 0;
-
-                foreach (OrderItem orderItem in FinalOrder.OrderItems)
-                {
-                    decimal itemTotal = orderItem.MenuItem.Price * orderItem.Count;
-                    totalPrice += itemTotal;
-                }
-
-                return totalPrice;
-            }
-        public decimal CalculateTotalByItemType(MenuItemType itemType)
-        {
-            decimal total = 0;
-
-            foreach (OrderItem orderItem in FinalOrder.OrderItems)
-            {
-                if (orderItem.MenuItem.Type == itemType)
-                {
-                    decimal itemTotal = orderItem.MenuItem.Price * orderItem.Count;
-                    total += itemTotal;
-                }
-            }
-
-            return total;
         }
     }
 }

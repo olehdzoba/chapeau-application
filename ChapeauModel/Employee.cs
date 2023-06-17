@@ -8,13 +8,15 @@ namespace ChapeauModel
 {
     public class Employee
     {
-        public int ID { get; set; }
+        public int EmployeeNumber { get; set; }
+        
         public string FirstName { get; set; }
+        
         public string LastName { get; set; }
+        
         public string PasswordHash { get; set; }
+        
         public EmployeePosition Position { get; set; }
-
-        public bool IsAdmin { get; set; }
 
         public string FullName
         {

@@ -10,8 +10,10 @@ namespace ChapeauModel
     public class ApplicationState
     {
         private static ApplicationState instance;
-        public Employee EmployeeAccount { get; set; }
-        public Table CurrentTable {  get; set; }
+        
+        public Employee? EmployeeAccount { get; set; }
+        
+        public Table? CurrentTable {  get; set; }
 
         private ApplicationState() {}
 

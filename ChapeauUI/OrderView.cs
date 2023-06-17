@@ -15,59 +15,54 @@ namespace ChapeauUI
 {
     public partial class OrderView : UserControl
     {
-        private ChapeauLayout layout;
-        private ApplicationState global = ApplicationState.GetInstance();
+        private ChapeauLayout chapeauLayout;
+        private ApplicationState applicationState = ApplicationState.GetInstance();
 
         private Order currentOrder = new Order();
         private OrderItem? selectedOrderItem;
 
-        public OrderView(ChapeauLayout layout)
+        public OrderView(ChapeauLayout chapeuaLayout)
         {
-            this.layout = layout;
+            this.chapeauLayout = chapeuaLayout;
             InitializeComponent();
-
-            // TODO: implement onvisibility change
-            //orderView.LoadMenu(MenuCardType.Lunch, MenuCategoryType.Starters);
         }
 
-        public void LoadMenu(MenuCardType menuCard, MenuCategoryType menuCategory)
+        private void OrderView_VisibleChanged(object sender, EventArgs e)
         {
+            if (!Visible) return;
+            // TODO: a little stupid to check it 
+            if (applicationState.CurrentTable == null)
+            {
+                chapeauLayout.ShowRestaurantView();
+                return;
+            }
+
+            LoadMenu(MenuCard.Lunch, MenuCategory.Starters);
+        }
+
+        public void LoadMenu(MenuCard menuCard, MenuCategory menuCategory)
+        {
+
             RenderCategoryButtons(menuCard);
             RenderMenuItems(menuCard, menuCategory);
         }
 
         public void UpdateOrderedItem(MenuItem menuItem, bool isAddingItem)
         {
-            if (isAddingItem)
+            int newCount;
+
+            if (isAddingItem) newCount = currentOrder.AddMenuItem(menuItem);
+            else newCount = currentOrder.RemoveMenuItem(menuItem);
+
+            RenderUpdatedCount(flowMenu, menuItem, newCount);
+            RenderUpdatedCount(flowOrder, menuItem, newCount);
+
+            if ((isAddingItem && newCount == 1) || (!isAddingItem && newCount == 0))
             {
-                int newCount = OrderService.IncreaseOrderItem(currentOrder, menuItem);
-                if (newCount == 1)
-                {
-                    RenderOrderedItems();
-                    RenderUpdatedCount(flowMenu, menuItem, newCount);
-                }
-                else
-                {
-                    RenderUpdatedCount(flowMenu, menuItem, newCount);
-                    RenderUpdatedCount(flowOrder, menuItem, newCount);
-                }
-            }
-            else
-            {
-                int newCount = OrderService.DescreaseOrderItem(currentOrder, menuItem);
-                if (newCount == 0)
-                {
-                    RenderOrderedItems();
-                    RenderUpdatedCount(flowMenu, menuItem, newCount);
-                }
-                else
-                {
-                    RenderUpdatedCount(flowMenu, menuItem, newCount);
-                    RenderUpdatedCount(flowOrder, menuItem, newCount);
-                }
+                // re-render entire list only if item was deleted or new item added (for performance)
+                RenderOrderedItems();
             }
 
-            //RenderUpdatedCount(flowMenu, menuItem, newCount);
             UpdateTotalPrice();
         }
 
@@ -86,53 +81,49 @@ namespace ChapeauUI
         {
             foreach (MenuItemControl control in flowOrder.Controls)
             {
-                if (((MenuItem)control.Tag).ItemId == orderItem.MenuItem.ItemId)
+                if (control.MenuItem.ItemId == orderItem.MenuItem.ItemId)
                 {
-                    control.Deselect();
+                    control.RemoveSelection();
                     break;
                 }
             }
         }
 
-        private void RenderCategoryButtons(MenuCardType menuCard)
+        private void RenderCategoryButtons(MenuCard menuCard)
         {
-            List<MenuCategoryType> menuCategories = MenuCategoryService.GetCardCategories(menuCard);
+            List<MenuCategory> menuCategories = MenuService.GetCardCategories(menuCard);
 
-            flowCategoryButtons.Controls.Clear();
+            tableCategories.ColumnStyles.Clear();
+            tableCategories.Controls.Clear();
 
-            foreach (MenuCategoryType menuCategory in menuCategories)
+            for (int i = 0; i < menuCategories.Count; i++)
             {
-                MenuCategoryButtonControl menuCategoryButtonControl = new MenuCategoryButtonControl(
-                    this,
-                    menuCard,
-                    menuCategory,
-                    flowCategoryButtons.Width, // parent width
-                    flowCategoryButtons.Height, // parent height
-                    menuCategories.Count, // categories count
-                    menuCategory == menuCategories.Last() // is last
-                );
+                MenuCategory menuCategory = menuCategories[i];
 
-                menuCategoryButtonControl.Tag = menuCategory;
+                Button categoryButton = new Button();
+                categoryButton.Text = menuCategory.ToDisplayString();
+                categoryButton.Dock = DockStyle.Fill;
 
-                flowCategoryButtons.Controls.Add(menuCategoryButtonControl);
+                categoryButton.Click += (s, e) => LoadMenu(menuCard, menuCategory);
+
+                tableCategories.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f / menuCategories.Count));
+                tableCategories.Controls.Add(categoryButton, i, 0);
             }
         }
 
-        private void RenderMenuItems(MenuCardType menuCard, MenuCategoryType menuCategory)
+        private void RenderMenuItems(MenuCard menuCard, MenuCategory menuCategory)
         {
-            List<MenuItem> menuItems = MenuItemService.GetByCardAndCategory(menuCard, menuCategory);
+            List<MenuItem> menuItems = MenuService.GetByCardAndCategory(menuCard, menuCategory);
+
+            lblCategory.Text = menuCategory.ToLongDisplayString();
 
             flowMenu.Controls.Clear();
 
-            MenuCategoryControl menuCategoryControl = new MenuCategoryControl(menuCategory);
-            flowMenu.Controls.Add(menuCategoryControl);
-
             foreach (MenuItem menuItem in menuItems)
             {
-                OrderItem? orderedItem = currentOrder.OrderItems.Find(ordered => ordered.MenuItem.ItemId == menuItem.ItemId);
-                int initialCount = orderedItem == null ? 0 : orderedItem.Count;
+                int initialCount = currentOrder.CountMenuItems(menuItem);
 
-                MenuItemControl menuItemControl = new MenuItemControl(menuItem, initialCount, "", flowMenu.Width, false, this);
+                MenuItemControl menuItemControl = new MenuItemControl(this, menuItem, initialCount, "", false);
                 flowMenu.Controls.Add(menuItemControl);
             }
         }
@@ -142,22 +133,20 @@ namespace ChapeauUI
             flowOrder.Controls.Clear();
             btnComment.Enabled = false;
 
-            foreach (OrderItem item in currentOrder.OrderItems)
+            foreach (OrderItem orderItem in currentOrder.OrderItems)
             {
-                MenuItemControl orderedItem = new MenuItemControl(item.MenuItem, item.Count, item.Comment, flowOrder.Width, true, this);
+                MenuItemControl orderedItem = new MenuItemControl(this, orderItem.MenuItem, orderItem.Count, orderItem.Comment, true);
                 flowOrder.Controls.Add(orderedItem);
             }
         }
 
         private void RenderUpdatedCount(FlowLayoutPanel parentFlow, MenuItem menuItem, int newCount)
         {
-            foreach (Control control in parentFlow.Controls)
+            foreach (MenuItemControl control in parentFlow.Controls)
             {
-                if (control is not MenuItemControl) continue;
-
-                if (((MenuItem)control.Tag).ItemId == menuItem.ItemId)
+                if (control.MenuItem.ItemId == menuItem.ItemId)
                 {
-                    ((MenuItemControl)control).SetUpdatedCount(newCount);
+                    control.SetUpdatedCount(newCount);
                     break;
                 }
             }
@@ -167,6 +156,7 @@ namespace ChapeauUI
         {
             lblTable.Text = $"Table {tableNumber}";
         }
+
         private void UpdateTotalPrice()
         {
             lblTotal.Text = currentOrder.TotalPrice.ToString("c2");
@@ -178,41 +168,31 @@ namespace ChapeauUI
             flowOrder.Controls.Clear();
         }
 
-
         private void RedirectBack()
         {
             if (currentOrder.OrderItems.Count > 0)
             {
-                MessageBox.Show("Order contains a few items. Please discard the order instead!");
+                MessageBox.Show("Order contains items. Please discard the order instead!");
             }
             else
             {
-                layout.ShowRestaurantView();
+                chapeauLayout.ShowRestaurantView();
             }
-        }
-
-        // ====================================================
-        // == Event Handlers
-        // ====================================================
-
-        private void OrderView_VisibleChanged(object sender, EventArgs e)
-        {
-            if (global.CurrentTable != null) SetTableNumber(global.CurrentTable.TableNumber);
         }
 
         private void btnLunch_Click(object sender, EventArgs e)
         {
-            LoadMenu(MenuCardType.Lunch, MenuCategoryType.Starters);
+            LoadMenu(MenuCard.Lunch, MenuCategory.Starters);
         }
 
         private void btnDinner_Click(object sender, EventArgs e)
         {
-            LoadMenu(MenuCardType.Dinner, MenuCategoryType.Starters);
+            LoadMenu(MenuCard.Dinner, MenuCategory.Starters);
         }
 
         private void btnDrinks_Click(object sender, EventArgs e)
         {
-            LoadMenu(MenuCardType.Drinks, MenuCategoryType.SoftDrinks);
+            LoadMenu(MenuCard.Drinks, MenuCategory.SoftDrinks);
         }
 
         private void btnBack_Click(object sender, EventArgs e)
@@ -239,38 +219,34 @@ namespace ChapeauUI
 
         private void btnDiscard_Click(object sender, EventArgs e)
         {
-            if (currentOrder.OrderItems.Count > 0)
+            if (currentOrder.OrderItems.Count == 0)
             {
-                ConfirmationDialog confirmation = new ConfirmationDialog("Do you want to discard the order?");
-                confirmation.ShowDialog(this);
-
-                if (confirmation.Result == DialogResult.OK)
-                {
-                    ClearOrder();
-                    RedirectBack();
-                }
+                RedirectBack();
+                return;
             }
-            else
+
+            ConfirmationDialog confirmation = new ConfirmationDialog("Do you want to discard the order?");
+            confirmation.ShowDialog(this);
+
+            if (confirmation.Result == DialogResult.OK)
             {
+                ClearOrder();
                 RedirectBack();
             }
         }
 
         private void btnPlace_Click(object sender, EventArgs e)
         {
-            currentOrder.Number = OrderService.GetLastOrderNumber() + 1;
             currentOrder.PlacementTime = DateTime.Now;
-            currentOrder.EmployeeNumber = global.EmployeeAccount.ID;
-            currentOrder.TableId = global.CurrentTable.TableId;
+            currentOrder.EmployeeNumber = applicationState.EmployeeAccount.EmployeeNumber;
+            currentOrder.TableId = applicationState.CurrentTable.TableId;
 
-            OrderService.PlaceOrder(currentOrder);
+            OrderService.SaveOrder(currentOrder);
 
             MessageBox.Show("Order has been placed!");
 
             ClearOrder();
             RedirectBack();
         }
-
-        
     }
 }

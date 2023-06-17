@@ -11,6 +11,5 @@ namespace ChapeauModel
         Waiter,
         Barman,
         Chef,
-        Manager
     }
 }
