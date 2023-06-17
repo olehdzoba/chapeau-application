@@ -1,6 +1,6 @@
 ﻿namespace ChapeauUI
 {
-    partial class TableViewMenu
+    partial class TableStatusView
     {
         /// <summary> 
         /// Required designer variable.

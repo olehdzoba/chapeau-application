@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ChapeauModel
 {
-    public enum MenuCategoryType
+    public enum MenuCategory
     {
         Starters,
         Mains,

@@ -37,10 +37,10 @@ namespace ChapeauUI
                 return;
             }
 
-            LoadMenu(MenuCardType.Lunch, MenuCategoryType.Starters);
+            LoadMenu(MenuCard.Lunch, MenuCategory.Starters);
         }
 
-        public void LoadMenu(MenuCardType menuCard, MenuCategoryType menuCategory)
+        public void LoadMenu(MenuCard menuCard, MenuCategory menuCategory)
         {
 
             RenderCategoryButtons(menuCard);
@@ -89,16 +89,16 @@ namespace ChapeauUI
             }
         }
 
-        private void RenderCategoryButtons(MenuCardType menuCard)
+        private void RenderCategoryButtons(MenuCard menuCard)
         {
-            List<MenuCategoryType> menuCategories = MenuService.GetCardCategories(menuCard);
+            List<MenuCategory> menuCategories = MenuService.GetCardCategories(menuCard);
 
             tableCategories.ColumnStyles.Clear();
             tableCategories.Controls.Clear();
 
             for (int i = 0; i < menuCategories.Count; i++)
             {
-                MenuCategoryType menuCategory = menuCategories[i];
+                MenuCategory menuCategory = menuCategories[i];
 
                 Button categoryButton = new Button();
                 categoryButton.Text = menuCategory.ToDisplayString();
@@ -111,7 +111,7 @@ namespace ChapeauUI
             }
         }
 
-        private void RenderMenuItems(MenuCardType menuCard, MenuCategoryType menuCategory)
+        private void RenderMenuItems(MenuCard menuCard, MenuCategory menuCategory)
         {
             List<MenuItem> menuItems = MenuService.GetByCardAndCategory(menuCard, menuCategory);
 
@@ -182,17 +182,17 @@ namespace ChapeauUI
 
         private void btnLunch_Click(object sender, EventArgs e)
         {
-            LoadMenu(MenuCardType.Lunch, MenuCategoryType.Starters);
+            LoadMenu(MenuCard.Lunch, MenuCategory.Starters);
         }
 
         private void btnDinner_Click(object sender, EventArgs e)
         {
-            LoadMenu(MenuCardType.Dinner, MenuCategoryType.Starters);
+            LoadMenu(MenuCard.Dinner, MenuCategory.Starters);
         }
 
         private void btnDrinks_Click(object sender, EventArgs e)
         {
-            LoadMenu(MenuCardType.Drinks, MenuCategoryType.SoftDrinks);
+            LoadMenu(MenuCard.Drinks, MenuCategory.SoftDrinks);
         }
 
         private void btnBack_Click(object sender, EventArgs e)

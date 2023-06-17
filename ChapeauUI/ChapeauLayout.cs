@@ -12,7 +12,7 @@ namespace ChapeauUI
         private RestaurauntView restaurantView;
         private KitchenBarView kitchenBarView;
         private PaymentView paymentView;
-        private TableViewMenu tableViewMenu;
+        private TableStatusView tableViewMenu;
 
         public UserControl ActiveView { get; private set; }
 
@@ -22,7 +22,7 @@ namespace ChapeauUI
 
             loginView = new LoginView(this);
             restaurantView = new RestaurauntView(this);
-            tableViewMenu = new TableViewMenu(this);
+            tableViewMenu = new TableStatusView(this);
             orderView = new OrderView(this);
             kitchenBarView = new KitchenBarView(this);
             paymentView = new PaymentView(this);
@@ -69,13 +69,14 @@ namespace ChapeauUI
 
         public void Logout()
         {
-            ShowView(loginView);
             applicationState.CurrentTable = null;
             applicationState.EmployeeAccount = null;
+            ShowView(loginView);
         }
         private void ChapeauLayout_Load(object sender, EventArgs e)
         {
             AddViewControls();
+            ShowLoginView();
         }
 
         private void AddViewControls()
@@ -100,21 +101,6 @@ namespace ChapeauUI
 
         private void ShowView(UserControl view)
         {
-            applicationState.CurrentTable = new Table
-            {
-                TableId = 1,
-                TableNumber = 1,
-                Status = TableStatus.Occupied
-            };
-
-            applicationState.EmployeeAccount = new Employee
-            {
-                EmployeeNumber = 233,
-                FirstName = "Test Maria",
-                LastName = "No Name",
-                Position = EmployeePosition.Waiter
-            };
-            
             ActiveView.Hide();
             ActiveView = view;
 
@@ -123,38 +109,8 @@ namespace ChapeauUI
 
             ActiveView = view;
 
-            // to render UI smoothly, refresh the form before fetching any data from the database 
+            // refreshing the form before fetching any data from the database to render UI smoothly
             Refresh();
         }
-
-        private void takingOrdersToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            ShowOrderView();
-        }
-
-        private void logInToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            ShowLoginView();
-        }
-
-        private void seatingGuestsToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            ShowRestaurantView();
-        }
-
-        private void kitchenViewToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            ShowKitchenView();
-        }
-
-        private void barViewToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            ShowBarView();
-        }
-        private void payingTheBillToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            ShowBillingView();
-        }
-        
     }
 }

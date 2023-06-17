@@ -1,16 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using ChapeauDAL;
-using ChapeauModel;
+﻿using ChapeauModel;
 using System.Data;
 using System.Data.SqlClient;
-using System.Xml.Linq;
-using System.Configuration;
-using System.Collections;
-using System.Runtime.InteropServices;
 
 namespace ChapeauDAL
 {
@@ -63,7 +53,7 @@ namespace ChapeauDAL
                 new SqlParameter("@Status1", OrderItemStatus.Opened.ToString()),
                 new SqlParameter("@Status2", OrderItemStatus.Preparing.ToString())
             });
-            
+
             List<Order> runningOrders = ReadTables(dataTable);
 
             return runningOrders;
@@ -91,9 +81,9 @@ namespace ChapeauDAL
                 new SqlParameter("@Status1", OrderItemStatus.Ready.ToString()),
                 new SqlParameter("@Status2", OrderItemStatus.Served.ToString())
             });
-            
+
             List<Order> completedOrders = ReadTables(dataTable);
-            
+
             return completedOrders;
         }
 
@@ -162,28 +152,14 @@ namespace ChapeauDAL
             string query = @"SELECT COUNT(*) 
                         FROM ORDERS AS O
                             JOIN ORDER_ITEMS AS OI ON O.OrderId = OI.OrderId
-                        WHERE O.TableId = @TableId AND OI.Status = @Status AND O.BillId IS NULL";
+                        WHERE 
+                            CAST(O.PlacementTime AS DATE) = CAST(GETDATE() AS DATE) AND                            
+                            O.TableId = @TableId AND OI.Status = @Status AND O.BillId IS NULL";
 
             DataTable dataTable = await ExecuteSelectQueryAsync(query, new SqlParameter[]
             {
-        new SqlParameter("TableId", table.TableId),
-        new SqlParameter("Status", status.ToString())
-            });
-
-            return (int)dataTable.Rows[0][0];
-        }
-
-        public int TestCount(Table table, OrderItemStatus status)
-        {
-            string query = @"SELECT COUNT(*) 
-                        FROM ORDERS AS O
-                            JOIN ORDER_ITEMS AS OI ON O.OrderId = OI.OrderId
-                        WHERE O.TableId = @TableId AND OI.Status = @Status AND O.BillId IS NULL";
-
-            DataTable dataTable = ExecuteSelectQuery(query, new SqlParameter[]
-            {
-        new SqlParameter("TableId", table.TableId),
-        new SqlParameter("Status", status.ToString())
+                new SqlParameter("TableId", table.TableId),
+                new SqlParameter("Status", status.ToString())
             });
 
             return (int)dataTable.Rows[0][0];
@@ -224,7 +200,7 @@ namespace ChapeauDAL
                 // there can be multiple items for one order in the query
                 // we need to ensure that they all are added to the same order
                 Order? order = orders.Find(order => order.OrderId == (int)row["OrderId"]);
-                
+
                 if (order == null)
                 {
                     order = new Order()
@@ -240,7 +216,7 @@ namespace ChapeauDAL
                     orders.Add(order);
                 }
 
-                OrderItem orderItem = ReadOrderItem(row); 
+                OrderItem orderItem = ReadOrderItem(row);
                 order.OrderItems.Add(orderItem);
             }
 

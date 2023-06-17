@@ -66,11 +66,6 @@ namespace ChapeauService
             return await orderDao.CountOrderItemsByStatus(table, status);
         }
 
-        public static int TestCount(Table table, OrderItemStatus status)
-        {
-            return orderDao.TestCount(table, status);
-        }
-
         public static void UpdateOrderStatus(Order order, OrderItemStatus status)
         {
             orderDao.UpdateOrderStatus(order, status);

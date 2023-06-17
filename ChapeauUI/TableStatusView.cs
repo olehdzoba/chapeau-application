@@ -18,17 +18,16 @@ using Timer = System.Windows.Forms.Timer;
 
 namespace ChapeauUI
 {
-    public partial class TableViewMenu : UserControl
+    public partial class TableStatusView : UserControl
     {
         private ChapeauLayout chapeauLayout;
         private ApplicationState applicationState = ApplicationState.GetInstance();
 
         private List<Order> tableOrders;
-        private TimeSpan waitingTime;
         private Timer refreshTimer = new Timer();
         private bool isRefreshing = false;
 
-        public TableViewMenu(ChapeauLayout chapeauLayout)
+        public TableStatusView(ChapeauLayout chapeauLayout)
         {
             InitializeComponent();
             this.chapeauLayout = chapeauLayout;
@@ -133,7 +132,5 @@ namespace ChapeauUI
         {
             chapeauLayout.ShowRestaurantView();
         }
-
-        
     }
 }
