@@ -17,11 +17,10 @@ namespace ChapeauUI
     {
         private RestaurauntView restaurauntView;
         private Timer refreshTimer = new Timer();
-        
+
         public bool IsSelected { get; private set; } = false;
 
         public Table Table { get; private set; }
-
 
         public TableButtonControl(RestaurauntView restaurauntView, Table buttonTable)
         {
@@ -58,23 +57,29 @@ namespace ChapeauUI
             // we don't want to refresh labels if they are hidden (performance optimization)
             if (!restaurauntView.IsActiveView) return;
 
+            if (Table.Status == TableStatus.Free)
+            {
+                ReadyLbl.Hide();
+                PreparingLbl.Hide();
+                Openlbl.Hide();
+                // no need to fetch for free tables
+                return;
+            }
+            else
+            {
+                ReadyLbl.Show();
+                PreparingLbl.Show();
+                Openlbl.Show();
+            }
+
             // making async requests to improve performance
             int readyOrders = await OrderService.CountOrderItemsByStatus(Table, OrderItemStatus.Ready);
             int preparingOrders = await OrderService.CountOrderItemsByStatus(Table, OrderItemStatus.Preparing);
+            int openOrders = await OrderService.CountOrderItemsByStatus(Table, OrderItemStatus.Opened);
 
-            if (readyOrders > 0)
-            {
-                ReadyLbl.Text = $"Bring {readyOrders} orders";
-                ReadyLbl.Show();
-            }
-            else ReadyLbl.Hide();
-
-            if (preparingOrders > 0)
-            {
-                PreparingLbl.Text = $"{preparingOrders} running.";
-                PreparingLbl.Show();
-            }
-            else PreparingLbl.Hide();
+            if (readyOrders > 0) ReadyLbl.Text = $"{readyOrders} ready";
+            if (preparingOrders > 0) PreparingLbl.Text = $"{preparingOrders} preparing";
+            if (openOrders > 0) Openlbl.Text = $"{openOrders} open";
         }
 
         public void RemoveSelection()
