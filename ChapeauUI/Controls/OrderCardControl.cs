@@ -100,7 +100,7 @@ namespace ChapeauUI
             else
             {
                 TimeSpan waitingTime = DateTime.Now - Order.PlacementTime;
-                lblWaitingTime.Text = $"Placed {waitingTime.TotalMinutes:F0} minutes ago";
+                lblWaitingTime.Text = $"Placed {waitingTime.TotalMinutes:f0} minutes ago";
             }
         }
 
@@ -120,7 +120,9 @@ namespace ChapeauUI
 
         private void BtnStart_Click(object sender, EventArgs e)
         {
-            OrderService.UpdateOrderStatus(Order, OrderItemStatus.Opened, OrderItemStatus.Preparing);
+            // first update local model then the database
+            Order.SetStatus(OrderItemStatus.Preparing);
+            OrderService.UpdateOrderStatus(Order, OrderItemStatus.Preparing);
 
             // re-render to display that order is being prepared
             RenderOrderCard();
@@ -128,7 +130,9 @@ namespace ChapeauUI
 
         private void BtnReadyToServe_Click(object sender, EventArgs e)
         {
-            OrderService.UpdateOrderStatus(Order, OrderItemStatus.Preparing, OrderItemStatus.Ready);
+            // first update local model then the database
+            Order.SetStatus(OrderItemStatus.Ready);
+            OrderService.UpdateOrderStatus(Order, OrderItemStatus.Ready);
 
             // once order is ready it is removed so no need to re-render
             kitchenBarView.TriggerOrderReady(Order);

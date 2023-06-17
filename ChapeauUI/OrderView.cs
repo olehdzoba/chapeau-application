@@ -15,21 +15,27 @@ namespace ChapeauUI
 {
     public partial class OrderView : UserControl
     {
-        private ChapeauLayout layout;
-        private ApplicationState global = ApplicationState.GetInstance();
+        private ChapeauLayout chapeauLayout;
+        private ApplicationState applicationState = ApplicationState.GetInstance();
 
         private Order currentOrder = new Order();
         private OrderItem? selectedOrderItem;
 
-        public OrderView(ChapeauLayout layout)
+        public OrderView(ChapeauLayout chapeuaLayout)
         {
-            this.layout = layout;
+            this.chapeauLayout = chapeuaLayout;
             InitializeComponent();
         }
 
-        private void OrderView_VisibleChanged_1(object sender, EventArgs e)
+        private void OrderView_VisibleChanged(object sender, EventArgs e)
         {
-            if (global.CurrentTable != null) SetTableNumber(global.CurrentTable.TableNumber);
+            if (!Visible) return;
+            // TODO: a little stupid to check it 
+            if (applicationState.CurrentTable == null)
+            {
+                chapeauLayout.ShowRestaurantView();
+                return;
+            }
 
             LoadMenu(MenuCardType.Lunch, MenuCategoryType.Starters);
         }
@@ -170,7 +176,7 @@ namespace ChapeauUI
             }
             else
             {
-                layout.ShowRestaurantView();
+                chapeauLayout.ShowRestaurantView();
             }
         }
 
@@ -232,8 +238,8 @@ namespace ChapeauUI
         private void btnPlace_Click(object sender, EventArgs e)
         {
             currentOrder.PlacementTime = DateTime.Now;
-            currentOrder.EmployeeNumber = global.EmployeeAccount.EmployeeNumber;
-            currentOrder.TableId = global.CurrentTable.TableId;
+            currentOrder.EmployeeNumber = applicationState.EmployeeAccount.EmployeeNumber;
+            currentOrder.TableId = applicationState.CurrentTable.TableId;
 
             OrderService.SaveOrder(currentOrder);
 

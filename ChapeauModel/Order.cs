@@ -95,6 +95,14 @@ namespace ChapeauModel
             }
         }
 
+        public void SetStatus(OrderItemStatus status)
+        {
+            foreach (OrderItem orderItem in OrderItems)
+            {
+                orderItem.Status = status;
+            }
+        }
+
         public Order ReplaceOrderItems(List<OrderItem> newOrderItems)
         {
             // creating new order to avoid errors with references
@@ -155,7 +163,5 @@ namespace ChapeauModel
             existingItem.Count = newCount;
             if (existingItem.Count == 0) OrderItems.Remove(existingItem);
         }
-    
-        
     }
 }

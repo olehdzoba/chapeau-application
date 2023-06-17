@@ -10,7 +10,6 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using ChapeauModel;
 using ChapeauService;
-using Timer = System.Windows.Forms.Timer;
 
 
 namespace ChapeauUI
@@ -22,8 +21,12 @@ namespace ChapeauUI
 
         private Table selectedTable;
         private List<TableButtonControl> tableButtonControls = new List<TableButtonControl>();
-        private Timer refreshTimer = new Timer();
-        private bool isRefreshing = false;
+
+        // used in child components (TableButtonControl)
+        public bool IsActiveView
+        {
+            get { return chapeaLayout.ActiveView == this; }
+        }
 
         public RestaurauntView(ChapeauLayout chapeaLayout)
         {
@@ -57,11 +60,11 @@ namespace ChapeauUI
 
         private void RenderTables()
         {
-            if (chapeaLayout.ActiveView != this) return;
-
             List<Table> tables = TableService.GetTables();
+            
+            // dispose to avoid multiple timers
+            DisposeTableButtons();
             flowLayoutTables.Controls.Clear();
-            tableButtonControls.Clear();
 
             foreach (Table table in tables)
             {
@@ -71,14 +74,13 @@ namespace ChapeauUI
             }
         }
 
-        private void StartRefreshing()
+        private void DisposeTableButtons()
         {
-            if (isRefreshing) return;
-            isRefreshing = true;
-
-            refreshTimer.Start();
-            refreshTimer.Interval = 5000;
-            refreshTimer.Tick += (s, e) => RenderTables();
+            foreach (TableButtonControl buttonControl in tableButtonControls)
+            {
+                buttonControl.Dispose();
+            }
+            tableButtonControls.Clear();
         }
 
         private void UpdateMenuButtons()

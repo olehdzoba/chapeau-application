@@ -24,6 +24,13 @@ namespace ChapeauUI
             this.chapeauLayout = layout;
         }
 
+        private void LoginView_VisibleChanged(object sender, EventArgs e)
+        {
+            if (!Visible) return;
+            UsernameBox.Clear();
+            PinBox.Clear();
+        }
+
         private void EnterBtn_Click(object sender, EventArgs e)
         {
             Employee employee = EmployeeService.GetEmployeeByFullname(UsernameBox.Text);
@@ -66,13 +73,6 @@ namespace ChapeauUI
         private void ContactLbl_Click(object sender, EventArgs e)
         {
             ContactLbl.Hide();
-        }
-
-        private void LoginView_VisibleChanged(object sender, EventArgs e)
-        {
-            if (!Visible) return;
-            UsernameBox.Clear();
-            PinBox.Clear();
         }
     }
 }

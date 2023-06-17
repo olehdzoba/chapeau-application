@@ -9,26 +9,25 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using ChapeauModel;
 using ChapeauService;
+using Timer = System.Windows.Forms.Timer;
 
 namespace ChapeauUI
 {
     public partial class TableButtonControl : UserControl
     {
         private RestaurauntView restaurauntView;
-        private Table buttonTable;
-
+        private Timer refreshTimer = new Timer();
+        
         public bool IsSelected { get; private set; } = false;
 
-        public Table Table
-        {
-            get { return buttonTable; }
-        }
+        public Table Table { get; private set; }
+
 
         public TableButtonControl(RestaurauntView restaurauntView, Table buttonTable)
         {
             InitializeComponent();
             this.restaurauntView = restaurauntView;
-            this.buttonTable = buttonTable;
+            Table = buttonTable;
         }
 
         private void TableButtonControl_Load(object sender, EventArgs e)
@@ -36,33 +35,32 @@ namespace ChapeauUI
             SetTableNumber();
             SetBackColor();
             SetRunningOrders();
+            StartRefreshing();
+            Disposed += (s, e) => StopRefreshing();
         }
 
-        public void RemoveSelection()
+        private void StartRefreshing()
         {
-            IsSelected = false;
-            SetBackColor();
+            refreshTimer.Start();
+            refreshTimer.Interval = 5000;
+            refreshTimer.Tick += (s, e) => SetRunningOrders();
         }
 
-        private void SetTableNumber()
+        private void StopRefreshing()
         {
-            Table_Number.Text = buttonTable.TableNumber.ToString();
+            refreshTimer.Stop();
+            refreshTimer.Dispose();
+            refreshTimer = null;
         }
 
-        private void SetBackColor()
+        private async void SetRunningOrders()
         {
-            if (IsSelected)
-                BackColor = Color.Blue;
-            else if (buttonTable.Status == TableStatus.Free)
-                BackColor = Color.Green;
-            else
-                BackColor = Color.Red;
-        }
+            // we don't want to refresh labels if they are hidden (performance optimization)
+            if (!restaurauntView.IsActiveView) return;
 
-        private void SetRunningOrders()
-        {
-            int readyOrders = OrderService.CountOrderItemsByStatus(Table, OrderItemStatus.Ready);
-            int preparingOrders = OrderService.CountOrderItemsByStatus(Table, OrderItemStatus.Preparing);
+            // making async requests to improve performance
+            int readyOrders = await OrderService.CountOrderItemsByStatus(Table, OrderItemStatus.Ready);
+            int preparingOrders = await OrderService.CountOrderItemsByStatus(Table, OrderItemStatus.Preparing);
 
             if (readyOrders > 0)
             {
@@ -79,6 +77,27 @@ namespace ChapeauUI
             else PreparingLbl.Hide();
         }
 
+        public void RemoveSelection()
+        {
+            IsSelected = false;
+            SetBackColor();
+        }
+
+        private void SetTableNumber()
+        {
+            Table_Number.Text = Table.TableNumber.ToString();
+        }
+
+        private void SetBackColor()
+        {
+            if (IsSelected)
+                BackColor = Color.Blue;
+            else if (Table.Status == TableStatus.Free)
+                BackColor = Color.Green;
+            else
+                BackColor = Color.Red;
+        }
+
         private void TableButtonControl_Click(object sender, EventArgs e)
         {
             restaurauntView.DeselectAllTables();
@@ -88,7 +107,7 @@ namespace ChapeauUI
 
             if (IsSelected)
             {
-                restaurauntView.SetSelectedTable(buttonTable);
+                restaurauntView.SetSelectedTable(Table);
             }
             else
             {
