@@ -219,7 +219,7 @@ namespace ChapeauUI
 
         private void btnBack_Click(object sender, EventArgs e)
         {
-            chapeauLayout.ShowTableStatusView();
+            chapeauLayout.ShowRestaurantView();
         }
 
         private void btnPay_Click(object sender, EventArgs e)
