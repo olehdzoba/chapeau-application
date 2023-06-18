@@ -20,7 +20,6 @@ namespace ChapeauUI
         private ChapeauLayout chapeaLayout;
 
         private Table selectedTable;
-        private List<TableButtonControl> tableButtonControls = new List<TableButtonControl>();
 
         // used in child components (TableButtonControl)
         public bool IsActiveView
@@ -52,7 +51,7 @@ namespace ChapeauUI
 
         public void DeselectAllTables()
         {
-            foreach (TableButtonControl tableButtonControl in tableButtonControls)
+            foreach (TableButtonControl tableButtonControl in flowLayoutTables.Controls)
             {
                 tableButtonControl.RemoveSelection();
             }
@@ -70,17 +69,15 @@ namespace ChapeauUI
             {
                 TableButtonControl tableButtonControl = new TableButtonControl(this, table);
                 flowLayoutTables.Controls.Add(tableButtonControl);
-                tableButtonControls.Add(tableButtonControl);
             }
         }
 
         private void DisposeTableButtons()
         {
-            foreach (TableButtonControl buttonControl in tableButtonControls)
+            foreach (TableButtonControl buttonControl in flowLayoutTables.Controls)
             {
                 buttonControl.Dispose();
             }
-            tableButtonControls.Clear();
         }
 
         private void UpdateMenuButtons()

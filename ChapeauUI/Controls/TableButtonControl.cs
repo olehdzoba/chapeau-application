@@ -35,6 +35,8 @@ namespace ChapeauUI
             SetBackColor();
             SetRunningOrders();
             StartRefreshing();
+
+            // to ensure that there are no memory leaks
             Disposed += (s, e) => StopRefreshing();
         }
 
