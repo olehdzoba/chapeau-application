@@ -30,13 +30,8 @@ namespace ChapeauUI
         private void OrderView_VisibleChanged(object sender, EventArgs e)
         {
             if (!Visible) return;
-            // TODO: a little stupid to check it 
-            if (applicationState.CurrentTable == null)
-            {
-                chapeauLayout.ShowRestaurantView();
-                return;
-            }
-
+            
+            SetTableNumber();
             LoadMenu(MenuCard.Lunch, MenuCategory.Starters);
         }
 
@@ -152,9 +147,9 @@ namespace ChapeauUI
             }
         }
 
-        private void SetTableNumber(int tableNumber)
+        private void SetTableNumber()
         {
-            lblTable.Text = $"Table {tableNumber}";
+            lblTable.Text = $"Table {applicationState.CurrentTable.TableNumber}";
         }
 
         private void UpdateTotalPrice()
