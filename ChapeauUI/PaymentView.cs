@@ -214,7 +214,7 @@ namespace ChapeauUI
 
         private void SplitPartForm_FormClosed(object sender, FormClosedEventArgs e)
         {
-            //i ChatGPT'd this part im not sure but it odes not work without it 
+            
         }
 
         private void btnBack_Click(object sender, EventArgs e)
@@ -242,6 +242,11 @@ namespace ChapeauUI
                 decimal.TryParse(txtBoxTIP.Text, out tipAmount);
 
                 currentBill.TipAmount = tipAmount;
+
+                if (currentBill.Feedback == null)
+                {
+                    currentBill.Feedback = "no comment";
+                }
 
                 OrderService.SaveBill(currentBill);
                 

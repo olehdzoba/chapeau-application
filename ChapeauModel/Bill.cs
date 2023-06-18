@@ -14,11 +14,11 @@ namespace ChapeauModel
         public int BillId { get; set; }
         
         // TODO: payment time is unset 
-        public DateTime PaymentTime { get; set; }
-        
+        public DateTime PaymentTime { get; set; } = DateTime.Now;
+
         public PaymentType PaymentType { get; set; }
         
-        public decimal TipAmount { get; set; }
+        public decimal TipAmount { get; set; } 
 
         public string Feedback { get; set; }
 
