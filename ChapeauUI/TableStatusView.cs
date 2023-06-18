@@ -41,11 +41,6 @@ namespace ChapeauUI
         private void TableViewMenu_VisibleChanged(object sender, EventArgs e)
         {
             if (!Visible) return;
-            if (applicationState.CurrentTable == null)
-            {
-                chapeauLayout.ShowRestaurantView();
-                return;
-            }
 
             SetTableNumber();
             SetEmployeeFullname();
@@ -82,7 +77,7 @@ namespace ChapeauUI
                 TimeSpan waitingTime = DateTime.Now - order.PlacementTime;
 
                 // to avoid rendering past orders
-                if (waitingTime.TotalDays > 1) continue;
+                if (order.PlacementTime.Date != DateTime.Now.Date) continue;
 
                 foreach (OrderItem orderItem in order.OrderItems)
                 {
