@@ -31,6 +31,7 @@
             flowOrder = new FlowLayoutPanel();
             lblOrderStatus = new Label();
             lblWaitingTime = new Label();
+            lblTableNumber = new Label();
             flowOrderItems = new FlowLayoutPanel();
             btnStart = new Button();
             btnReadyToServe = new Button();
@@ -41,6 +42,7 @@
             // 
             flowOrder.Controls.Add(lblOrderStatus);
             flowOrder.Controls.Add(lblWaitingTime);
+            flowOrder.Controls.Add(lblTableNumber);
             flowOrder.Controls.Add(flowOrderItems);
             flowOrder.Controls.Add(btnStart);
             flowOrder.Controls.Add(btnReadyToServe);
@@ -69,10 +71,20 @@
             lblWaitingTime.TabIndex = 6;
             lblWaitingTime.Text = "[WaitingTime]";
             // 
+            // lblTableNumber
+            // 
+            lblTableNumber.AutoSize = true;
+            lblTableNumber.Location = new Point(3, 64);
+            lblTableNumber.Name = "lblTableNumber";
+            lblTableNumber.Size = new Size(108, 20);
+            lblTableNumber.TabIndex = 7;
+            lblTableNumber.Text = "[TableNumber]";
+            lblTableNumber.Visible = false;
+            // 
             // flowOrderItems
             // 
             flowOrderItems.AutoScroll = true;
-            flowOrderItems.Location = new Point(3, 68);
+            flowOrderItems.Location = new Point(3, 88);
             flowOrderItems.Margin = new Padding(3, 4, 3, 4);
             flowOrderItems.Name = "flowOrderItems";
             flowOrderItems.Size = new Size(237, 480);
@@ -80,7 +92,7 @@
             // 
             // btnStart
             // 
-            btnStart.Location = new Point(3, 556);
+            btnStart.Location = new Point(3, 576);
             btnStart.Margin = new Padding(3, 4, 3, 4);
             btnStart.Name = "btnStart";
             btnStart.Size = new Size(112, 29);
@@ -90,7 +102,7 @@
             // 
             // btnReadyToServe
             // 
-            btnReadyToServe.Location = new Point(121, 556);
+            btnReadyToServe.Location = new Point(121, 576);
             btnReadyToServe.Margin = new Padding(3, 4, 3, 4);
             btnReadyToServe.Name = "btnReadyToServe";
             btnReadyToServe.Size = new Size(110, 29);
@@ -111,6 +123,7 @@
             Size = new Size(257, 591);
             Load += OrderCardControl_Load;
             flowOrder.ResumeLayout(false);
+            flowOrder.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -122,5 +135,6 @@
         private Button btnReadyToServe;
         private FlowLayoutPanel flowOrderItems;
         private Label lblWaitingTime;
+        private Label lblTableNumber;
     }
 }

@@ -27,6 +27,17 @@ namespace ChapeauDAL
             });
         }
 
+        public async Task<int> GetTableNumberById(int tableId)
+        {
+            string query = "SELECT TableNumber FROM TABLES WHERE TableId = @TableId";
+            DataTable dataTable = await ExecuteSelectQueryAsync(query, new SqlParameter[]
+            {
+                new SqlParameter("@TableId", tableId)
+            });
+
+            return (int)dataTable.Rows[0][0];
+        }
+
         private List<Table> ReadTables(DataTable dataTable)
         {
             List<Table> tables = new List<Table>();

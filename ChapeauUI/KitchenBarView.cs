@@ -96,6 +96,7 @@ namespace ChapeauUI
         {
             if (chapeauLayout.ActiveView == this)
             {
+                MessageBox.Show("Refreshed");
                 bool areSameOrders;
                 if (isRunningOrders) orders = OrderService.GetRunningOrders(out areSameOrders);
                 else orders = OrderService.GetTodaysCompletedOrders(out areSameOrders);

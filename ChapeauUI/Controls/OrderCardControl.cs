@@ -38,7 +38,8 @@ namespace ChapeauUI
                 btnStart.Hide();
                 btnReadyToServe.Hide();
             }
-
+            
+            SetOrderTable();
             RenderOrderCard();
 
             Disposed += (s, e) => StopOrderTimer();
@@ -70,6 +71,13 @@ namespace ChapeauUI
                 OrderItemControl orderItemControl = new OrderItemControl(orderItem);
                 flowOrderItems.Controls.Add(orderItemControl);
             }
+        }
+
+        private async void SetOrderTable()
+        {
+            int tableNumber = await TableService.GetTableNumberById(Order.TableId);
+            lblTableNumber.Text = $"Table {tableNumber}";
+            lblTableNumber.Show();
         }
 
         private void UpdateCardStatus()

@@ -22,5 +22,10 @@ namespace ChapeauService
         {
             tableDao.ChangeTableStatus(table, status);
         }
+
+        public static async Task<int> GetTableNumberById(int tableId)
+        {
+            return await tableDao.GetTableNumberById(tableId);
+        }
     }
 }
