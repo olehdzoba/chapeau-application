@@ -65,7 +65,7 @@ namespace ChapeauUI
 
         private void SetWidth()
         {
-            lblItemName.MaximumSize = new Size(lblPrice.Location.X, 0);
+            lblItemName.MaximumSize = new Size(lblPrice.Location.X - lblItemName.Location.X - 50, 0);
             Width = Parent.Width - 10;
         }
 
