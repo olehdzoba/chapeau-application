@@ -38,7 +38,7 @@ namespace ChapeauUI
                 btnStart.Hide();
                 btnReadyToServe.Hide();
             }
-            
+
             SetOrderTable();
             RenderOrderCard();
 

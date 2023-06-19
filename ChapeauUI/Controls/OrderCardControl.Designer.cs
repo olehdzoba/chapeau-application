@@ -87,12 +87,12 @@
             flowOrderItems.Location = new Point(3, 88);
             flowOrderItems.Margin = new Padding(3, 4, 3, 4);
             flowOrderItems.Name = "flowOrderItems";
-            flowOrderItems.Size = new Size(237, 480);
+            flowOrderItems.Size = new Size(237, 452);
             flowOrderItems.TabIndex = 5;
             // 
             // btnStart
             // 
-            btnStart.Location = new Point(3, 576);
+            btnStart.Location = new Point(3, 548);
             btnStart.Margin = new Padding(3, 4, 3, 4);
             btnStart.Name = "btnStart";
             btnStart.Size = new Size(112, 29);
@@ -102,7 +102,7 @@
             // 
             // btnReadyToServe
             // 
-            btnReadyToServe.Location = new Point(121, 576);
+            btnReadyToServe.Location = new Point(121, 548);
             btnReadyToServe.Margin = new Padding(3, 4, 3, 4);
             btnReadyToServe.Name = "btnReadyToServe";
             btnReadyToServe.Size = new Size(110, 29);
