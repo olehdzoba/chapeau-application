@@ -6,7 +6,7 @@ namespace ChapeauDAL
 {
     public class OrderDao : BaseDao
     {
-        public List<Order> GetOpenOrders(Table table)
+        public List<Order> GetOpenedOrders(Table table)
         {
             string query = @"
                 SELECT

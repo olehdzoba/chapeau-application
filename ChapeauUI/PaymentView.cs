@@ -45,7 +45,7 @@ namespace ChapeauUI
 
         public void LoadOrdersForTable()
         {
-            var tableOrders = OrderService.GetOpenOrders(applicationState.CurrentTable);
+            var tableOrders = OrderService.GetOpenedOrders(applicationState.CurrentTable);
             
             currentBill = new Bill();
 

@@ -31,7 +31,7 @@
             Table_Number = new Label();
             ReadyLbl = new Label();
             PreparingLbl = new Label();
-            Openlbl = new Label();
+            Openedlbl = new Label();
             SuspendLayout();
             // 
             // Table_Number
@@ -66,21 +66,21 @@
             PreparingLbl.TabIndex = 2;
             PreparingLbl.Text = "0 preparing";
             // 
-            // Openlbl
+            // Openedlbl
             // 
-            Openlbl.AutoSize = true;
-            Openlbl.Location = new Point(2, 115);
-            Openlbl.Name = "Openlbl";
-            Openlbl.Size = new Size(55, 20);
-            Openlbl.TabIndex = 3;
-            Openlbl.Text = "0 open";
+            Openedlbl.AutoSize = true;
+            Openedlbl.Location = new Point(2, 115);
+            Openedlbl.Name = "Openedlbl";
+            Openedlbl.Size = new Size(72, 20);
+            Openedlbl.TabIndex = 3;
+            Openedlbl.Text = "0 opened";
             // 
             // TableButtonControl
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BorderStyle = BorderStyle.Fixed3D;
-            Controls.Add(Openlbl);
+            Controls.Add(Openedlbl);
             Controls.Add(PreparingLbl);
             Controls.Add(ReadyLbl);
             Controls.Add(Table_Number);
@@ -98,6 +98,6 @@
         private Label Table_Number;
         private Label ReadyLbl;
         private Label PreparingLbl;
-        private Label Openlbl;
+        private Label Openedlbl;
     }
 }

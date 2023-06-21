@@ -17,10 +17,10 @@ namespace ChapeauService
         private static List<Order> cachedRunningOrders = new List<Order>();
         private static List<Order> cachedCompletedOrders = new List<Order>();
 
-        public static List<Order> GetOpenOrders(Table table)
+        public static List<Order> GetOpenedOrders(Table table)
         {
             
-            return orderDao.GetOpenOrders(table);
+            return orderDao.GetOpenedOrders(table);
         }
 
         public static List<Order> GetRunningOrders(out bool areSameOrders)
@@ -53,7 +53,12 @@ namespace ChapeauService
 
         public static void SaveOrder(Order order)
         {
-            orderDao.SaveOrder(order);
+            List<OrderItem> foodItems = order.OrderItems.Where(orderItem => orderItem.MenuItem.Type == MenuItemType.Food).ToList();
+            List<OrderItem> drinkItems = order.OrderItems.Where(orderItem => orderItem.MenuItem.Type != MenuItemType.Food).ToList();
+
+            // seperate food and drink orders for kitchen and bar views
+            orderDao.SaveOrder(order.ReplaceOrderItems(foodItems));
+            orderDao.SaveOrder(order.ReplaceOrderItems(drinkItems));
         }
 
         public static void SaveBill(Bill bill)
@@ -73,7 +78,7 @@ namespace ChapeauService
 
         public static void ServeTableOrders(Table table)
         {
-            List<Order> tableOrders = GetOpenOrders(table);
+            List<Order> tableOrders = GetOpenedOrders(table);
 
             foreach (Order order in tableOrders)
             {
@@ -86,18 +91,10 @@ namespace ChapeauService
             List<Order> filteredOrders = new List<Order>();
             foreach (Order order in allOrders)
             {
-                // if order does not contain appropriate item we don't use it
-                bool isAppropriateOrder = (kitchenBarMode == KitchenBarMode.Kitchen && order.ContainsFoodItem) ||
-                        (kitchenBarMode == KitchenBarMode.Bar && order.ContainsDrinkItem);
+                bool isAppropriateOrder = (kitchenBarMode == KitchenBarMode.Kitchen && order.IsFoodOrder) ||
+                        (kitchenBarMode == KitchenBarMode.Bar && order.IsDrinkOrder);
 
-                if (isAppropriateOrder)
-                {
-                    List<OrderItem> appropriateItems = kitchenBarMode == KitchenBarMode.Kitchen ? 
-                        order.FoodItems : order.DrinkItems;
-
-                    Order validOrder = order.ReplaceOrderItems(appropriateItems);
-                    filteredOrders.Add(validOrder);
-                }
+                if (isAppropriateOrder) filteredOrders.Add(order);
             }
 
             return filteredOrders;

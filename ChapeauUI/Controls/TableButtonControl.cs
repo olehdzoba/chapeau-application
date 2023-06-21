@@ -63,7 +63,7 @@ namespace ChapeauUI
             {
                 ReadyLbl.Hide();
                 PreparingLbl.Hide();
-                Openlbl.Hide();
+                Openedlbl.Hide();
                 // no need to fetch for free tables
                 return;
             }
@@ -71,17 +71,17 @@ namespace ChapeauUI
             {
                 ReadyLbl.Show();
                 PreparingLbl.Show();
-                Openlbl.Show();
+                Openedlbl.Show();
             }
 
             // making async requests to improve performance
             int readyOrders = await OrderService.CountOrderItemsByStatus(Table, OrderItemStatus.Ready);
             int preparingOrders = await OrderService.CountOrderItemsByStatus(Table, OrderItemStatus.Preparing);
-            int openOrders = await OrderService.CountOrderItemsByStatus(Table, OrderItemStatus.Opened);
+            int openedOrders = await OrderService.CountOrderItemsByStatus(Table, OrderItemStatus.Opened);
 
             ReadyLbl.Text = $"{readyOrders} ready";
             PreparingLbl.Text = $"{preparingOrders} preparing";
-            Openlbl.Text = $"{openOrders} open";
+            Openedlbl.Text = $"{openedOrders} opened";
         }
 
         public void RemoveSelection()

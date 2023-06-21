@@ -33,22 +33,6 @@ namespace ChapeauModel
             }
         }
 
-        public List<OrderItem> FoodItems
-        {
-            get
-            {
-                return OrderItems.Where(orderItem => orderItem.MenuItem.Type == MenuItemType.Food).ToList();
-            }
-        }
-
-        public List<OrderItem> DrinkItems
-        {
-            get
-            {
-                return OrderItems.Where(orderItem => orderItem.MenuItem.Type != MenuItemType.Food).ToList();
-            }
-        }
-
         // in the kitchen/bar orders that are ready or served considered completed
         public bool IsCompleted
         {
@@ -79,7 +63,7 @@ namespace ChapeauModel
             }
         }
 
-        public bool ContainsFoodItem
+        public bool IsFoodOrder
         {
             get 
             {
@@ -87,7 +71,7 @@ namespace ChapeauModel
             }
         }
 
-        public bool ContainsDrinkItem
+        public bool IsDrinkOrder
         {
             get 
             { 
@@ -110,6 +94,7 @@ namespace ChapeauModel
             {
                 OrderId = OrderId,
                 PlacementTime = PlacementTime,
+                EmployeeNumber = EmployeeNumber,
                 TableId = TableId,
                 BillId = BillId,
                 OrderItems = newOrderItems,

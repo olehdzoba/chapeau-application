@@ -50,7 +50,7 @@ namespace ChapeauUI
 
         private void RenderOrderItems()
         {
-            tableOrders = OrderService.GetOpenOrders(applicationState.CurrentTable);
+            tableOrders = OrderService.GetOpenedOrders(applicationState.CurrentTable);
 
             UpdateMarkAsServedButton();
 
