@@ -57,8 +57,8 @@ namespace ChapeauService
             List<OrderItem> drinkItems = order.OrderItems.Where(orderItem => orderItem.MenuItem.Type != MenuItemType.Food).ToList();
 
             // seperate food and drink orders for kitchen and bar views
-            orderDao.SaveOrder(order.ReplaceOrderItems(foodItems));
-            orderDao.SaveOrder(order.ReplaceOrderItems(drinkItems));
+            if (foodItems.Count > 0) orderDao.SaveOrder(order.ReplaceOrderItems(foodItems));
+            if (drinkItems.Count > 0) orderDao.SaveOrder(order.ReplaceOrderItems(drinkItems));
         }
 
         public static void SaveBill(Bill bill)
