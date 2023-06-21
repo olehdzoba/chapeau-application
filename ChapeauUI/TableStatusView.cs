@@ -88,7 +88,7 @@ namespace ChapeauUI
             refreshTimer.Interval = 5000;
             refreshTimer.Tick += (s, e) => RefreshOrderItems();
         }
-        
+
         private void RefreshOrderItems()
         {
             if (chapeauLayout.ActiveView == this) RenderOrderItems();

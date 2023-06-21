@@ -61,12 +61,12 @@
             EmployeeNameLbl.Text = "EmployeeName";
             EmployeeNameLbl.Visible = false;
             // 
-            // OrderItemsView
+            // OrderItemsList
             // 
             OrderItemsList.Columns.AddRange(new ColumnHeader[] { columnHeader2, columnHeader3, columnHeader4, columnHeader1 });
             OrderItemsList.Location = new Point(61, 96);
             OrderItemsList.Margin = new Padding(3, 4, 3, 4);
-            OrderItemsList.Name = "OrderItemsView";
+            OrderItemsList.Name = "OrderItemsList";
             OrderItemsList.Size = new Size(962, 507);
             OrderItemsList.TabIndex = 3;
             OrderItemsList.UseCompatibleStateImageBehavior = false;
@@ -104,7 +104,7 @@
             Markbtn.Name = "Markbtn";
             Markbtn.Size = new Size(281, 75);
             Markbtn.TabIndex = 4;
-            Markbtn.Text = "Mark as served";
+            Markbtn.Text = "Serve ready orders";
             Markbtn.Click += Markbtn_Click;
             // 
             // Backbtn
@@ -117,7 +117,7 @@
             Backbtn.UseVisualStyleBackColor = true;
             Backbtn.Click += Backbtn_Click;
             // 
-            // TableViewMenu
+            // TableStatusView
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -127,7 +127,7 @@
             Controls.Add(EmployeeNameLbl);
             Controls.Add(TableNumberLbl);
             Margin = new Padding(3, 4, 3, 4);
-            Name = "TableViewMenu";
+            Name = "TableStatusView";
             Size = new Size(1090, 787);
             Load += TableViewMenu_Load;
             VisibleChanged += TableViewMenu_VisibleChanged;
