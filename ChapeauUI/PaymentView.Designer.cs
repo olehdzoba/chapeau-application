@@ -94,7 +94,7 @@
             // btnSplit
             // 
             this.btnSplit.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.btnSplit.Location = new System.Drawing.Point(535, 484);
+            this.btnSplit.Location = new System.Drawing.Point(540, 484);
             this.btnSplit.Name = "btnSplit";
             this.btnSplit.Size = new System.Drawing.Size(226, 82);
             this.btnSplit.TabIndex = 21;
@@ -305,7 +305,7 @@
             // btnPay
             // 
             this.btnPay.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.btnPay.Location = new System.Drawing.Point(277, 370);
+            this.btnPay.Location = new System.Drawing.Point(772, 484);
             this.btnPay.Name = "btnPay";
             this.btnPay.Size = new System.Drawing.Size(246, 82);
             this.btnPay.TabIndex = 6;
@@ -344,7 +344,7 @@
             this.btnBack.UseVisualStyleBackColor = true;
             this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
             // 
-            // BillingView
+            // PaymentView
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
@@ -353,7 +353,7 @@
             this.Controls.Add(this.lblBiling);
             this.Controls.Add(this.panel2);
             this.MinimumSize = new System.Drawing.Size(1150, 700);
-            this.Name = "BillingView";
+            this.Name = "PaymentView";
             this.Size = new System.Drawing.Size(1150, 750);
             this.Load += new System.EventHandler(this.BillingView_Load);
             this.panel2.ResumeLayout(false);
