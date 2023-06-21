@@ -20,8 +20,8 @@ namespace ChapeauUI
 {
     public partial class TableStatusView : UserControl
     {
-        private ChapeauLayout chapeauLayout;
         private ApplicationState applicationState = ApplicationState.GetInstance();
+        private ChapeauLayout chapeauLayout;
 
         private List<Order> tableOrders;
         private Timer refreshTimer = new Timer();
@@ -46,22 +46,6 @@ namespace ChapeauUI
             SetEmployeeFullname();
 
             RenderOrderItems();
-        }
-
-        public void SetTableNumber()
-        {
-            if (applicationState.CurrentTable == null) return;
-
-            TableNumberLbl.Visible = true;
-            TableNumberLbl.Text = $"Table №{applicationState.CurrentTable.TableNumber}";
-        }
-
-        private void SetEmployeeFullname()
-        {
-            if (applicationState.EmployeeAccount == null) return;
-
-            EmployeeNameLbl.Visible = true;
-            EmployeeNameLbl.Text = applicationState.EmployeeAccount.FullName;
         }
 
         private void RenderOrderItems()
@@ -110,6 +94,18 @@ namespace ChapeauUI
             if (chapeauLayout.ActiveView == this) RenderOrderItems();
         }
 
+        private void SetTableNumber()
+        {
+            TableNumberLbl.Visible = true;
+            TableNumberLbl.Text = $"Table №{applicationState.CurrentTable.TableNumber}";
+        }
+
+        private void SetEmployeeFullname()
+        {
+            EmployeeNameLbl.Visible = true;
+            EmployeeNameLbl.Text = applicationState.EmployeeAccount.FullName;
+        }
+
         private void UpdateMarkAsServedButton()
         {
             Markbtn.Enabled = tableOrders.Any(order => order.IsReady);
@@ -117,8 +113,6 @@ namespace ChapeauUI
 
         private void Markbtn_Click(object sender, EventArgs e)
         {
-            if (applicationState.CurrentTable == null) return;
-
             OrderService.ServeTableOrders(applicationState.CurrentTable);
             RenderOrderItems();
         }

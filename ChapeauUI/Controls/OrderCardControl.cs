@@ -24,9 +24,9 @@ namespace ChapeauUI
 
         public OrderCardControl(KitchenBarView kitchenBarView, Order order)
         {
-            InitializeComponent();
-            Order = order;
             this.kitchenBarView = kitchenBarView;
+            Order = order;
+            InitializeComponent();
         }
 
         private void OrderCardControl_Load(object sender, EventArgs e)
@@ -42,12 +42,14 @@ namespace ChapeauUI
             SetOrderTable();
             RenderOrderCard();
 
+            // component is re-created multiple times so should be disposed to avoid memory leaks
             Disposed += (s, e) => StopOrderTimer();
         }
 
         private void StartOrderTimer()
         {
-            orderTimer.Interval = 60000; // waiting time display only minutes
+            // waiting time displays only minutes so no need to update it more often
+            orderTimer.Interval = 60000; 
             orderTimer.Tick += (s, e) => DisplayWaitingTime();
             orderTimer.Start();
         }
@@ -77,7 +79,6 @@ namespace ChapeauUI
         {
             int tableNumber = await TableService.GetTableNumberById(Order.TableId);
             lblTableNumber.Text = $"Table {tableNumber}";
-            lblTableNumber.Show();
         }
 
         private void UpdateCardStatus()
@@ -126,11 +127,18 @@ namespace ChapeauUI
             }
         }
 
+        private void ChangeCardStatus(OrderItemStatus status) {
+            // updating local model to re-render only this specific card
+            // otherwise it would require re-creating all order cards to re-render this one
+            Order.SetStatus(status);
+
+            // update the record in the database to persist new status
+            OrderService.UpdateOrderStatus(Order, status);
+        }
+
         private void BtnStart_Click(object sender, EventArgs e)
         {
-            // first update local model then the database
-            Order.SetStatus(OrderItemStatus.Preparing);
-            OrderService.UpdateOrderStatus(Order, OrderItemStatus.Preparing);
+            ChangeCardStatus(OrderItemStatus.Preparing);
 
             // re-render to display that order is being prepared
             RenderOrderCard();
@@ -138,11 +146,9 @@ namespace ChapeauUI
 
         private void BtnReadyToServe_Click(object sender, EventArgs e)
         {
-            // first update local model then the database
-            Order.SetStatus(OrderItemStatus.Ready);
-            OrderService.UpdateOrderStatus(Order, OrderItemStatus.Ready);
+            ChangeCardStatus(OrderItemStatus.Ready);
 
-            // once order is ready it is removed so no need to re-render
+            // once order is ready it is removed from the parent so no need to re-render
             kitchenBarView.TriggerOrderReady(Order);
         }
     }

@@ -21,7 +21,7 @@ namespace ChapeauUI
 
         private Table selectedTable;
 
-        // used in child components (TableButtonControl)
+        // child components (TableButtonControl) has to check if current control is active
         public bool IsActiveView
         {
             get { return chapeaLayout.ActiveView == this; }

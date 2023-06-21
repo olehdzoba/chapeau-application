@@ -41,7 +41,7 @@ namespace ChapeauUI
             HandleComment();
             HandleOutOfStock();
 
-            // allow selecting menu item (when taking comments)
+            // allow selecting this menu item (to make comments)
             if (isWithinOrder) AttachClickEvent(this);
         }
 

@@ -76,10 +76,9 @@
             lblTableNumber.AutoSize = true;
             lblTableNumber.Location = new Point(3, 64);
             lblTableNumber.Name = "lblTableNumber";
-            lblTableNumber.Size = new Size(108, 20);
+            lblTableNumber.Size = new Size(13, 20);
             lblTableNumber.TabIndex = 7;
-            lblTableNumber.Text = "[TableNumber]";
-            lblTableNumber.Visible = false;
+            lblTableNumber.Text = " ";
             // 
             // flowOrderItems
             // 

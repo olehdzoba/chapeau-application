@@ -31,12 +31,12 @@ namespace ChapeauUI
 
         private void TableButtonControl_Load(object sender, EventArgs e)
         {
+            SetRunningOrders();
             SetTableNumber();
             SetBackColor();
-            SetRunningOrders();
             StartRefreshing();
 
-            // to ensure that there are no memory leaks
+            // component is re-created multiple times so should be disposed to avoid memory leaks
             Disposed += (s, e) => StopRefreshing();
         }
 
@@ -56,7 +56,7 @@ namespace ChapeauUI
 
         private async void SetRunningOrders()
         {
-            // we don't want to refresh labels if they are hidden (performance optimization)
+            // we don't want to refresh order counts if they are hidden (performance optimization)
             if (!restaurauntView.IsActiveView) return;
 
             if (Table.Status == TableStatus.Free)
@@ -79,9 +79,9 @@ namespace ChapeauUI
             int preparingOrders = await OrderService.CountOrderItemsByStatus(Table, OrderItemStatus.Preparing);
             int openOrders = await OrderService.CountOrderItemsByStatus(Table, OrderItemStatus.Opened);
 
-            if (readyOrders > 0) ReadyLbl.Text = $"{readyOrders} ready";
-            if (preparingOrders > 0) PreparingLbl.Text = $"{preparingOrders} preparing";
-            if (openOrders > 0) Openlbl.Text = $"{openOrders} open";
+            ReadyLbl.Text = $"{readyOrders} ready";
+            PreparingLbl.Text = $"{preparingOrders} preparing";
+            Openlbl.Text = $"{openOrders} open";
         }
 
         public void RemoveSelection()
@@ -112,14 +112,7 @@ namespace ChapeauUI
             IsSelected = true;
             SetBackColor();
 
-            if (IsSelected)
-            {
-                restaurauntView.SetSelectedTable(Table);
-            }
-            else
-            {
-                restaurauntView.SetSelectedTable(null);
-            }
+            restaurauntView.SetSelectedTable(Table);
         }
     }
 }

@@ -15,8 +15,8 @@ namespace ChapeauUI
 {
     public partial class OrderView : UserControl
     {
-        private ChapeauLayout chapeauLayout;
         private ApplicationState applicationState = ApplicationState.GetInstance();
+        private ChapeauLayout chapeauLayout;
 
         private Order currentOrder = new Order();
         private OrderItem? selectedOrderItem;
@@ -30,14 +30,16 @@ namespace ChapeauUI
         private void OrderView_VisibleChanged(object sender, EventArgs e)
         {
             if (!Visible) return;
-            
+
+            currentOrder.EmployeeNumber = applicationState.EmployeeAccount.EmployeeNumber;
+            currentOrder.TableId = applicationState.CurrentTable.TableId;
+
             SetTableNumber();
             LoadMenu(MenuCard.Lunch, MenuCategory.Starters);
         }
 
         public void LoadMenu(MenuCard menuCard, MenuCategory menuCategory)
         {
-
             RenderCategoryButtons(menuCard);
             RenderMenuItems(menuCard, menuCategory);
         }
@@ -233,9 +235,7 @@ namespace ChapeauUI
         private void btnPlace_Click(object sender, EventArgs e)
         {
             currentOrder.PlacementTime = DateTime.Now;
-            currentOrder.EmployeeNumber = applicationState.EmployeeAccount.EmployeeNumber;
-            currentOrder.TableId = applicationState.CurrentTable.TableId;
-
+            
             OrderService.SaveOrder(currentOrder);
 
             MessageBox.Show("Order has been placed!");

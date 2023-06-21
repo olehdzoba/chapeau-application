@@ -13,14 +13,19 @@ namespace ChapeauUI
 {
     public partial class OrderItemControl : UserControl
     {
-        public OrderItem OrderItem { get; }
+        public OrderItem OrderItem { get; private set; }
 
         public OrderItemControl(OrderItem orderItem)
         {
             InitializeComponent();
             OrderItem = orderItem;
 
-            if (!string.IsNullOrEmpty(orderItem.Comment))
+            UpdateDisplay();
+        }
+
+        private void UpdateDisplay()
+        {
+            if (!string.IsNullOrEmpty(OrderItem.Comment))
             {
                 lblMenuItemComment.Visible = true;
             }
@@ -28,12 +33,7 @@ namespace ChapeauUI
             {
                 lblMenuItemComment.Visible = false;
             }
-
-            UpdateDisplay();
-        }
-
-        private void UpdateDisplay()
-        {
+            
             lblKitchenMenuItem.Text = OrderItem.MenuItem.Name;
             lblItemAmount.Text = OrderItem.Count.ToString();
             lblMenuItemComment.Text = OrderItem.Comment;
