@@ -22,7 +22,7 @@ namespace ChapeauModel
 
         public string Feedback { get; set; }
 
-        public Order FinalOrder { get; set; }
+        public Order FinalOrder { get; set; } = new Order();
 
         public decimal LowVat
         {
@@ -55,11 +55,6 @@ namespace ChapeauModel
 
         public void AddOrder(Order order)
         {
-            if (FinalOrder == null)
-            {
-                FinalOrder = order;
-                return;
-            }
 
             foreach (OrderItem orderItem in order.OrderItems)
             {
