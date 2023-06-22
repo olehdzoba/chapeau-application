@@ -27,7 +27,8 @@ namespace ChapeauService
         {
             List<Order> newOrders = orderDao.GetRunningOrders();
             areSameOrders = AreOrdersSame(newOrders, cachedRunningOrders);
-            cachedRunningOrders = newOrders;
+            if (!areSameOrders) cachedRunningOrders = newOrders;
+
             return newOrders;
         }
         
@@ -41,7 +42,8 @@ namespace ChapeauService
         {
             List<Order> newOrders = orderDao.GetTodaysCompletedOrders();
             areSameOrders = AreOrdersSame(newOrders, cachedCompletedOrders);
-            cachedCompletedOrders = newOrders;
+            if (!areSameOrders) cachedCompletedOrders = newOrders;
+
             return newOrders;
         }
 
