@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<configuration>
+	<connectionStrings>
+		<add name="ChapeauDatabase"
+			 connectionString="Server=127.0.0.1,11433;Initial Catalog=chapeau-database;User ID=sa;Password=Your_Strong_Password123!;Encrypt=True;TrustServerCertificate=True;Connection Timeout=30;"
+			 providerName="System.Data.SqlClient" />
+	</connectionStrings>
+</configuration>
